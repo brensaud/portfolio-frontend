@@ -858,3 +858,80 @@ export async function adminUpdateCertification(
 export async function adminDeleteCertification(id: string): Promise<void> {
   await adminFetch(`/admin/api/resume/certifications/${id}`, { method: 'DELETE' })
 }
+
+// ─── Case Studies ─────────────────────────────────────────────────────────────
+
+export interface AdminCaseStudyOut {
+  id: string
+  slug: string
+  status: 'draft' | 'published'
+  disclaimer: string | null
+  content: Record<string, unknown>
+  published_at: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface CaseStudyCreatePayload {
+  slug: string
+  disclaimer?: string | null
+  content?: Record<string, unknown>
+}
+
+export interface CaseStudyUpdatePayload {
+  slug?: string
+  disclaimer?: string | null
+  content?: Record<string, unknown>
+}
+
+/** GET /admin/api/case-studies */
+export async function adminListCaseStudies(): Promise<AdminCaseStudyOut[]> {
+  const res = await adminFetch('/admin/api/case-studies')
+  return res.json() as Promise<AdminCaseStudyOut[]>
+}
+
+/** GET /admin/api/case-studies/:id */
+export async function adminGetCaseStudy(id: string): Promise<AdminCaseStudyOut> {
+  const res = await adminFetch(`/admin/api/case-studies/${id}`)
+  return res.json() as Promise<AdminCaseStudyOut>
+}
+
+/** POST /admin/api/case-studies */
+export async function adminCreateCaseStudy(
+  payload: CaseStudyCreatePayload,
+): Promise<AdminCaseStudyOut> {
+  const res = await adminFetch('/admin/api/case-studies', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminCaseStudyOut>
+}
+
+/** PUT /admin/api/case-studies/:id */
+export async function adminUpdateCaseStudy(
+  id: string,
+  payload: CaseStudyUpdatePayload,
+): Promise<AdminCaseStudyOut> {
+  const res = await adminFetch(`/admin/api/case-studies/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminCaseStudyOut>
+}
+
+/** PATCH /admin/api/case-studies/:id/publish */
+export async function adminPublishCaseStudy(id: string): Promise<AdminCaseStudyOut> {
+  const res = await adminFetch(`/admin/api/case-studies/${id}/publish`, { method: 'PATCH' })
+  return res.json() as Promise<AdminCaseStudyOut>
+}
+
+/** PATCH /admin/api/case-studies/:id/unpublish */
+export async function adminUnpublishCaseStudy(id: string): Promise<AdminCaseStudyOut> {
+  const res = await adminFetch(`/admin/api/case-studies/${id}/unpublish`, { method: 'PATCH' })
+  return res.json() as Promise<AdminCaseStudyOut>
+}
+
+/** DELETE /admin/api/case-studies/:id */
+export async function adminDeleteCaseStudy(id: string): Promise<void> {
+  await adminFetch(`/admin/api/case-studies/${id}`, { method: 'DELETE' })
+}

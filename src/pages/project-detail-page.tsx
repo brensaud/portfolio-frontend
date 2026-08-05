@@ -2,14 +2,16 @@
  * ProjectDetailPage — individual project case study at /work/:slug.
  *
  * Project existence is validated via the Projects API (useProject).
- * Rich case-study content remains in CASE_STUDIES static data.
- * CaseStudyHero still receives the static Project type for now;
- * migration to fully managed project data is deferred to a later sprint.
+ * Case study content is fetched from the Case Studies API (useCaseStudy).
+ * CaseStudyHero still receives the static Project type for hero metadata
+ * (categories array, techStack) — full data migration is deferred.
  */
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { PROJECTS, type Project } from '@/data/projects'
-import { CASE_STUDIES, type CaseStudy } from '@/data/case-studies'
+import { type CaseStudy } from '@/data/case-studies'
+import { toCaseStudy } from '@/lib/case-study-api'
+import { useCaseStudy } from '@/hooks/use-case-study'
 import { CaseStudyHero } from '@/features/case-study/case-study-hero'
 import { CaseStudyOverview } from '@/features/case-study/case-study-overview'
 import { CaseStudyArchitecture } from '@/features/case-study/case-study-architecture'
@@ -147,9 +149,11 @@ export function ProjectDetailPage() {
   const resolvedSlug = slug ?? ''
 
   // API controls whether the project exists (published only).
-  const { data: apiProject, isLoading, isError } = useProject(resolvedSlug)
+  const { data: apiProject, isLoading: projectLoading, isError } = useProject(resolvedSlug)
+  // Case study content from the CMS API — null means "coming soon".
+  const { data: caseStudyResponse, isLoading: csLoading } = useCaseStudy(resolvedSlug)
 
-  if (isLoading) {
+  if (projectLoading || csLoading) {
     return (
       <main className="flex min-h-[60vh] flex-col gap-4 px-6 pt-16">
         <Container>
@@ -165,14 +169,14 @@ export function ProjectDetailPage() {
     return <ProjectNotFound slug={resolvedSlug} />
   }
 
-  const caseStudy = CASE_STUDIES.find(cs => cs.slug === resolvedSlug)
-
-  if (!caseStudy) {
+  if (!caseStudyResponse) {
     return <CaseStudyComingSoonPage project={apiProject} />
   }
 
-  // CaseStudyHero uses the static Project type; look up from PROJECTS for now.
-  // This bridge is intentional — full case-study API integration is a later sprint.
+  const caseStudy: CaseStudy = toCaseStudy(caseStudyResponse)
+
+  // CaseStudyHero uses the static Project type for hero metadata (categories
+  // array, techStack). Look up from PROJECTS static data for that bridge.
   const staticProject = PROJECTS.find(p => p.slug === resolvedSlug)
   if (!staticProject) {
     return <CaseStudyComingSoonPage project={apiProject} />
