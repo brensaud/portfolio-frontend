@@ -18,7 +18,10 @@ import rehypeHighlight from 'rehype-highlight'
 import { ArrowLeft, Calendar, Clock } from 'lucide-react'
 import { getArticle, ArticleApiError } from '@/lib/articles-api'
 import { usePageTitle } from '@/hooks/use-page-title'
+import { useSEO } from '@/hooks/use-seo'
 import { ROUTES } from '@/constants/routes'
+import { SITE_META } from '@/constants/site'
+import { config } from '@/config'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Container } from '@/components/ui/container'
@@ -96,6 +99,39 @@ export function ArticleDetailPage() {
 
   // Dynamic page title once the article is loaded
   usePageTitle(article?.title)
+
+  const articleUrl = `/writing/${slug}`
+  useSEO(
+    article
+      ? {
+          title: article.title,
+          description: article.summary,
+          url: articleUrl,
+          type: 'article',
+          jsonLd: [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'Article',
+              headline: article.title,
+              description: article.summary,
+              url: `${config.siteUrl.replace(/\/$/, '')}${articleUrl}`,
+              datePublished: article.published_at,
+              dateModified: article.updated_at,
+              author: { '@type': 'Person', name: SITE_META.name },
+              keywords: article.tags.join(', '),
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Writing', item: `${config.siteUrl.replace(/\/$/, '')}/writing` },
+                { '@type': 'ListItem', position: 2, name: article.title, item: `${config.siteUrl.replace(/\/$/, '')}${articleUrl}` },
+              ],
+            },
+          ],
+        }
+      : {}
+  )
 
   if (isLoading) return <ArticleSkeleton />
 

@@ -12,6 +12,8 @@
  *   8. AboutCtaSection          — View Projects / Read Notes / Contact
  */
 import { usePageTitle } from '@/hooks/use-page-title'
+import { useSEO } from '@/hooks/use-seo'
+import { SITE_META } from '@/constants/site'
 import { AboutHeroSection } from '@/features/about/about-hero'
 import { ProfessionalStorySection } from '@/features/about/professional-story'
 import { EngineeringPhilosophySection } from '@/features/about/engineering-philosophy'
@@ -23,6 +25,11 @@ import { AboutCtaSection } from '@/features/about/about-cta'
 
 export function AboutPage() {
   usePageTitle('About')
+  useSEO({
+    title: 'About',
+    description: `${SITE_META.role}. ${SITE_META.description}`,
+    url: '/about',
+  })
 
   return (
     <>

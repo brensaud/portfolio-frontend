@@ -11,6 +11,8 @@
  *   7. FinalCtaSection       — View Projects / Download Resume / Contact
  */
 import { usePageTitle } from '@/hooks/use-page-title'
+import { useSEO } from '@/hooks/use-seo'
+import { SITE_META } from '@/constants/site'
 import { HeroSection } from '@/features/home/hero-section'
 import { CredibilityStrip } from '@/features/home/credibility-strip'
 import { FeaturedProjectsSection } from '@/features/home/featured-projects'
@@ -21,6 +23,19 @@ import { FinalCtaSection } from '@/features/home/final-cta'
 
 export function HomePage() {
   usePageTitle() // No argument → renders just the site name in the tab
+  useSEO({
+    description: SITE_META.description,
+    url: '/',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: SITE_META.name,
+      jobTitle: SITE_META.role,
+      description: SITE_META.description,
+      url: '/',
+      sameAs: [SITE_META.github, SITE_META.linkedin],
+    },
+  })
 
   return (
     <>

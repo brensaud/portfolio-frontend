@@ -10,12 +10,18 @@
  *   a fetch() call to Formspree, Resend, or a custom API.
  */
 import { usePageTitle } from '@/hooks/use-page-title'
+import { useSEO } from '@/hooks/use-seo'
 import { ContactHero } from '@/features/contact/contact-hero'
 import { ContactSection } from '@/features/contact/contact-section'
 import { ContactFaq } from '@/features/contact/contact-faq'
 
 export function ContactPage() {
   usePageTitle('Contact')
+  useSEO({
+    title: 'Contact',
+    description: 'Get in touch to discuss backend engineering, Python systems, or freelance opportunities.',
+    url: '/contact',
+  })
   return (
     <main>
       <ContactHero />

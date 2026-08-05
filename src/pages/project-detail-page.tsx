@@ -23,8 +23,11 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { buttonVariants } from '@/components/ui/button'
 import { ROUTES } from '@/constants/routes'
 import { usePageTitle } from '@/hooks/use-page-title'
+import { useSEO } from '@/hooks/use-seo'
 import { useProject } from '@/features/projects/use-projects'
 import { type ProjectDetail } from '@/lib/projects-api'
+import { config } from '@/config'
+import { SITE_META } from '@/constants/site'
 import { cn } from '@/lib/utils'
 
 // ─── Not-found state ──────────────────────────────────────────────────────────
@@ -55,6 +58,19 @@ function ProjectNotFound({ slug }: { slug: string }) {
 
 function CaseStudyComingSoonPage({ project }: { project: ProjectDetail }) {
   usePageTitle(project.title)
+  useSEO({
+    title: project.title,
+    description: project.subtitle ?? project.description,
+    url: `/work/${project.slug}`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Work', item: `${config.siteUrl.replace(/\/$/, '')}/work` },
+        { '@type': 'ListItem', position: 2, name: project.title, item: `${config.siteUrl.replace(/\/$/, '')}/work/${project.slug}` },
+      ],
+    },
+  })
   return (
     <main>
       <div className="border-b border-border">
@@ -131,6 +147,19 @@ interface FullCaseStudyPageProps {
 
 function FullCaseStudyPage({ project, caseStudy }: FullCaseStudyPageProps) {
   usePageTitle(project.title)
+  useSEO({
+    title: project.title,
+    description: caseStudy.overview.what ?? project.subtitle ?? '',
+    url: `/work/${project.slug}`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Work', item: `${config.siteUrl.replace(/\/$/, '')}/work` },
+        { '@type': 'ListItem', position: 2, name: project.title, item: `${config.siteUrl.replace(/\/$/, '')}/work/${project.slug}` },
+      ],
+    },
+  })
   return (
     <main>
       <CaseStudyHero project={project} caseStudy={caseStudy} />

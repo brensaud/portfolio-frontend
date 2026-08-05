@@ -11,6 +11,7 @@
  *   §7  WritingCta          — View Projects / Engineering / Contact
  */
 import { usePageTitle } from '@/hooks/use-page-title'
+import { useSEO } from '@/hooks/use-seo'
 import { WritingHero } from '@/features/writing/writing-hero'
 import { FeaturedArticle } from '@/features/writing/featured-article'
 import { ArticleGrid } from '@/features/writing/article-grid'
@@ -19,6 +20,11 @@ import { WritingCta } from '@/features/writing/writing-cta'
 
 export function BlogPage() {
   usePageTitle('Writing')
+  useSEO({
+    title: 'Writing',
+    description: 'Engineering articles on Python, FastAPI, distributed systems, and AI products.',
+    url: '/writing',
+  })
   return (
     <main>
       <WritingHero />
