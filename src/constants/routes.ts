@@ -36,6 +36,7 @@ export const ADMIN_ROUTES = {
   SETTINGS: '/admin/settings',
   RESUME: '/admin/resume',
   CASE_STUDIES: '/admin/case-studies',
+  ANALYTICS: '/admin/analytics',
   ROOT: '/admin',
 } as const
 

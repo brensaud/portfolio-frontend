@@ -1,6 +1,7 @@
 import { Outlet, ScrollRestoration } from 'react-router-dom'
 import { Navbar } from './navbar'
 import { Footer } from './footer'
+import { useAnalytics } from '@/hooks/use-analytics'
 
 /**
  * RootLayout wraps every page in the application.
@@ -17,6 +18,7 @@ import { Footer } from './footer'
  * - Availability badge pulse in Navbar
  */
 export function RootLayout() {
+  useAnalytics()
   return (
     <div className="flex min-h-screen flex-col bg-background font-sans text-text-primary">
       {/* Skip to main content — required for keyboard and screen reader users.

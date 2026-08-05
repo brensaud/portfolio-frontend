@@ -935,3 +935,91 @@ export async function adminUnpublishCaseStudy(id: string): Promise<AdminCaseStud
 export async function adminDeleteCaseStudy(id: string): Promise<void> {
   await adminFetch(`/admin/api/case-studies/${id}`, { method: 'DELETE' })
 }
+
+// ─── Analytics ────────────────────────────────────────────────────────────────
+
+export type AnalyticsPeriod = '7d' | '30d' | 'all'
+
+export interface DailyViews {
+  date: string
+  views: number
+}
+
+export interface AnalyticsSummaryOut {
+  period: AnalyticsPeriod
+  total_views: number
+  unique_sessions: number
+  top_page: string | null
+  daily: DailyViews[]
+}
+
+export interface PageBreakdown {
+  path: string
+  views: number
+}
+
+export interface ReferrerBreakdown {
+  referrer: string
+  views: number
+}
+
+export interface CountryBreakdown {
+  country: string
+  views: number
+}
+
+export interface AnalyticsPagesOut {
+  period: string
+  pages: PageBreakdown[]
+}
+
+export interface AnalyticsReferrersOut {
+  period: string
+  referrers: ReferrerBreakdown[]
+}
+
+export interface AnalyticsCountriesOut {
+  period: string
+  countries: CountryBreakdown[]
+}
+
+/** GET /admin/api/analytics/summary */
+export async function adminGetAnalyticsSummary(
+  period: AnalyticsPeriod = '7d',
+): Promise<AnalyticsSummaryOut> {
+  const res = await adminFetch(`/admin/api/analytics/summary?period=${period}`)
+  return res.json() as Promise<AnalyticsSummaryOut>
+}
+
+/** GET /admin/api/analytics/pages */
+export async function adminGetAnalyticsPages(
+  period: AnalyticsPeriod = '7d',
+  limit = 10,
+): Promise<AnalyticsPagesOut> {
+  const res = await adminFetch(
+    `/admin/api/analytics/pages?period=${period}&limit=${limit}`,
+  )
+  return res.json() as Promise<AnalyticsPagesOut>
+}
+
+/** GET /admin/api/analytics/referrers */
+export async function adminGetAnalyticsReferrers(
+  period: AnalyticsPeriod = '7d',
+  limit = 10,
+): Promise<AnalyticsReferrersOut> {
+  const res = await adminFetch(
+    `/admin/api/analytics/referrers?period=${period}&limit=${limit}`,
+  )
+  return res.json() as Promise<AnalyticsReferrersOut>
+}
+
+/** GET /admin/api/analytics/countries */
+export async function adminGetAnalyticsCountries(
+  period: AnalyticsPeriod = '7d',
+  limit = 10,
+): Promise<AnalyticsCountriesOut> {
+  const res = await adminFetch(
+    `/admin/api/analytics/countries?period=${period}&limit=${limit}`,
+  )
+  return res.json() as Promise<AnalyticsCountriesOut>
+}
