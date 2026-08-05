@@ -642,3 +642,219 @@ export async function adminChangePassword(
     body: JSON.stringify(payload),
   })
 }
+
+// ─── Resume (admin) ───────────────────────────────────────────────────────────
+
+export type CredentialStatus = 'Completed' | 'In progress' | 'Planned' | 'Self-directed'
+
+export interface AdminResumeProfileOut {
+  headline: string
+  summary_paragraphs: string[]
+  pdf_url: string | null
+  updated_at: string
+}
+
+export interface AdminResumeExperienceOut {
+  id: string
+  role: string
+  context: string
+  period: string
+  highlights: string[]
+  sort_order: number
+  updated_at: string
+}
+
+export interface AdminResumeSkillGroupOut {
+  id: string
+  group_name: string
+  skills: string[]
+  sort_order: number
+  updated_at: string
+}
+
+export interface AdminResumeEducationOut {
+  id: string
+  institution: string
+  degree: string
+  status: string
+  notes: string | null
+  sort_order: number
+  updated_at: string
+}
+
+export interface AdminResumeCertificationOut {
+  id: string
+  title: string
+  provider: string
+  status: string
+  sort_order: number
+  updated_at: string
+}
+
+export interface AdminResumeOut {
+  profile: AdminResumeProfileOut
+  experience: AdminResumeExperienceOut[]
+  skill_groups: AdminResumeSkillGroupOut[]
+  education: AdminResumeEducationOut[]
+  certifications: AdminResumeCertificationOut[]
+}
+
+export interface ResumeProfileUpdatePayload {
+  headline: string
+  summary_paragraphs: string[]
+  pdf_url?: string | null
+}
+
+export interface ResumeExperiencePayload {
+  role: string
+  context: string
+  period: string
+  highlights: string[]
+}
+
+export interface ResumeSkillGroupPayload {
+  group_name: string
+  skills: string[]
+}
+
+export interface ResumeEducationPayload {
+  institution: string
+  degree: string
+  status: CredentialStatus
+  notes?: string | null
+}
+
+export interface ResumeCertificationPayload {
+  title: string
+  provider: string
+  status: CredentialStatus
+}
+
+/** GET /admin/api/resume */
+export async function adminGetResume(): Promise<AdminResumeOut> {
+  const res = await adminFetch('/admin/api/resume')
+  return res.json() as Promise<AdminResumeOut>
+}
+
+/** PUT /admin/api/resume/profile */
+export async function adminUpdateResumeProfile(
+  payload: ResumeProfileUpdatePayload,
+): Promise<AdminResumeProfileOut> {
+  const res = await adminFetch('/admin/api/resume/profile', {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminResumeProfileOut>
+}
+
+/** POST /admin/api/resume/experience */
+export async function adminCreateExperience(
+  payload: ResumeExperiencePayload,
+): Promise<AdminResumeExperienceOut> {
+  const res = await adminFetch('/admin/api/resume/experience', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminResumeExperienceOut>
+}
+
+/** PUT /admin/api/resume/experience/{id} */
+export async function adminUpdateExperience(
+  id: string,
+  payload: ResumeExperiencePayload,
+): Promise<AdminResumeExperienceOut> {
+  const res = await adminFetch(`/admin/api/resume/experience/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminResumeExperienceOut>
+}
+
+/** DELETE /admin/api/resume/experience/{id} */
+export async function adminDeleteExperience(id: string): Promise<void> {
+  await adminFetch(`/admin/api/resume/experience/${id}`, { method: 'DELETE' })
+}
+
+/** POST /admin/api/resume/skills */
+export async function adminCreateSkillGroup(
+  payload: ResumeSkillGroupPayload,
+): Promise<AdminResumeSkillGroupOut> {
+  const res = await adminFetch('/admin/api/resume/skills', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminResumeSkillGroupOut>
+}
+
+/** PUT /admin/api/resume/skills/{id} */
+export async function adminUpdateSkillGroup(
+  id: string,
+  payload: ResumeSkillGroupPayload,
+): Promise<AdminResumeSkillGroupOut> {
+  const res = await adminFetch(`/admin/api/resume/skills/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminResumeSkillGroupOut>
+}
+
+/** DELETE /admin/api/resume/skills/{id} */
+export async function adminDeleteSkillGroup(id: string): Promise<void> {
+  await adminFetch(`/admin/api/resume/skills/${id}`, { method: 'DELETE' })
+}
+
+/** POST /admin/api/resume/education */
+export async function adminCreateEducation(
+  payload: ResumeEducationPayload,
+): Promise<AdminResumeEducationOut> {
+  const res = await adminFetch('/admin/api/resume/education', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminResumeEducationOut>
+}
+
+/** PUT /admin/api/resume/education/{id} */
+export async function adminUpdateEducation(
+  id: string,
+  payload: ResumeEducationPayload,
+): Promise<AdminResumeEducationOut> {
+  const res = await adminFetch(`/admin/api/resume/education/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminResumeEducationOut>
+}
+
+/** DELETE /admin/api/resume/education/{id} */
+export async function adminDeleteEducation(id: string): Promise<void> {
+  await adminFetch(`/admin/api/resume/education/${id}`, { method: 'DELETE' })
+}
+
+/** POST /admin/api/resume/certifications */
+export async function adminCreateCertification(
+  payload: ResumeCertificationPayload,
+): Promise<AdminResumeCertificationOut> {
+  const res = await adminFetch('/admin/api/resume/certifications', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminResumeCertificationOut>
+}
+
+/** PUT /admin/api/resume/certifications/{id} */
+export async function adminUpdateCertification(
+  id: string,
+  payload: ResumeCertificationPayload,
+): Promise<AdminResumeCertificationOut> {
+  const res = await adminFetch(`/admin/api/resume/certifications/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminResumeCertificationOut>
+}
+
+/** DELETE /admin/api/resume/certifications/{id} */
+export async function adminDeleteCertification(id: string): Promise<void> {
+  await adminFetch(`/admin/api/resume/certifications/${id}`, { method: 'DELETE' })
+}

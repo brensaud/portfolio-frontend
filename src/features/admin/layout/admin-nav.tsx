@@ -5,7 +5,7 @@
  * Sprint 2: added Contact Messages navigation link.
  */
 
-import { LogOut, Mail, PenLine, Settings, Shield, Briefcase, Signal } from 'lucide-react'
+import { LogOut, Mail, PenLine, Settings, Shield, Briefcase, Signal, FileText } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useAdminAuth } from '@/features/admin/auth/admin-auth-context'
 import { Button } from '@/components/ui/button'
@@ -98,6 +98,20 @@ export function AdminNav() {
         >
           <Settings size={14} aria-hidden="true" />
           Settings
+        </NavLink>
+        <NavLink
+          to={ADMIN_ROUTES.RESUME}
+          className={({ isActive }) =>
+            cn(
+              'flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors',
+              isActive
+                ? 'bg-surface-raised text-text-primary'
+                : 'text-text-secondary hover:text-text-primary',
+            )
+          }
+        >
+          <FileText size={14} aria-hidden="true" />
+          Resume
         </NavLink>
       </nav>
 

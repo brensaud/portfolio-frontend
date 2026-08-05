@@ -11,7 +11,7 @@
  */
 import { Link } from 'react-router-dom'
 import { Download, Mail, FolderOpen } from 'lucide-react'
-import { RESUME_PDF_URL } from '@/data/resume'
+import { useResume } from '@/hooks/use-resume'
 import { Container } from '@/components/ui/container'
 import { buttonVariants } from '@/components/ui/button'
 import { ROUTES } from '@/constants/routes'
@@ -19,7 +19,9 @@ import { SITE_META } from '@/constants/site'
 import { cn } from '@/lib/utils'
 
 export function ResumeHero() {
-  const isPdfAvailable = RESUME_PDF_URL !== '#'
+  const { data } = useResume()
+  const pdfUrl = data?.profile.pdf_url ?? null
+  const isPdfAvailable = pdfUrl !== null
 
   return (
     <div className="border-b border-border">
@@ -45,9 +47,9 @@ export function ResumeHero() {
 
         {/* CTAs */}
         <div className="mt-8 flex flex-wrap gap-3">
-          {isPdfAvailable ? (
+          {isPdfAvailable && pdfUrl ? (
             <a
-              href={RESUME_PDF_URL}
+              href={pdfUrl}
               download
               className={cn(buttonVariants({ variant: 'primary', size: 'lg' }), 'gap-2')}
               aria-label="Download resume as PDF"

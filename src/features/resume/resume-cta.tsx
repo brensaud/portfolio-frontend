@@ -7,14 +7,16 @@
  */
 import { Link } from 'react-router-dom'
 import { Download, FolderOpen, Mail } from 'lucide-react'
-import { RESUME_PDF_URL } from '@/data/resume'
+import { useResume } from '@/hooks/use-resume'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { ROUTES } from '@/constants/routes'
 
 export function ResumeCta() {
-  const isPdfAvailable = RESUME_PDF_URL !== '#'
+  const { data } = useResume()
+  const pdfUrl = data?.profile.pdf_url ?? null
+  const isPdfAvailable = pdfUrl !== null
 
   return (
     <section
@@ -45,9 +47,9 @@ export function ResumeCta() {
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          {isPdfAvailable ? (
+          {isPdfAvailable && pdfUrl ? (
             <a
-              href={RESUME_PDF_URL}
+              href={pdfUrl}
               download
               className={cn(buttonVariants({ variant: 'primary', size: 'lg' }), 'gap-2')}
               aria-label="Download resume as PDF"
