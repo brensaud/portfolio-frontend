@@ -26,17 +26,14 @@ import { Badge } from '@/components/ui/badge'
 import { Container } from '@/components/ui/container'
 import { Section } from '@/components/ui/section'
 import { Grid } from '@/components/ui/grid'
-import { PROJECTS, type Project } from '@/data/projects'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useProjects } from '@/features/projects/use-projects'
+import { type ProjectListItem } from '@/lib/projects-api'
 import { workDetailPath } from '@/constants/routes'
-
-// ─── Data ─────────────────────────────────────────────────────────────────────
-
-// Show the first 3 projects from the canonical registry
-const HOME_FEATURED = PROJECTS.slice(0, 3)
 
 // ─── ProjectCard ──────────────────────────────────────────────────────────────
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project }: { project: ProjectListItem }) {
   const cardId = `home-project-card-${project.slug}`
   const caseStudyPath = workDetailPath(project.slug)
 
@@ -51,13 +48,11 @@ function ProjectCard({ project }: { project: Project }) {
     >
       {/* Card content */}
       <div className="flex flex-1 flex-col gap-4 p-6">
-        {/* Category badges */}
+        {/* Category badge */}
         <div className="flex flex-wrap gap-1.5">
-          {project.categories.map(cat => (
-            <Badge key={cat} variant="accent" size="sm">
-              {cat}
-            </Badge>
-          ))}
+          <Badge variant="accent" size="sm">
+            {project.category}
+          </Badge>
         </div>
 
         {/* Title */}
@@ -75,25 +70,10 @@ function ProjectCard({ project }: { project: Project }) {
           </Link>
         </h3>
 
-        {/* Problem */}
-        <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-text-tertiary">
-            Problem
-          </p>
-          <p className="text-sm leading-relaxed text-text-secondary">
-            {project.problem}
-          </p>
-        </div>
-
-        {/* Solution */}
-        <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-text-tertiary">
-            Solution
-          </p>
-          <p className="text-sm leading-relaxed text-text-secondary">
-            {project.solution}
-          </p>
-        </div>
+        {/* Description */}
+        <p className="text-sm leading-relaxed text-text-secondary">
+          {project.description}
+        </p>
 
         {/* Tech stack */}
         <div
@@ -101,7 +81,7 @@ function ProjectCard({ project }: { project: Project }) {
           role="list"
           aria-label={`Technologies used in ${project.title}`}
         >
-          {project.techStack.slice(0, 5).map(t => (
+          {project.tech_stack.slice(0, 5).map(t => (
             <span key={t} role="listitem">
               <Badge variant="outline" size="sm">
                 {t}
@@ -139,6 +119,9 @@ function ProjectCard({ project }: { project: Project }) {
 // ─── Section ──────────────────────────────────────────────────────────────────
 
 export function FeaturedProjectsSection() {
+  const { data, isLoading } = useProjects({ featured: true, page_size: 3 })
+  const projects = data?.items ?? []
+
   return (
     <Section aria-labelledby="featured-projects-heading">
       <Container>
@@ -160,11 +143,24 @@ export function FeaturedProjectsSection() {
         </div>
 
         {/* Project cards */}
-        <Grid cols={3} gap={6}>
-          {HOME_FEATURED.map(project => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </Grid>
+        {isLoading ? (
+          <Grid cols={3} gap={6}>
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-6">
+                <Skeleton variant="text" className="w-16" />
+                <Skeleton variant="text" className="w-3/4 h-6" />
+                <Skeleton variant="text" className="w-full" />
+                <Skeleton variant="text" className="w-2/3" />
+              </div>
+            ))}
+          </Grid>
+        ) : projects.length > 0 ? (
+          <Grid cols={3} gap={6}>
+            {projects.map(project => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </Grid>
+        ) : null}
       </Container>
     </Section>
   )

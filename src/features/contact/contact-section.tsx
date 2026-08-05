@@ -30,6 +30,7 @@ import { Container } from '@/components/ui/container'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { submitContactMessage, ApiError, NetworkError } from '@/lib/contact-api'
+import { useProfile } from '@/hooks/use-profile'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -108,6 +109,12 @@ const OPEN_TO = [
 ] as const
 
 function ContactInfo() {
+  const { data: profile } = useProfile()
+
+  const email   = profile?.email    ?? SITE_META.email
+  const github  = profile?.github   ?? SITE_META.github
+  const linkedin = profile?.linkedin ?? SITE_META.linkedin
+
   return (
     <aside aria-label="Contact information and availability">
       {/* Direct contact */}
@@ -116,46 +123,52 @@ function ContactInfo() {
           Direct contact
         </h2>
         <ul className="space-y-3">
-          <li>
-            <a
-              href={`mailto:${SITE_META.email}`}
-              className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-text-primary"
-              aria-label={`Email ${SITE_META.email}`}
-            >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-raised">
-                <Mail size={14} className="text-accent" aria-hidden />
-              </span>
-              {SITE_META.email}
-            </a>
-          </li>
-          <li>
-            <a
-              href={SITE_META.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-text-primary"
-              aria-label="GitHub profile (opens in new tab)"
-            >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-raised">
-                <Github size={14} className="text-accent" aria-hidden />
-              </span>
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a
-              href={SITE_META.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-text-primary"
-              aria-label="LinkedIn profile (opens in new tab)"
-            >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-raised">
-                <Linkedin size={14} className="text-accent" aria-hidden />
-              </span>
-              LinkedIn
-            </a>
-          </li>
+          {email && (
+            <li>
+              <a
+                href={`mailto:${email}`}
+                className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-text-primary"
+                aria-label={`Email ${email}`}
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-raised">
+                  <Mail size={14} className="text-accent" aria-hidden />
+                </span>
+                {email}
+              </a>
+            </li>
+          )}
+          {github && (
+            <li>
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-text-primary"
+                aria-label="GitHub profile (opens in new tab)"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-raised">
+                  <Github size={14} className="text-accent" aria-hidden />
+                </span>
+                GitHub
+              </a>
+            </li>
+          )}
+          {linkedin && (
+            <li>
+              <a
+                href={linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-text-primary"
+                aria-label="LinkedIn profile (opens in new tab)"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-raised">
+                  <Linkedin size={14} className="text-accent" aria-hidden />
+                </span>
+                LinkedIn
+              </a>
+            </li>
+          )}
         </ul>
       </div>
 
@@ -192,6 +205,8 @@ function ContactInfo() {
 const INITIAL_DATA: FormData = { name: '', email: '', subject: '', message: '' }
 
 function ContactForm() {
+  const { data: profile } = useProfile()
+  const fallbackEmail = profile?.email ?? SITE_META.email
   const [data,    setData   ] = useState<FormData>(INITIAL_DATA)
   const [errors,  setErrors ] = useState<FormErrors>({})
   const [state,   setState  ] = useState<FormState>('idle')
@@ -299,9 +314,13 @@ function ContactForm() {
         </p>
         <p className="mb-6 text-sm text-text-secondary">
           You can also email me directly at{' '}
-          <a href={`mailto:${SITE_META.email}`} className="text-accent hover:underline">
-            {SITE_META.email}
-          </a>
+          {fallbackEmail ? (
+            <a href={`mailto:${fallbackEmail}`} className="text-accent hover:underline">
+              {fallbackEmail}
+            </a>
+          ) : (
+            'the address in my profile'
+          )}
           .
         </p>
         <button

@@ -1,15 +1,14 @@
 /**
  * ProjectDetailPage — individual project case study at /work/:slug.
  *
- * Dynamic route: reads the `slug` URL param, looks up the matching `Project`
- * from the canonical PROJECTS registry and the matching `CaseStudy` from
- * CASE_STUDIES. Renders the full case study page for projects that have one;
- * shows a "coming soon" state for projects that do not yet have case study
- * content.
+ * Project existence is validated via the Projects API (useProject).
+ * Rich case-study content remains in CASE_STUDIES static data.
+ * CaseStudyHero still receives the static Project type for now;
+ * migration to fully managed project data is deferred to a later sprint.
  */
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import { PROJECTS, STATUS_BADGE_VARIANT, type Project } from '@/data/projects'
+import { PROJECTS, type Project } from '@/data/projects'
 import { CASE_STUDIES, type CaseStudy } from '@/data/case-studies'
 import { CaseStudyHero } from '@/features/case-study/case-study-hero'
 import { CaseStudyOverview } from '@/features/case-study/case-study-overview'
@@ -18,9 +17,12 @@ import { CaseStudyQuality } from '@/features/case-study/case-study-quality'
 import { CaseStudyCta } from '@/features/case-study/case-study-cta'
 import { Container } from '@/components/ui/container'
 import { Badge } from '@/components/ui/badge'
+import { Skeleton } from '@/components/ui/skeleton'
 import { buttonVariants } from '@/components/ui/button'
 import { ROUTES } from '@/constants/routes'
 import { usePageTitle } from '@/hooks/use-page-title'
+import { useProject } from '@/features/projects/use-projects'
+import { type ProjectDetail } from '@/lib/projects-api'
 import { cn } from '@/lib/utils'
 
 // ─── Not-found state ──────────────────────────────────────────────────────────
@@ -49,7 +51,7 @@ function ProjectNotFound({ slug }: { slug: string }) {
 
 // ─── Coming-soon state ────────────────────────────────────────────────────────
 
-function CaseStudyComingSoonPage({ project }: { project: Project }) {
+function CaseStudyComingSoonPage({ project }: { project: ProjectDetail }) {
   usePageTitle(project.title)
   return (
     <main>
@@ -65,20 +67,17 @@ function CaseStudyComingSoonPage({ project }: { project: Project }) {
           </Link>
 
           <div className="mt-6 flex flex-wrap gap-2">
-            {project.categories.map(cat => (
-              <Badge key={cat} variant="accent" size="sm">{cat}</Badge>
-            ))}
-            <Badge variant={STATUS_BADGE_VARIANT[project.status]} size="sm">
-              {project.status}
-            </Badge>
+            <Badge variant="accent" size="sm">{project.category}</Badge>
           </div>
 
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
             {project.title}
           </h1>
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-text-secondary">
-            {project.subtitle}
-          </p>
+          {project.subtitle && (
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-text-secondary">
+              {project.subtitle}
+            </p>
+          )}
         </Container>
       </div>
 
@@ -147,16 +146,37 @@ export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const resolvedSlug = slug ?? ''
 
-  const project   = PROJECTS.find(p => p.slug === resolvedSlug)
-  const caseStudy = CASE_STUDIES.find(cs => cs.slug === resolvedSlug)
+  // API controls whether the project exists (published only).
+  const { data: apiProject, isLoading, isError } = useProject(resolvedSlug)
 
-  if (!project) {
+  if (isLoading) {
+    return (
+      <main className="flex min-h-[60vh] flex-col gap-4 px-6 pt-16">
+        <Container>
+          <Skeleton variant="text" className="w-32 h-4" />
+          <Skeleton variant="text" className="mt-6 w-2/3 h-10" />
+          <Skeleton variant="text" className="mt-3 w-full" />
+        </Container>
+      </main>
+    )
+  }
+
+  if (isError || !apiProject) {
     return <ProjectNotFound slug={resolvedSlug} />
   }
 
+  const caseStudy = CASE_STUDIES.find(cs => cs.slug === resolvedSlug)
+
   if (!caseStudy) {
-    return <CaseStudyComingSoonPage project={project} />
+    return <CaseStudyComingSoonPage project={apiProject} />
   }
 
-  return <FullCaseStudyPage project={project} caseStudy={caseStudy} />
+  // CaseStudyHero uses the static Project type; look up from PROJECTS for now.
+  // This bridge is intentional — full case-study API integration is a later sprint.
+  const staticProject = PROJECTS.find(p => p.slug === resolvedSlug)
+  if (!staticProject) {
+    return <CaseStudyComingSoonPage project={apiProject} />
+  }
+
+  return <FullCaseStudyPage project={staticProject} caseStudy={caseStudy} />
 }

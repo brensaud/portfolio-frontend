@@ -6,7 +6,8 @@
  */
 import { Container } from '@/components/ui/container'
 import { Badge } from '@/components/ui/badge'
-import { AVAILABILITY_STATUS } from '@/constants/site'
+import { type AvailabilityStatus } from '@/constants/site'
+import { useAvailability } from '@/hooks/use-availability'
 
 const AVAILABILITY_CONFIG = {
   available: {
@@ -30,7 +31,9 @@ const AVAILABILITY_CONFIG = {
 }
 
 export function ContactHero() {
-  const config = AVAILABILITY_CONFIG[AVAILABILITY_STATUS]
+  const { data: availability } = useAvailability()
+  const status: AvailabilityStatus = availability?.status ?? 'available'
+  const config = AVAILABILITY_CONFIG[status]
 
   return (
     <div className="border-b border-border">

@@ -21,7 +21,8 @@ import { buttonVariants } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Container } from '@/components/ui/container'
 import { ROUTES } from '@/constants/routes'
-import { AVAILABILITY_STATUS, SITE_META, type AvailabilityStatus } from '@/constants/site'
+import { SITE_META, type AvailabilityStatus } from '@/constants/site'
+import { useAvailability } from '@/hooks/use-availability'
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -46,7 +47,9 @@ const CORE_STACK = [
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function HeroSection() {
-  const { label, variant, dotClass } = AVAILABILITY_COPY[AVAILABILITY_STATUS]
+  const { data: availability } = useAvailability()
+  const status: AvailabilityStatus = availability?.status ?? 'available'
+  const { label, variant, dotClass } = AVAILABILITY_COPY[status]
 
   return (
     <section

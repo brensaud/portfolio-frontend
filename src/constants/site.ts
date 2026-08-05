@@ -20,10 +20,7 @@ export const SITE_META = {
 } as const
 
 /**
- * Availability status shown in the hero and nav.
- * This is the SINGLE SOURCE OF TRUTH — do not hardcode status elsewhere.
- *
- * Source: VISUAL_DESIGN_SYSTEM.md Section 5 / UI_SPECIFICATION.md Section 2
+ * Availability status type — matches backend AvailabilityStatus enum.
+ * The runtime value is fetched from GET /api/v1/availability via useAvailability().
  */
-export const AVAILABILITY_STATUS = 'available' as const
 export type AvailabilityStatus = 'available' | 'limited' | 'unavailable'

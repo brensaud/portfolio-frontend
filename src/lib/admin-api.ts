@@ -391,3 +391,254 @@ export async function adminArchiveArticle(id: string): Promise<AdminArticleDetai
 export async function adminDeleteArticle(id: string): Promise<void> {
   await adminFetch(`/admin/api/articles/${id}`, { method: 'DELETE' })
 }
+
+// ─── Projects ─────────────────────────────────────────────────────────────────
+
+export type AdminProjectStatus = 'draft' | 'published' | 'archived'
+export type AdminProjectSort = 'display_order_asc' | 'created_at_desc' | 'created_at_asc'
+
+export interface AdminProjectLink {
+  label: string
+  href: string
+  type: string
+}
+
+export interface AdminProjectSummary {
+  id: string
+  slug: string
+  title: string
+  subtitle: string | null
+  category: string
+  status: AdminProjectStatus
+  is_featured: boolean
+  display_order: number
+  thumbnail_url: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface AdminProjectDetail extends AdminProjectSummary {
+  description: string
+  tech_stack: string[]
+  links: AdminProjectLink[]
+}
+
+export interface AdminProjectsPage {
+  items: AdminProjectSummary[]
+  total: number
+  page: number
+  page_size: number
+  pages: number
+}
+
+export interface AdminProjectsQuery {
+  page?: number
+  page_size?: number
+  status?: AdminProjectStatus | null
+  search?: string
+  sort?: AdminProjectSort
+}
+
+export interface ProjectCreatePayload {
+  title: string
+  description: string
+  category: string
+  subtitle?: string | null
+  tech_stack?: string[]
+  is_featured?: boolean
+  display_order?: number
+  links?: AdminProjectLink[]
+  thumbnail_url?: string | null
+}
+
+export interface ProjectUpdatePayload {
+  title?: string
+  subtitle?: string | null
+  description?: string
+  category?: string
+  tech_stack?: string[]
+  is_featured?: boolean
+  display_order?: number
+  links?: AdminProjectLink[]
+  thumbnail_url?: string | null
+  clear_thumbnail?: boolean
+}
+
+export interface ProjectReorderPayload {
+  items: Array<{ id: string; display_order: number }>
+}
+
+/** GET /admin/api/projects */
+export async function adminGetProjects(
+  query: AdminProjectsQuery = {},
+): Promise<AdminProjectsPage> {
+  const params = new URLSearchParams()
+  if (query.page != null) params.set('page', String(query.page))
+  if (query.page_size != null) params.set('page_size', String(query.page_size))
+  if (query.status) params.set('status', query.status)
+  if (query.search?.trim()) params.set('search', query.search.trim())
+  if (query.sort) params.set('sort', query.sort)
+
+  const qs = params.toString()
+  const res = await adminFetch(`/admin/api/projects${qs ? `?${qs}` : ''}`)
+  return res.json() as Promise<AdminProjectsPage>
+}
+
+/** GET /admin/api/projects/{id} */
+export async function adminGetProject(id: string): Promise<AdminProjectDetail> {
+  const res = await adminFetch(`/admin/api/projects/${id}`)
+  return res.json() as Promise<AdminProjectDetail>
+}
+
+/** POST /admin/api/projects */
+export async function adminCreateProject(
+  payload: ProjectCreatePayload,
+): Promise<AdminProjectDetail> {
+  const res = await adminFetch('/admin/api/projects', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminProjectDetail>
+}
+
+/** PUT /admin/api/projects/{id} */
+export async function adminUpdateProject(
+  id: string,
+  payload: ProjectUpdatePayload,
+): Promise<AdminProjectDetail> {
+  const res = await adminFetch(`/admin/api/projects/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminProjectDetail>
+}
+
+/** PATCH /admin/api/projects/{id}/publish */
+export async function adminPublishProject(id: string): Promise<AdminProjectDetail> {
+  const res = await adminFetch(`/admin/api/projects/${id}/publish`, { method: 'PATCH' })
+  return res.json() as Promise<AdminProjectDetail>
+}
+
+/** PATCH /admin/api/projects/{id}/unpublish */
+export async function adminUnpublishProject(id: string): Promise<AdminProjectDetail> {
+  const res = await adminFetch(`/admin/api/projects/${id}/unpublish`, { method: 'PATCH' })
+  return res.json() as Promise<AdminProjectDetail>
+}
+
+/** PATCH /admin/api/projects/{id}/archive */
+export async function adminArchiveProject(id: string): Promise<AdminProjectDetail> {
+  const res = await adminFetch(`/admin/api/projects/${id}/archive`, { method: 'PATCH' })
+  return res.json() as Promise<AdminProjectDetail>
+}
+
+/** PATCH /admin/api/projects/{id}/feature */
+export async function adminFeatureProject(id: string): Promise<AdminProjectDetail> {
+  const res = await adminFetch(`/admin/api/projects/${id}/feature`, { method: 'PATCH' })
+  return res.json() as Promise<AdminProjectDetail>
+}
+
+/** DELETE /admin/api/projects/{id} */
+export async function adminDeleteProject(id: string): Promise<void> {
+  await adminFetch(`/admin/api/projects/${id}`, { method: 'DELETE' })
+}
+
+/** PATCH /admin/api/projects/reorder */
+export async function adminReorderProjects(payload: ProjectReorderPayload): Promise<void> {
+  await adminFetch('/admin/api/projects/reorder', {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  })
+}
+
+// ─── Availability ─────────────────────────────────────────────────────────────
+
+export type AdminAvailabilityStatus = 'available' | 'limited' | 'unavailable'
+
+export interface AdminAvailabilityOut {
+  id: number
+  status: AdminAvailabilityStatus
+  available_from: string | null
+  message: string | null
+  notice_period_weeks: number | null
+  updated_at: string
+}
+
+export interface AvailabilityUpdatePayload {
+  status: AdminAvailabilityStatus
+  available_from?: string | null
+  message?: string | null
+  notice_period_weeks?: number | null
+}
+
+/** GET /admin/api/availability */
+export async function adminGetAvailability(): Promise<AdminAvailabilityOut> {
+  const res = await adminFetch('/admin/api/availability')
+  return res.json() as Promise<AdminAvailabilityOut>
+}
+
+/** PUT /admin/api/availability */
+export async function adminUpdateAvailability(
+  payload: AvailabilityUpdatePayload,
+): Promise<AdminAvailabilityOut> {
+  const res = await adminFetch('/admin/api/availability', {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminAvailabilityOut>
+}
+
+// ─── Settings / Profile ───────────────────────────────────────────────────────
+
+export interface AdminProfileOut {
+  name: string
+  role: string
+  tagline: string
+  bio: string | null
+  github: string | null
+  linkedin: string | null
+  email: string | null
+  twitter_handle: string | null
+}
+
+export interface ProfileUpdatePayload {
+  name: string
+  role: string
+  tagline: string
+  bio?: string | null
+  github?: string | null
+  linkedin?: string | null
+  email?: string | null
+  twitter_handle?: string | null
+}
+
+export interface PasswordChangePayload {
+  current_password: string
+  new_password: string
+}
+
+/** GET /admin/api/settings/profile */
+export async function adminGetProfile(): Promise<AdminProfileOut> {
+  const res = await adminFetch('/admin/api/settings/profile')
+  return res.json() as Promise<AdminProfileOut>
+}
+
+/** PUT /admin/api/settings/profile */
+export async function adminUpdateProfile(
+  payload: ProfileUpdatePayload,
+): Promise<AdminProfileOut> {
+  const res = await adminFetch('/admin/api/settings/profile', {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  })
+  return res.json() as Promise<AdminProfileOut>
+}
+
+/** PATCH /admin/api/auth/password */
+export async function adminChangePassword(
+  payload: PasswordChangePayload,
+): Promise<void> {
+  await adminFetch('/admin/api/auth/password', {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  })
+}

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { FOOTER_LINKS } from '@/constants/navigation'
 import { ROUTES } from '@/constants/routes'
 import { SITE_META } from '@/constants/site'
+import { useProfile } from '@/hooks/use-profile'
 
 /**
  * Footer — persistent site footer.
@@ -17,6 +18,10 @@ import { SITE_META } from '@/constants/site'
  */
 export function Footer() {
   const currentYear = new Date().getFullYear()
+  const { data: profile } = useProfile()
+
+  const github   = profile?.github   ?? SITE_META.github
+  const linkedin = profile?.linkedin ?? SITE_META.linkedin
 
   return (
     <footer className="border-t border-border bg-background">
@@ -34,24 +39,28 @@ export function Footer() {
 
             {/* Social links */}
             <div className="mt-1 flex items-center gap-4">
-              <a
-                href={SITE_META.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-text-tertiary transition-colors hover:text-text-secondary"
-                aria-label="GitHub profile"
-              >
-                GitHub
-              </a>
-              <a
-                href={SITE_META.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-text-tertiary transition-colors hover:text-text-secondary"
-                aria-label="LinkedIn profile"
-              >
-                LinkedIn
-              </a>
+              {github && (
+                <a
+                  href={github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-text-tertiary transition-colors hover:text-text-secondary"
+                  aria-label="GitHub profile"
+                >
+                  GitHub
+                </a>
+              )}
+              {linkedin && (
+                <a
+                  href={linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-text-tertiary transition-colors hover:text-text-secondary"
+                  aria-label="LinkedIn profile"
+                >
+                  LinkedIn
+                </a>
+              )}
             </div>
           </div>
 

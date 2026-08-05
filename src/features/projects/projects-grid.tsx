@@ -29,11 +29,9 @@ import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { Container } from '@/components/ui/container'
 import { Section } from '@/components/ui/section'
-import {
-  PROJECTS,
-  STATUS_BADGE_VARIANT,
-  type Project,
-} from '@/data/projects'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useProjects } from '@/features/projects/use-projects'
+import { type ProjectListItem } from '@/lib/projects-api'
 import { workDetailPath } from '@/constants/routes'
 
 // ─── Filter config ────────────────────────────────────────────────────────────
@@ -47,7 +45,7 @@ function isFilterOption(value: string): value is FilterOption {
 
 // ─── ProjectCard ──────────────────────────────────────────────────────────────
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project }: { project: ProjectListItem }) {
   const cardId = `project-${project.slug}`
   const caseStudyPath = workDetailPath(project.slug)
 
@@ -64,13 +62,8 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-1 flex-col gap-4 p-6">
         {/* Category + status badges */}
         <div className="flex flex-wrap items-center gap-1.5">
-          {project.categories.map(cat => (
-            <Badge key={cat} variant="accent" size="sm">
-              {cat}
-            </Badge>
-          ))}
-          <Badge variant={STATUS_BADGE_VARIANT[project.status]} size="sm">
-            {project.status}
+          <Badge variant="accent" size="sm">
+            {project.category}
           </Badge>
         </div>
 
@@ -97,23 +90,10 @@ function ProjectCard({ project }: { project: Project }) {
           </p>
         </div>
 
-        {/* Problem */}
+        {/* Description */}
         <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-text-tertiary">
-            Problem
-          </p>
           <p className="text-sm leading-relaxed text-text-secondary">
-            {project.problem}
-          </p>
-        </div>
-
-        {/* Solution */}
-        <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-text-tertiary">
-            Solution
-          </p>
-          <p className="text-sm leading-relaxed text-text-secondary">
-            {project.solution}
+            {project.description}
           </p>
         </div>
 
@@ -123,19 +103,19 @@ function ProjectCard({ project }: { project: Project }) {
           role="list"
           aria-label={`Technologies in ${project.title}`}
         >
-          {project.techStack.slice(0, 5).map(t => (
+          {project.tech_stack.slice(0, 5).map(t => (
             <span key={t} role="listitem">
               <Badge variant="outline" size="sm">
                 {t}
               </Badge>
             </span>
           ))}
-          {project.techStack.length > 5 && (
+          {project.tech_stack.length > 5 && (
             <span
               className="flex items-center text-xs text-text-tertiary"
-              aria-label={`and ${project.techStack.length - 5} more technologies`}
+              aria-label={`and ${project.tech_stack.length - 5} more technologies`}
             >
-              +{project.techStack.length - 5}
+              +{project.tech_stack.length - 5}
             </span>
           )}
         </div>
@@ -224,18 +204,14 @@ export function ProjectsGridSection() {
     }
   }
 
-  // Derive filtered list — cast is safe: we checked !== 'All' in the filter
-  const filteredProjects =
-    activeFilter === 'All'
-      ? PROJECTS
-      : PROJECTS.filter(p =>
-          (p.categories as readonly string[]).includes(activeFilter),
-        )
+  const categoryParam = activeFilter === 'All' ? undefined : activeFilter
+  const { data, isLoading } = useProjects({ category: categoryParam })
+  const projects = data?.items ?? []
 
   const resultLabel =
     activeFilter === 'All'
-      ? `Showing all ${filteredProjects.length} projects`
-      : `Showing ${filteredProjects.length} ${activeFilter} project${filteredProjects.length === 1 ? '' : 's'}`
+      ? `Showing all ${data?.total ?? 0} projects`
+      : `Showing ${data?.total ?? 0} ${activeFilter} project${(data?.total ?? 0) === 1 ? '' : 's'}`
 
   return (
     <Section
@@ -274,14 +250,24 @@ export function ProjectsGridSection() {
         </p>
 
         {/* Project grid */}
-        {filteredProjects.length > 0 ? (
+        {isLoading ? (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map(project => (
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-6">
+                <Skeleton variant="text" className="w-16" />
+                <Skeleton variant="text" className="w-3/4 h-5" />
+                <Skeleton variant="text" className="w-full" />
+                <Skeleton variant="text" className="w-2/3" />
+              </div>
+            ))}
+          </div>
+        ) : projects.length > 0 ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map(project => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         ) : (
-          // Empty state — shouldn't occur with current data, but required for robustness
           <div className="py-20 text-center">
             <p className="text-base text-text-secondary">
               No projects in the{' '}

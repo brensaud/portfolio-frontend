@@ -31,6 +31,9 @@ export const ADMIN_ROUTES = {
   DASHBOARD: '/admin/dashboard',
   CONTACT_MESSAGES: '/admin/contact-messages',
   ARTICLES: '/admin/articles',
+  PROJECTS: '/admin/projects',
+  AVAILABILITY: '/admin/availability',
+  SETTINGS: '/admin/settings',
   ROOT: '/admin',
 } as const
 

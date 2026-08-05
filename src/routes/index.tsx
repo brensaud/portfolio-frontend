@@ -17,6 +17,9 @@ import { AdminLoginPage } from '@/pages/admin/admin-login-page'
 import { AdminDashboardPage } from '@/pages/admin/admin-dashboard-page'
 import { AdminContactMessagesPage } from '@/pages/admin/admin-contact-messages-page'
 import { AdminArticlesPage } from '@/pages/admin/admin-articles-page'
+import { AdminProjectsPage } from '@/pages/admin/admin-projects-page'
+import { AdminAvailabilityPage } from '@/pages/admin/admin-availability-page'
+import { AdminSettingsPage } from '@/pages/admin/admin-settings-page'
 import { AdminLayout } from '@/features/admin/layout/admin-layout'
 import { RequireAdmin } from '@/features/admin/shared/require-admin'
 import { ADMIN_ROUTES } from '@/constants/routes'
@@ -78,6 +81,9 @@ export const routes: RouteObject[] = [
       { path: 'dashboard', element: <AdminDashboardPage /> },
       { path: 'contact-messages', element: <AdminContactMessagesPage /> },
       { path: 'articles', element: <AdminArticlesPage /> },
+      { path: 'projects', element: <AdminProjectsPage /> },
+      { path: 'availability', element: <AdminAvailabilityPage /> },
+      { path: 'settings', element: <AdminSettingsPage /> },
       // Catch-all for future /admin/* routes not yet implemented
       { path: '*', element: <Navigate to={ADMIN_ROUTES.DASHBOARD} replace /> },
     ],

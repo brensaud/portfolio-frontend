@@ -24,13 +24,31 @@ import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { Container } from '@/components/ui/container'
 import { Section } from '@/components/ui/section'
-import { PROJECTS, STATUS_BADGE_VARIANT } from '@/data/projects'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useProjects } from '@/features/projects/use-projects'
 import { workDetailPath } from '@/constants/routes'
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function FeaturedProjectSection() {
-  const project = PROJECTS.find(p => p.featured)
+  const { data, isLoading } = useProjects({ featured: true, page_size: 1 })
+  const project = data?.items[0]
+
+  if (isLoading) {
+    return (
+      <Section aria-labelledby="featured-project-title">
+        <Container>
+          <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-text-tertiary">Featured Project</p>
+          <div className="rounded-2xl border border-accent/25 bg-surface p-7 sm:p-10 space-y-4">
+            <div className="flex gap-2"><Skeleton variant="text" className="w-20" /></div>
+            <Skeleton variant="text" className="w-3/4 h-8" />
+            <Skeleton variant="text" className="w-full" />
+          </div>
+        </Container>
+      </Section>
+    )
+  }
+
   if (!project) return null
 
   const caseStudyPath = workDetailPath(project.slug)
@@ -57,13 +75,8 @@ export function FeaturedProjectSection() {
             <div className="flex flex-1 flex-col gap-5">
               {/* Badges */}
               <div className="flex flex-wrap items-center gap-2">
-                {project.categories.map(cat => (
-                  <Badge key={cat} variant="accent" size="sm">
-                    {cat}
-                  </Badge>
-                ))}
-                <Badge variant={STATUS_BADGE_VARIANT[project.status]} size="sm">
-                  {project.status}
+                <Badge variant="accent" size="sm">
+                  {project.category}
                 </Badge>
               </div>
 
@@ -94,26 +107,6 @@ export function FeaturedProjectSection() {
               <p className="text-base leading-relaxed text-text-secondary">
                 {project.description}
               </p>
-
-              {/* Problem / Solution */}
-              <div className="space-y-4">
-                <div>
-                  <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-text-tertiary">
-                    Problem
-                  </p>
-                  <p className="text-sm leading-relaxed text-text-secondary">
-                    {project.problem}
-                  </p>
-                </div>
-                <div>
-                  <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-text-tertiary">
-                    Solution
-                  </p>
-                  <p className="text-sm leading-relaxed text-text-secondary">
-                    {project.solution}
-                  </p>
-                </div>
-              </div>
 
               {/* CTA */}
               <div className="mt-2">
@@ -147,7 +140,7 @@ export function FeaturedProjectSection() {
                   className="space-y-2"
                   aria-label={`Technologies used in ${project.title}`}
                 >
-                  {project.techStack.map(tech => (
+                  {project.tech_stack.map(tech => (
                     <li
                       key={tech}
                       className="flex items-center gap-2 text-sm text-text-secondary"
@@ -157,27 +150,6 @@ export function FeaturedProjectSection() {
                         aria-hidden="true"
                       />
                       {tech}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Engineering Highlights */}
-              <div>
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-text-tertiary">
-                  Engineering Focus
-                </p>
-                <ul
-                  role="list"
-                  className="space-y-2"
-                  aria-label={`Engineering highlights of ${project.title}`}
-                >
-                  {project.highlights.map(h => (
-                    <li
-                      key={h}
-                      className="text-xs leading-relaxed text-text-secondary"
-                    >
-                      {h}
                     </li>
                   ))}
                 </ul>

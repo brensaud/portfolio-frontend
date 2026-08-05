@@ -11,7 +11,7 @@
  */
 
 import { useCallback, useState } from 'react'
-import { AlertCircle, ChevronLeft, ChevronRight, Eye, Loader2, PenLine, Trash2 } from 'lucide-react'
+import { AlertCircle, ChevronLeft, ChevronRight, Eye, Loader2, PenLine, Pencil, Plus, Trash2 } from 'lucide-react'
 import { usePageTitle } from '@/hooks/use-page-title'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -32,6 +32,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { type AdminArticleStatus, type AdminArticleSummary } from '@/lib/admin-api'
+import { ArticleFormDialog } from '@/features/admin/articles/article-form-dialog'
 import { ArticleStatusBadge } from '@/features/admin/articles/article-status-badge'
 import {
   useAdminArticles,
@@ -79,6 +80,7 @@ export function AdminArticlesPage() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
   const [pendingDeleteTitle, setPendingDeleteTitle] = useState('')
+  const [formArticleId, setFormArticleId] = useState<string | 'new' | null>(null)
 
   const publish   = usePublishArticle()
   const unpublish = useUnpublishArticle()
@@ -126,7 +128,13 @@ export function AdminArticlesPage() {
       {/* Page header */}
       <div className="mb-6">
         <p className="text-xs font-medium uppercase tracking-widest text-text-tertiary">Admin</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">Articles</h1>
+        <div className="flex items-center justify-between">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">Articles</h1>
+          <Button variant="primary" size="sm" onClick={() => setFormArticleId('new')}>
+            <Plus size={14} aria-hidden />
+            New article
+          </Button>
+        </div>
         {data && (
           <p className="mt-1 text-sm text-text-secondary">
             {data.total === 0 ? 'No articles' : `${data.total} article${data.total === 1 ? '' : 's'}`}
@@ -213,7 +221,18 @@ export function AdminArticlesPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1">
-                      {/* Publish / Unpublish */}
+                      {/* Edit */}
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={anyPending}
+                        onClick={() => setFormArticleId(article.id)}
+                        title="Edit"
+                        aria-label={`Edit ${article.title}`}
+                      >
+                        <Pencil size={14} aria-hidden />
+                      </Button>
+                      {/* Publish / Unpublish */}}
                       {article.status === 'draft' && (
                         <Button
                           variant="ghost"
@@ -312,6 +331,11 @@ export function AdminArticlesPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <ArticleFormDialog
+        articleId={formArticleId}
+        onClose={() => setFormArticleId(null)}
+      />
     </div>
   )
 }

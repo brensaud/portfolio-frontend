@@ -12,12 +12,13 @@ import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { ROUTES, workDetailPath } from '@/constants/routes'
-import { PROJECTS } from '@/data/projects'
+import { useProjects } from '@/features/projects/use-projects'
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function ProjectsCtaSection() {
-  const featuredProject = PROJECTS.find(p => p.featured)
+  const { data } = useProjects({ featured: true, page_size: 1 })
+  const featuredProject = data?.items[0]
 
   return (
     <section
