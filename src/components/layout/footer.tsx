@@ -3,6 +3,7 @@ import { FOOTER_LINKS } from '@/constants/navigation'
 import { ROUTES } from '@/constants/routes'
 import { SITE_META } from '@/constants/site'
 import { useProfile } from '@/hooks/use-profile'
+import { NewsletterCapture } from '@/components/shared/newsletter-capture'
 
 /**
  * Footer — persistent site footer.
@@ -87,10 +88,14 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 border-t border-border-subtle pt-6">
+        <div className="mt-10 border-t border-border-subtle pt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-text-muted">
             © {currentYear} {SITE_META.name}. Built with React, TypeScript, and Tailwind CSS.
           </p>
+          <NewsletterCapture
+            source="footer"
+            className="text-xs text-text-muted"
+          />
         </div>
       </div>
     </footer>

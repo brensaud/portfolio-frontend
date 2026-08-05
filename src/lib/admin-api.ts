@@ -1023,3 +1023,56 @@ export async function adminGetAnalyticsCountries(
   )
   return res.json() as Promise<AnalyticsCountriesOut>
 }
+
+// ─── Newsletter ───────────────────────────────────────────────────────────────
+
+export type SubscriberStatus = 'pending' | 'active' | 'unsubscribed'
+
+export interface AdminSubscriberOut {
+  id: string
+  email: string
+  status: SubscriberStatus
+  source: string | null
+  confirmed_at: string | null
+  unsubscribed_at: string | null
+  created_at: string
+}
+
+export interface AdminSubscribersPage {
+  items: AdminSubscriberOut[]
+  total: number
+  page: number
+  page_size: number
+  pages: number
+}
+
+export interface SubscribersQuery {
+  page?: number
+  page_size?: number
+  search?: string
+  status?: SubscriberStatus | null
+}
+
+/** GET /admin/api/newsletter/subscribers */
+export async function adminListSubscribers(
+  query: SubscribersQuery = {},
+): Promise<AdminSubscribersPage> {
+  const params = new URLSearchParams()
+  if (query.page != null) params.set('page', String(query.page))
+  if (query.page_size != null) params.set('page_size', String(query.page_size))
+  if (query.search?.trim()) params.set('search', query.search.trim())
+  if (query.status) params.set('status', query.status)
+  const qs = params.toString()
+  const res = await adminFetch(`/admin/api/newsletter/subscribers${qs ? `?${qs}` : ''}`)
+  return res.json() as Promise<AdminSubscribersPage>
+}
+
+/** Returns the URL for downloading subscriber CSV — use as an <a href>. */
+export function adminSubscribersExportUrl(): string {
+  return '/admin/api/newsletter/subscribers/export'
+}
+
+/** DELETE /admin/api/newsletter/subscribers/{id} */
+export async function adminDeleteSubscriber(id: string): Promise<void> {
+  await adminFetch(`/admin/api/newsletter/subscribers/${id}`, { method: 'DELETE' })
+}

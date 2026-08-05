@@ -141,6 +141,20 @@ export function AdminNav() {
           <BarChart2 size={14} aria-hidden="true" />
           Analytics
         </NavLink>
+        <NavLink
+          to={ADMIN_ROUTES.NEWSLETTER}
+          className={({ isActive }) =>
+            cn(
+              'flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors',
+              isActive
+                ? 'bg-surface-raised text-text-primary'
+                : 'text-text-secondary hover:text-text-primary',
+            )
+          }
+        >
+          <Mail size={14} aria-hidden="true" />
+          Newsletter
+        </NavLink>
       </nav>
 
       {/* Spacer */}

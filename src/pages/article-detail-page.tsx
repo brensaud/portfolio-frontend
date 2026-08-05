@@ -22,6 +22,7 @@ import { ROUTES } from '@/constants/routes'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Container } from '@/components/ui/container'
+import { NewsletterCapture } from '@/components/shared/newsletter-capture'
 
 // ─── Date formatter ───────────────────────────────────────────────────────────
 
@@ -190,6 +191,18 @@ export function ArticleDetailPage() {
           ) : (
             <p className="text-text-secondary">Article body coming soon.</p>
           )}
+
+          {/* Newsletter signup */}
+          <div className="mt-16 rounded-xl border border-border bg-surface-raised p-8 text-center">
+            <p className="mb-1 text-base font-semibold text-text-primary">Enjoyed this article?</p>
+            <p className="mb-5 text-sm text-text-secondary">
+              Subscribe to get notified when I publish new posts.
+            </p>
+            <NewsletterCapture
+              source="article"
+              className="mx-auto max-w-sm"
+            />
+          </div>
 
         </Container>
       </article>
