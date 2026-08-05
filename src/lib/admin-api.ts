@@ -1076,3 +1076,37 @@ export function adminSubscribersExportUrl(): string {
 export async function adminDeleteSubscriber(id: string): Promise<void> {
   await adminFetch(`/admin/api/newsletter/subscribers/${id}`, { method: 'DELETE' })
 }
+
+// ─── Dashboard ────────────────────────────────────────────────────────────────
+
+export interface AuditLogEntry {
+  id: string
+  actor: string
+  action: string
+  resource_type: string | null
+  resource_id: string | null
+  created_at: string
+}
+
+export interface AvailabilitySummary {
+  status: AdminAvailabilityStatus
+  message: string | null
+}
+
+export interface DashboardSummaryOut {
+  unread_messages: number
+  total_articles: number
+  published_articles: number
+  total_projects: number
+  active_subscribers: number
+  views_7d: number
+  unique_sessions_7d: number
+  availability: AvailabilitySummary | null
+  recent_activity: AuditLogEntry[]
+}
+
+/** GET /admin/api/dashboard/summary */
+export async function adminGetDashboardSummary(): Promise<DashboardSummaryOut> {
+  const res = await adminFetch('/admin/api/dashboard/summary')
+  return res.json() as Promise<DashboardSummaryOut>
+}
