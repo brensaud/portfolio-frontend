@@ -205,7 +205,7 @@ export function ProjectsGridSection() {
   }
 
   const categoryParam = activeFilter === 'All' ? undefined : activeFilter
-  const { data, isLoading } = useProjects({ category: categoryParam })
+  const { data, isLoading } = useProjects(categoryParam ? { category: categoryParam } : {})
   const projects = data?.items ?? []
 
   const resultLabel =

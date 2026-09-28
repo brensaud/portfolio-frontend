@@ -258,7 +258,8 @@ function CaseStudyRow({
       <div className="flex shrink-0 gap-1">
         <Button
           variant="ghost"
-          size="icon-sm"
+          size="sm"
+          iconOnly
           onClick={handleToggleStatus}
           disabled={isBusy}
           title={isPublished ? 'Unpublish' : 'Publish'}
@@ -273,7 +274,8 @@ function CaseStudyRow({
 
         <Button
           variant="ghost"
-          size="icon-sm"
+          size="sm"
+          iconOnly
           onClick={() => onEdit(cs)}
           title="Edit"
         >
@@ -282,7 +284,8 @@ function CaseStudyRow({
 
         <Button
           variant="ghost"
-          size="icon-sm"
+          size="sm"
+          iconOnly
           onClick={handleDelete}
           disabled={isBusy}
           title="Delete"

@@ -232,7 +232,7 @@ export function AdminArticlesPage() {
                       >
                         <Pencil size={14} aria-hidden />
                       </Button>
-                      {/* Publish / Unpublish */}}
+                      {/* Publish / Unpublish */}
                       {article.status === 'draft' && (
                         <Button
                           variant="ghost"

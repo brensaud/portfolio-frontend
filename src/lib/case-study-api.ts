@@ -34,7 +34,7 @@ export interface CaseStudyPublicResponse {
 export function toCaseStudy(response: CaseStudyPublicResponse): CaseStudy {
   return {
     slug: response.slug,
-    disclaimer: response.disclaimer ?? undefined,
+    ...(response.disclaimer !== null ? { disclaimer: response.disclaimer } : {}),
     ...(response.content as Omit<CaseStudy, 'slug' | 'disclaimer'>),
   }
 }

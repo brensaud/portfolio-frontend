@@ -27,7 +27,6 @@ import { useSEO } from '@/hooks/use-seo'
 import { useProject } from '@/features/projects/use-projects'
 import { type ProjectDetail } from '@/lib/projects-api'
 import { config } from '@/config'
-import { SITE_META } from '@/constants/site'
 import { cn } from '@/lib/utils'
 
 // ─── Not-found state ──────────────────────────────────────────────────────────

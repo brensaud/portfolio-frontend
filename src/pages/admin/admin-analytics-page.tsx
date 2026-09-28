@@ -123,7 +123,6 @@ function DailyChart({ data }: { data: { date: string; views: number }[] }) {
 function BreakdownTable({
   title,
   rows,
-  labelKey,
   maxViews,
 }: {
   title: string

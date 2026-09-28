@@ -24,8 +24,8 @@ export default function AdminNewsletterPage() {
   const { data, isLoading } = useAdminSubscribers({
     page,
     page_size: 20,
-    search: debouncedSearch || undefined,
-    status: (status as SubscriberStatus) || undefined,
+    ...(debouncedSearch ? { search: debouncedSearch } : {}),
+    ...(status ? { status } : {}),
   })
 
   const { mutate: deleteSubscriber, isPending: isDeleting } = useDeleteSubscriber()

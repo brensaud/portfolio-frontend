@@ -88,7 +88,7 @@ export function AdminProjectsPage() {
   const { data, isLoading, isError, refetch } = useAdminProjects({
     page,
     pageSize: PAGE_SIZE,
-    status: statusFilter === 'all' ? undefined : statusFilter,
+    status: statusFilter === 'all' ? null : statusFilter,
     search: '',
     sort: 'display_order_asc',
   })
@@ -119,9 +119,12 @@ export function AdminProjectsPage() {
   ) => {
     const swapIndex = direction === 'up' ? index - 1 : index + 1
     if (swapIndex < 0 || swapIndex >= items.length) return
+    const current = items[index]
+    const target = items[swapIndex]
+    if (!current || !target) return
     const reordered = items.map((p, i) => {
-      if (i === index) return { id: p.id, display_order: items[swapIndex].display_order }
-      if (i === swapIndex) return { id: p.id, display_order: items[index].display_order }
+      if (i === index) return { id: p.id, display_order: target.display_order }
+      if (i === swapIndex) return { id: p.id, display_order: current.display_order }
       return { id: p.id, display_order: p.display_order }
     })
     reorder.mutate({ items: reordered })
