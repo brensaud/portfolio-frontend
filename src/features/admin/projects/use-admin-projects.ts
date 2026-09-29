@@ -49,6 +49,17 @@ function toastError(err: unknown, fallback: string) {
   else toast.error(fallback)
 }
 
+async function refreshProjects(qc: ReturnType<typeof useQueryClient>) {
+  await Promise.all([
+    qc.invalidateQueries({
+      queryKey: projectsKey(),
+      // Details use the mutation response and refresh on entry; do not replace an active form.
+      predicate: (query) => typeof query.queryKey[2] !== 'string',
+    }),
+    qc.invalidateQueries({ queryKey: ['projects'] }),
+  ])
+}
+
 // ─── List hook ────────────────────────────────────────────────────────────────
 
 export interface UseAdminProjectsParams {
@@ -81,7 +92,11 @@ export function useAdminProject(id: string | null) {
     queryKey: ['admin', 'projects', id],
     queryFn: () => adminGetProject(id!),
     enabled: id !== null,
-    staleTime: 30_000,
+    staleTime: 0,
+    refetchOnMount: 'always',
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    retry: false,
   })
 }
 
@@ -91,8 +106,9 @@ export function useCreateProject() {
   const qc = useQueryClient()
   return useMutation<AdminProjectDetail, unknown, ProjectCreatePayload>({
     mutationFn: adminCreateProject,
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: projectsKey() })
+    onSuccess: async (created) => {
+      qc.setQueryData(['admin', 'projects', created.id], created)
+      await refreshProjects(qc)
       toast.success('Draft created.')
     },
     onError: (err) => toastError(err, 'Failed to create project.'),
@@ -103,9 +119,9 @@ export function useUpdateProject() {
   const qc = useQueryClient()
   return useMutation<AdminProjectDetail, unknown, { id: string; payload: ProjectUpdatePayload }>({
     mutationFn: ({ id, payload }) => adminUpdateProject(id, payload),
-    onSuccess: (updated) => {
+    onSuccess: async (updated) => {
       qc.setQueryData(['admin', 'projects', updated.id], updated)
-      void qc.invalidateQueries({ queryKey: projectsKey() })
+      await refreshProjects(qc)
       toast.success('Project saved.')
     },
     onError: (err) => toastError(err, 'Failed to save project.'),
@@ -116,9 +132,9 @@ export function usePublishProject() {
   const qc = useQueryClient()
   return useMutation<AdminProjectDetail, unknown, string>({
     mutationFn: adminPublishProject,
-    onSuccess: (updated) => {
+    onSuccess: async (updated) => {
       qc.setQueryData(['admin', 'projects', updated.id], updated)
-      void qc.invalidateQueries({ queryKey: projectsKey() })
+      await refreshProjects(qc)
       toast.success('Project published.')
     },
     onError: (err) => toastError(err, 'Failed to publish project.'),
@@ -129,10 +145,10 @@ export function useUnpublishProject() {
   const qc = useQueryClient()
   return useMutation<AdminProjectDetail, unknown, string>({
     mutationFn: adminUnpublishProject,
-    onSuccess: (updated) => {
+    onSuccess: async (updated) => {
       qc.setQueryData(['admin', 'projects', updated.id], updated)
-      void qc.invalidateQueries({ queryKey: projectsKey() })
-      toast.success('Project unpublished.')
+      await refreshProjects(qc)
+      toast.success('Project moved to draft.')
     },
     onError: (err) => toastError(err, 'Failed to unpublish project.'),
   })
@@ -142,9 +158,9 @@ export function useArchiveProject() {
   const qc = useQueryClient()
   return useMutation<AdminProjectDetail, unknown, string>({
     mutationFn: adminArchiveProject,
-    onSuccess: (updated) => {
+    onSuccess: async (updated) => {
       qc.setQueryData(['admin', 'projects', updated.id], updated)
-      void qc.invalidateQueries({ queryKey: projectsKey() })
+      await refreshProjects(qc)
       toast.success('Project archived.')
     },
     onError: (err) => toastError(err, 'Failed to archive project.'),
@@ -155,9 +171,9 @@ export function useFeatureProject() {
   const qc = useQueryClient()
   return useMutation<AdminProjectDetail, unknown, string>({
     mutationFn: adminFeatureProject,
-    onSuccess: (updated) => {
+    onSuccess: async (updated) => {
       qc.setQueryData(['admin', 'projects', updated.id], updated)
-      void qc.invalidateQueries({ queryKey: projectsKey() })
+      await refreshProjects(qc)
       toast.success(updated.is_featured ? 'Project featured.' : 'Project unfeatured.')
     },
     onError: (err) => toastError(err, 'Failed to update featured status.'),
@@ -168,8 +184,9 @@ export function useDeleteProject() {
   const qc = useQueryClient()
   return useMutation<void, unknown, string>({
     mutationFn: adminDeleteProject,
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: projectsKey() })
+    onSuccess: async (_, id) => {
+      qc.removeQueries({ queryKey: ['admin', 'projects', id], exact: true })
+      await refreshProjects(qc)
       toast.success('Project permanently deleted.')
     },
     onError: (err) => toastError(err, 'Failed to delete project.'),
@@ -180,8 +197,8 @@ export function useReorderProjects() {
   const qc = useQueryClient()
   return useMutation<void, unknown, ProjectReorderPayload>({
     mutationFn: adminReorderProjects,
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: projectsKey() })
+    onSuccess: async () => {
+      await refreshProjects(qc)
     },
     onError: (err) => toastError(err, 'Failed to reorder projects.'),
   })

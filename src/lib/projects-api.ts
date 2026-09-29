@@ -40,7 +40,7 @@ export interface ProjectListItem {
   updated_at: string
 }
 
-export interface ProjectDetail extends ProjectListItem {}
+export type ProjectDetail = ProjectListItem
 
 export interface ProjectsPage {
   items: ProjectListItem[]

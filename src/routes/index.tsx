@@ -18,6 +18,7 @@ import { AdminDashboardPage } from '@/pages/admin/admin-dashboard-page'
 import { AdminContactMessagesPage } from '@/pages/admin/admin-contact-messages-page'
 import { AdminArticlesPage } from '@/pages/admin/admin-articles-page'
 import { AdminProjectsPage } from '@/pages/admin/admin-projects-page'
+import { AdminProjectEditorPage } from '@/pages/admin/admin-project-editor-page'
 import { AdminAvailabilityPage } from '@/pages/admin/admin-availability-page'
 import { AdminSettingsPage } from '@/pages/admin/admin-settings-page'
 import { AdminResumePage } from '@/pages/admin/admin-resume-page'
@@ -86,6 +87,8 @@ export const routes: RouteObject[] = [
       { path: 'contact-messages', element: <AdminContactMessagesPage /> },
       { path: 'articles', element: <AdminArticlesPage /> },
       { path: 'projects', element: <AdminProjectsPage /> },
+      { path: 'projects/new', element: <AdminProjectEditorPage /> },
+      { path: 'projects/:projectId/edit', element: <AdminProjectEditorPage /> },
       { path: 'availability', element: <AdminAvailabilityPage /> },
       { path: 'settings', element: <AdminSettingsPage /> },
       { path: 'resume', element: <AdminResumePage /> },

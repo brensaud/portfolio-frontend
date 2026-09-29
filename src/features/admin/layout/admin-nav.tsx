@@ -33,13 +33,16 @@ export function AdminNav() {
   return (
     <header className="sticky top-0 z-40 flex h-14 items-center border-b border-border bg-surface px-4 sm:px-6">
       {/* Brand */}
-      <div className="flex items-center gap-2 text-sm font-semibold text-text-primary">
+      <div className="flex shrink-0 items-center gap-2 text-sm font-semibold text-text-primary">
         <Shield size={16} className="text-accent" aria-hidden="true" />
         Admin
       </div>
 
       {/* Nav links */}
-      <nav className="ml-6 flex items-center gap-1" aria-label="Admin navigation">
+      <nav
+        className="mx-3 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto sm:mx-6 [&>a]:shrink-0 [&>a]:whitespace-nowrap"
+        aria-label="Admin navigation"
+      >
         <NavLink
           to={ADMIN_ROUTES.CONTACT_MESSAGES}
           className={({ isActive }) =>
@@ -168,11 +171,8 @@ export function AdminNav() {
         </NavLink>
       </nav>
 
-      {/* Spacer */}
-      <div className="flex-1" />
-
       {/* Session info + logout */}
-      <div className="flex items-center gap-4">
+      <div className="flex shrink-0 items-center gap-4">
         {admin && <span className="hidden text-xs text-text-tertiary sm:block">{admin.email}</span>}
         <Button
           variant="ghost"
