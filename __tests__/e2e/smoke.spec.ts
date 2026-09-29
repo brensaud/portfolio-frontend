@@ -32,25 +32,29 @@ test.describe('Smoke — routing shell', () => {
   test('navigating to /about renders a page', async ({ page }) => {
     await page.goto('/about')
     await expect(page.locator('h1')).toBeVisible()
-    await expect(page.locator('h1')).toContainText('About')
+    await expect(page.locator('h1')).toHaveText(
+      'Building deep expertise in backend systems and AI-powered products.',
+    )
   })
 
   test('navigating to /work renders a page', async ({ page }) => {
     await page.goto('/work')
     await expect(page.locator('h1')).toBeVisible()
-    await expect(page.locator('h1')).toContainText('Work')
+    await expect(page.locator('h1')).toHaveText('Selected systems and product experiments.')
   })
 
   test('navigating to /writing renders a page', async ({ page }) => {
     await page.goto('/writing')
     await expect(page.locator('h1')).toBeVisible()
-    await expect(page.locator('h1')).toContainText('Writing')
+    await expect(page.locator('h1')).toContainText('Engineering notes on building scalable')
   })
 
   test('navigating to /contact renders a page', async ({ page }) => {
     await page.goto('/contact')
     await expect(page.locator('h1')).toBeVisible()
-    await expect(page.locator('h1')).toContainText('Contact')
+    await expect(page.locator('h1')).toHaveText(
+      "Let's talk about building something production-grade.",
+    )
   })
 
   test('unknown route renders the 404 page', async ({ page }) => {
@@ -68,9 +72,12 @@ test.describe('Smoke — routing shell', () => {
 
   test('skip to main content link is the first focusable element', async ({ page }) => {
     await page.goto('/')
+    const skipLink = page.getByRole('link', { name: 'Skip to main content' })
+    await expect(skipLink).toBeAttached()
     // Tab once from the page to reach the first focusable element
     await page.keyboard.press('Tab')
-    const focused = page.locator(':focus')
-    await expect(focused).toContainText('Skip to main content')
+    await expect(skipLink).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('#main-content')).toBeFocused()
   })
 })

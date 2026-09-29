@@ -65,11 +65,15 @@ function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const location = useLocation()
   const overlayRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const previousPath = useRef(location.pathname)
 
   // Close on route change
   useEffect(() => {
-    onClose()
-  }, [location.pathname, onClose])
+    if (previousPath.current !== location.pathname) {
+      previousPath.current = location.pathname
+      if (isOpen) onClose()
+    }
+  }, [location.pathname, isOpen, onClose])
 
   // Lock body scroll + move focus to close button while open
   useEffect(() => {
