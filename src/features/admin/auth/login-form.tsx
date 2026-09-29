@@ -124,7 +124,9 @@ export function AdminLoginForm() {
 
   return (
     <form
-      onSubmit={(e) => { void handleSubmit(e) }}
+      onSubmit={(e) => {
+        void handleSubmit(e)
+      }}
       noValidate
       aria-label="Admin sign in"
       className="flex flex-col gap-5"
@@ -147,10 +149,7 @@ export function AdminLoginForm() {
 
       {/* Email */}
       <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor="admin-email"
-          className="text-sm font-medium text-text-primary"
-        >
+        <label htmlFor="admin-email" className="text-sm font-medium text-text-primary">
           Email address
         </label>
         <Input
@@ -169,10 +168,7 @@ export function AdminLoginForm() {
 
       {/* Password */}
       <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor="admin-password"
-          className="text-sm font-medium text-text-primary"
-        >
+        <label htmlFor="admin-password" className="text-sm font-medium text-text-primary">
           Password
         </label>
         <Input
@@ -189,13 +185,7 @@ export function AdminLoginForm() {
       </div>
 
       {/* Submit */}
-      <Button
-        type="submit"
-        variant="primary"
-        size="lg"
-        disabled={isSubmitting}
-        className="w-full"
-      >
+      <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className="w-full">
         {isSubmitting ? (
           <>
             <Loader2 size={16} className="animate-spin" aria-hidden="true" />

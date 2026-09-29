@@ -36,21 +36,22 @@ export function ArchitectureMobile({
   const byRow = ROW_ORDER.map((row) => sorted.filter((n) => n.position.row === row))
 
   return (
-    <div
-      className="space-y-3"
-      role="list"
-      aria-label="Architecture components"
-    >
+    <div className="space-y-3" role="list" aria-label="Architecture components">
       {byRow.map((rowNodes, rowIdx) => {
         if (rowNodes.length === 0) return null
         return (
-          <div key={rowIdx} className={rowNodes.length > 1 ? 'grid grid-cols-2 gap-3 sm:grid-cols-3' : ''}>
+          <div
+            key={rowIdx}
+            className={rowNodes.length > 1 ? 'grid grid-cols-2 gap-3 sm:grid-cols-3' : ''}
+          >
             {rowNodes.map((node) => (
               <div key={node.id} role="listitem">
                 <ArchitectureNodeCard
                   node={node}
                   isSelected={selectedNodeId === node.id}
-                  onClick={() => { onNodeSelect(node.id) }}
+                  onClick={() => {
+                    onNodeSelect(node.id)
+                  }}
                   compact
                 />
               </div>

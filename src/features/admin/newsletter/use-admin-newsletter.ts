@@ -1,9 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import {
-  adminListSubscribers,
-  adminDeleteSubscriber,
-  type SubscribersQuery,
-} from '@/lib/admin-api'
+import { adminListSubscribers, adminDeleteSubscriber, type SubscribersQuery } from '@/lib/admin-api'
 
 export const newsletterKeys = {
   all: ['admin', 'newsletter'] as const,

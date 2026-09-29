@@ -32,9 +32,7 @@ import { screen, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderWithRouter } from '@/test/utils'
 import { MessageStatusBadge } from '@/features/admin/contact-messages/message-status-badge'
-import {
-  ContactMessagesTable,
-} from '@/features/admin/contact-messages/contact-messages-table'
+import { ContactMessagesTable } from '@/features/admin/contact-messages/contact-messages-table'
 import { ContactMessagesFilters } from '@/features/admin/contact-messages/contact-messages-filters'
 import type { AdminContactMessageSummary } from '@/lib/admin-api'
 
@@ -110,9 +108,7 @@ describe('MessageStatusBadge', () => {
 describe('ContactMessagesTable', () => {
   describe('loading state', () => {
     it('renders skeleton placeholders when isLoading is true', () => {
-      renderWithRouter(
-        <ContactMessagesTable {...makeTableProps({ isLoading: true })} />,
-      )
+      renderWithRouter(<ContactMessagesTable {...makeTableProps({ isLoading: true })} />)
       // Skeleton divs use role="status"
       const skeletons = screen.getAllByRole('status', { name: /loading/i })
       expect(skeletons.length).toBeGreaterThanOrEqual(5)
@@ -120,9 +116,7 @@ describe('ContactMessagesTable', () => {
 
     it('does not render any message rows while loading', () => {
       renderWithRouter(
-        <ContactMessagesTable
-          {...makeTableProps({ isLoading: true, items: [makeMessage()] })}
-        />,
+        <ContactMessagesTable {...makeTableProps({ isLoading: true, items: [makeMessage()] })} />,
       )
       expect(screen.queryByText('Jane Smith')).not.toBeInTheDocument()
     })
@@ -137,39 +131,25 @@ describe('ContactMessagesTable', () => {
 
   describe('populated list', () => {
     it('renders sender name and email', () => {
-      renderWithRouter(
-        <ContactMessagesTable
-          {...makeTableProps({ items: [makeMessage()] })}
-        />,
-      )
+      renderWithRouter(<ContactMessagesTable {...makeTableProps({ items: [makeMessage()] })} />)
       expect(screen.getByText('Jane Smith')).toBeInTheDocument()
       expect(screen.getByText('jane@example.com')).toBeInTheDocument()
     })
 
     it('renders the message subject', () => {
-      renderWithRouter(
-        <ContactMessagesTable
-          {...makeTableProps({ items: [makeMessage()] })}
-        />,
-      )
+      renderWithRouter(<ContactMessagesTable {...makeTableProps({ items: [makeMessage()] })} />)
       expect(screen.getByText('Hiring inquiry')).toBeInTheDocument()
     })
 
     it('renders a formatted date', () => {
-      renderWithRouter(
-        <ContactMessagesTable
-          {...makeTableProps({ items: [makeMessage()] })}
-        />,
-      )
+      renderWithRouter(<ContactMessagesTable {...makeTableProps({ items: [makeMessage()] })} />)
       // "Jul 1, 2026" — locale-formatted
       expect(screen.getByText(/Jul 1, 2026/)).toBeInTheDocument()
     })
 
     it('renders the status badge for each message', () => {
       renderWithRouter(
-        <ContactMessagesTable
-          {...makeTableProps({ items: [makeMessage({ status: 'read' })] })}
-        />,
+        <ContactMessagesTable {...makeTableProps({ items: [makeMessage({ status: 'read' })] })} />,
       )
       expect(screen.getByText('Read')).toBeInTheDocument()
     })
@@ -185,9 +165,7 @@ describe('ContactMessagesTable', () => {
 
     it('does not apply font-medium to read sender name', () => {
       renderWithRouter(
-        <ContactMessagesTable
-          {...makeTableProps({ items: [makeMessage({ status: 'read' })] })}
-        />,
+        <ContactMessagesTable {...makeTableProps({ items: [makeMessage({ status: 'read' })] })} />,
       )
       expect(screen.getByText('Jane Smith')).not.toHaveClass('font-medium')
     })
@@ -198,11 +176,7 @@ describe('ContactMessagesTable', () => {
       const onRowClick = vi.fn()
       const user = userEvent.setup()
       const msg = makeMessage()
-      renderWithRouter(
-        <ContactMessagesTable
-          {...makeTableProps({ items: [msg], onRowClick })}
-        />,
-      )
+      renderWithRouter(<ContactMessagesTable {...makeTableProps({ items: [msg], onRowClick })} />)
       // Click the row (find the sender name cell)
       await user.click(screen.getByText('Jane Smith'))
       expect(onRowClick).toHaveBeenCalledWith(msg)
@@ -212,9 +186,7 @@ describe('ContactMessagesTable', () => {
       const onRowClick = vi.fn()
       const user = userEvent.setup()
       renderWithRouter(
-        <ContactMessagesTable
-          {...makeTableProps({ items: [makeMessage()], onRowClick })}
-        />,
+        <ContactMessagesTable {...makeTableProps({ items: [makeMessage()], onRowClick })} />,
       )
       await user.click(screen.getByRole('button', { name: /view message from Jane Smith/i }))
       expect(onRowClick).toHaveBeenCalledTimes(1)
@@ -265,9 +237,7 @@ describe('ContactMessagesTable', () => {
   describe('action buttons — read message', () => {
     it('shows Mark-unread button for a read message', () => {
       renderWithRouter(
-        <ContactMessagesTable
-          {...makeTableProps({ items: [makeMessage({ status: 'read' })] })}
-        />,
+        <ContactMessagesTable {...makeTableProps({ items: [makeMessage({ status: 'read' })] })} />,
       )
       expect(
         screen.getByRole('button', { name: /mark message from Jane Smith as unread/i }),
@@ -295,9 +265,7 @@ describe('ContactMessagesTable', () => {
   describe('action buttons — archive', () => {
     it('shows Archive button for a non-archived message', () => {
       renderWithRouter(
-        <ContactMessagesTable
-          {...makeTableProps({ items: [makeMessage({ status: 'read' })] })}
-        />,
+        <ContactMessagesTable {...makeTableProps({ items: [makeMessage({ status: 'read' })] })} />,
       )
       expect(
         screen.getByRole('button', { name: /archive message from Jane Smith/i }),
@@ -326,9 +294,7 @@ describe('ContactMessagesTable', () => {
           })}
         />,
       )
-      await user.click(
-        screen.getByRole('button', { name: /archive message from Jane Smith/i }),
-      )
+      await user.click(screen.getByRole('button', { name: /archive message from Jane Smith/i }))
       expect(onArchive).toHaveBeenCalledWith('test-id-1')
     })
   })
@@ -337,9 +303,7 @@ describe('ContactMessagesTable', () => {
     it('always shows Delete button regardless of status', () => {
       for (const status of ['unread', 'read', 'archived'] as const) {
         const { unmount } = renderWithRouter(
-          <ContactMessagesTable
-            {...makeTableProps({ items: [makeMessage({ status })] })}
-          />,
+          <ContactMessagesTable {...makeTableProps({ items: [makeMessage({ status })] })} />,
         )
         expect(
           screen.getByRole('button', { name: /delete message from Jane Smith/i }),
@@ -352,13 +316,9 @@ describe('ContactMessagesTable', () => {
       const onDelete = vi.fn()
       const user = userEvent.setup()
       renderWithRouter(
-        <ContactMessagesTable
-          {...makeTableProps({ items: [makeMessage()], onDelete })}
-        />,
+        <ContactMessagesTable {...makeTableProps({ items: [makeMessage()], onDelete })} />,
       )
-      await user.click(
-        screen.getByRole('button', { name: /delete message from Jane Smith/i }),
-      )
+      await user.click(screen.getByRole('button', { name: /delete message from Jane Smith/i }))
       expect(onDelete).toHaveBeenCalledWith('test-id-1')
     })
   })

@@ -11,9 +11,7 @@
 // ─── Utility types ────────────────────────────────────────────────────────────
 
 /** Makes all properties of T optional recursively. */
-export type DeepPartial<T> = T extends object
-  ? { [P in keyof T]?: DeepPartial<T[P]> }
-  : T
+export type DeepPartial<T> = T extends object ? { [P in keyof T]?: DeepPartial<T[P]> } : T
 
 // ─── Availability ─────────────────────────────────────────────────────────────
 

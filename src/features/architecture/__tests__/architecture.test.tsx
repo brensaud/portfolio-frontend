@@ -44,33 +44,21 @@ const frontendNode = ARCH.nodes['frontend']!
 describe('ArchitectureNodeCard', () => {
   it('renders the node label', () => {
     renderWithRouter(
-      <ArchitectureNodeCard
-        node={frontendNode}
-        isSelected={false}
-        onClick={() => undefined}
-      />,
+      <ArchitectureNodeCard node={frontendNode} isSelected={false} onClick={() => undefined} />,
     )
     expect(screen.getByText('React SPA')).toBeInTheDocument()
   })
 
   it('renders the sublabel when present', () => {
     renderWithRouter(
-      <ArchitectureNodeCard
-        node={frontendNode}
-        isSelected={false}
-        onClick={() => undefined}
-      />,
+      <ArchitectureNodeCard node={frontendNode} isSelected={false} onClick={() => undefined} />,
     )
     expect(screen.getByText('Vite · TypeScript')).toBeInTheDocument()
   })
 
   it('has aria-pressed=false when not selected', () => {
     renderWithRouter(
-      <ArchitectureNodeCard
-        node={frontendNode}
-        isSelected={false}
-        onClick={() => undefined}
-      />,
+      <ArchitectureNodeCard node={frontendNode} isSelected={false} onClick={() => undefined} />,
     )
     const card = screen.getByRole('button')
     expect(card).toHaveAttribute('aria-pressed', 'false')
@@ -78,11 +66,7 @@ describe('ArchitectureNodeCard', () => {
 
   it('has aria-pressed=true when selected', () => {
     renderWithRouter(
-      <ArchitectureNodeCard
-        node={frontendNode}
-        isSelected={true}
-        onClick={() => undefined}
-      />,
+      <ArchitectureNodeCard node={frontendNode} isSelected={true} onClick={() => undefined} />,
     )
     const card = screen.getByRole('button')
     expect(card).toHaveAttribute('aria-pressed', 'true')
@@ -94,7 +78,9 @@ describe('ArchitectureNodeCard', () => {
       <ArchitectureNodeCard
         node={frontendNode}
         isSelected={false}
-        onClick={() => { clicked = true }}
+        onClick={() => {
+          clicked = true
+        }}
       />,
     )
     fireEvent.click(screen.getByRole('button'))
@@ -107,7 +93,9 @@ describe('ArchitectureNodeCard', () => {
       <ArchitectureNodeCard
         node={frontendNode}
         isSelected={false}
-        onClick={() => { clicked = true }}
+        onClick={() => {
+          clicked = true
+        }}
       />,
     )
     fireEvent.keyDown(screen.getByRole('button'), { key: 'Enter' })
@@ -120,7 +108,9 @@ describe('ArchitectureNodeCard', () => {
       <ArchitectureNodeCard
         node={frontendNode}
         isSelected={false}
-        onClick={() => { clicked = true }}
+        onClick={() => {
+          clicked = true
+        }}
       />,
     )
     fireEvent.keyDown(screen.getByRole('button'), { key: ' ' })
@@ -153,9 +143,7 @@ describe('ArchitectureMobile', () => {
         onNodeSelect={() => undefined}
       />,
     )
-    expect(
-      screen.getByRole('list', { name: /architecture components/i }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: /architecture components/i })).toBeInTheDocument()
   })
 })
 
@@ -164,9 +152,7 @@ describe('ArchitectureMobile', () => {
 describe('ArchitecturePage', () => {
   it('renders the page heading', () => {
     renderWithRouter(<ArchitecturePage />)
-    expect(
-      screen.getByRole('heading', { name: /architecture explorer/i }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /architecture explorer/i })).toBeInTheDocument()
   })
 
   it('renders a link to InterviewPilot AI architecture', () => {
@@ -178,9 +164,7 @@ describe('ArchitecturePage', () => {
   it('shows component and connection counts', () => {
     renderWithRouter(<ArchitecturePage />)
     const nodeCount = Object.keys(ARCH.nodes).length
-    expect(
-      screen.getByText(new RegExp(`${nodeCount} components`)),
-    ).toBeInTheDocument()
+    expect(screen.getByText(new RegExp(`${nodeCount} components`))).toBeInTheDocument()
   })
 })
 

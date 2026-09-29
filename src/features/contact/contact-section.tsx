@@ -35,17 +35,17 @@ import { useProfile } from '@/hooks/use-profile'
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface FormData {
-  name:    string
-  email:   string
+  name: string
+  email: string
   subject: string
   message: string
 }
 
 type FormErrors = { [K in keyof FormData]?: string }
-type FormState  = 'idle' | 'submitting' | 'success' | 'error'
+type FormState = 'idle' | 'submitting' | 'success' | 'error'
 
 interface SuccessInfo {
-  message:      string
+  message: string
   reference_id: string
 }
 
@@ -53,16 +53,12 @@ interface SuccessInfo {
 
 function validate(data: FormData): FormErrors {
   const errors: FormErrors = {}
-  if (!data.name.trim())
-    errors.name = 'Name is required.'
-  if (!data.email.trim())
-    errors.email = 'Email address is required.'
+  if (!data.name.trim()) errors.name = 'Name is required.'
+  if (!data.email.trim()) errors.email = 'Email address is required.'
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))
     errors.email = 'Please enter a valid email address.'
-  if (!data.subject.trim())
-    errors.subject = 'Subject is required.'
-  if (!data.message.trim())
-    errors.message = 'Message is required.'
+  if (!data.subject.trim()) errors.subject = 'Subject is required.'
+  if (!data.message.trim()) errors.message = 'Message is required.'
   else if (data.message.trim().length < 20)
     errors.message = 'Message must be at least 20 characters.'
   return errors
@@ -71,11 +67,16 @@ function validate(data: FormData): FormErrors {
 // ─── Form field primitive ─────────────────────────────────────────────────────
 
 interface FieldProps {
-  id:          string
-  label:       string
-  error?:      string | undefined
-  required?:   boolean
-  children:    React.ReactElement<{ id: string; 'aria-required': boolean; 'aria-invalid': boolean; 'aria-describedby'?: string }>
+  id: string
+  label: string
+  error?: string | undefined
+  required?: boolean
+  children: React.ReactElement<{
+    id: string
+    'aria-required': boolean
+    'aria-invalid': boolean
+    'aria-describedby'?: string
+  }>
 }
 
 function Field({ id, label, error, required = false, children }: FieldProps) {
@@ -85,7 +86,9 @@ function Field({ id, label, error, required = false, children }: FieldProps) {
       <label htmlFor={id} className="text-sm font-medium text-text-primary">
         {label}
         {required && (
-          <span className="ml-1 text-accent" aria-hidden>*</span>
+          <span className="ml-1 text-accent" aria-hidden>
+            *
+          </span>
         )}
       </label>
       {children}
@@ -111,15 +114,15 @@ const OPEN_TO = [
 function ContactInfo() {
   const { data: profile } = useProfile()
 
-  const email   = profile?.email    ?? SITE_META.email
-  const github  = profile?.github   ?? SITE_META.github
+  const email = profile?.email ?? SITE_META.email
+  const github = profile?.github ?? SITE_META.github
   const linkedin = profile?.linkedin ?? SITE_META.linkedin
 
   return (
     <aside aria-label="Contact information and availability">
       {/* Direct contact */}
       <div className="mb-8">
-        <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <h2 className="mb-4 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Direct contact
         </h2>
         <ul className="space-y-3">
@@ -174,7 +177,7 @@ function ContactInfo() {
 
       {/* Response time */}
       <div className="mb-8 rounded-xl border border-border bg-surface p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-text-tertiary">
+        <p className="text-xs font-semibold tracking-wider text-text-tertiary uppercase">
           Response time
         </p>
         <p className="mt-1.5 text-sm text-text-secondary">
@@ -184,11 +187,11 @@ function ContactInfo() {
 
       {/* Open to */}
       <div>
-        <h2 className="mb-4 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <h2 className="mb-4 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Open to
         </h2>
         <ul className="space-y-2.5" aria-label="Types of opportunities I'm open to">
-          {OPEN_TO.map(item => (
+          {OPEN_TO.map((item) => (
             <li key={item} className="flex items-start gap-2">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
               <span className="text-sm leading-relaxed text-text-secondary">{item}</span>
@@ -207,21 +210,19 @@ const INITIAL_DATA: FormData = { name: '', email: '', subject: '', message: '' }
 function ContactForm() {
   const { data: profile } = useProfile()
   const fallbackEmail = profile?.email ?? SITE_META.email
-  const [data,    setData   ] = useState<FormData>(INITIAL_DATA)
-  const [errors,  setErrors ] = useState<FormErrors>({})
-  const [state,   setState  ] = useState<FormState>('idle')
+  const [data, setData] = useState<FormData>(INITIAL_DATA)
+  const [errors, setErrors] = useState<FormErrors>({})
+  const [state, setState] = useState<FormState>('idle')
   const [success, setSuccess] = useState<SuccessInfo | null>(null)
   const [apiError, setApiError] = useState<string>('')
   const resultRef = useRef<HTMLDivElement>(null)
 
-  function handleChange(
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = e.target
-    setData(prev => ({ ...prev, [name]: value }))
+    setData((prev) => ({ ...prev, [name]: value }))
     // Clear the error for this field as the user types
     if (errors[name as keyof FormData]) {
-      setErrors(prev => ({ ...prev, [name]: undefined }))
+      setErrors((prev) => ({ ...prev, [name]: undefined }))
     }
   }
 
@@ -276,20 +277,19 @@ function ContactForm() {
         className="flex min-h-[400px] flex-col items-center justify-center rounded-2xl border border-success/20 bg-success/5 px-8 py-12 text-center focus-visible:outline-none"
       >
         <CheckCircle2 size={40} className="mb-4 text-success" aria-hidden />
-        <h3 className="mb-2 text-lg font-bold text-text-primary">
-          Message sent!
-        </h3>
+        <h3 className="mb-2 text-lg font-bold text-text-primary">Message sent!</h3>
         <p className="mb-2 max-w-sm text-sm leading-relaxed text-text-secondary">
           {success.message}
         </p>
         <p className="mb-6 text-xs text-text-tertiary">
           Reference:{' '}
-          <span className="font-mono font-medium text-text-secondary">
-            {success.reference_id}
-          </span>
+          <span className="font-mono font-medium text-text-secondary">{success.reference_id}</span>
         </p>
         <button
-          onClick={() => { setState('idle'); setSuccess(null) }}
+          onClick={() => {
+            setState('idle')
+            setSuccess(null)
+          }}
           className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
         >
           Send another message
@@ -324,7 +324,10 @@ function ContactForm() {
           .
         </p>
         <button
-          onClick={() => { setState('idle'); setApiError('') }}
+          onClick={() => {
+            setState('idle')
+            setApiError('')
+          }}
           className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
         >
           Try again
@@ -336,11 +339,7 @@ function ContactForm() {
   const isSubmitting = state === 'submitting'
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      aria-label="Contact form"
-    >
+    <form onSubmit={handleSubmit} noValidate aria-label="Contact form">
       <div className="grid gap-5">
         {/* Name */}
         <Field id="name" label="Your name" error={errors.name} required>
@@ -357,7 +356,7 @@ function ContactForm() {
             aria-describedby={errors.name ? 'name-error' : undefined}
             className={cn(
               'h-11 w-full rounded-lg border bg-surface px-4 text-sm text-text-primary placeholder:text-text-tertiary',
-              'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+              'transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
               'disabled:cursor-not-allowed disabled:opacity-50',
               errors.name ? 'border-error' : 'border-border hover:border-accent/40',
             )}
@@ -380,7 +379,7 @@ function ContactForm() {
             aria-describedby={errors.email ? 'email-error' : undefined}
             className={cn(
               'h-11 w-full rounded-lg border bg-surface px-4 text-sm text-text-primary placeholder:text-text-tertiary',
-              'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+              'transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
               'disabled:cursor-not-allowed disabled:opacity-50',
               errors.email ? 'border-error' : 'border-border hover:border-accent/40',
             )}
@@ -402,7 +401,7 @@ function ContactForm() {
             aria-describedby={errors.subject ? 'subject-error' : undefined}
             className={cn(
               'h-11 w-full rounded-lg border bg-surface px-4 text-sm text-text-primary placeholder:text-text-tertiary',
-              'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+              'transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
               'disabled:cursor-not-allowed disabled:opacity-50',
               errors.subject ? 'border-error' : 'border-border hover:border-accent/40',
             )}
@@ -424,7 +423,7 @@ function ContactForm() {
             aria-describedby={errors.message ? 'message-error' : undefined}
             className={cn(
               'w-full resize-y rounded-lg border bg-surface px-4 py-3 text-sm text-text-primary placeholder:text-text-tertiary',
-              'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+              'transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
               'disabled:cursor-not-allowed disabled:opacity-50',
               errors.message ? 'border-error' : 'border-border hover:border-accent/40',
             )}
@@ -436,10 +435,7 @@ function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className={cn(
-            buttonVariants({ variant: 'primary', size: 'lg' }),
-            'gap-2 self-start',
-          )}
+          className={cn(buttonVariants({ variant: 'primary', size: 'lg' }), 'gap-2 self-start')}
           aria-label={isSubmitting ? 'Sending message…' : 'Send message'}
         >
           {isSubmitting ? (
@@ -457,7 +453,10 @@ function ContactForm() {
 
         {/* Inline rate-limit / validation banner */}
         {apiError && state === 'idle' && (
-          <div role="alert" className="flex items-start gap-2 rounded-lg border border-error/20 bg-error/5 px-4 py-3">
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-lg border border-error/20 bg-error/5 px-4 py-3"
+          >
             <AlertCircle size={14} className="mt-0.5 shrink-0 text-error" aria-hidden />
             <p className="text-sm text-error">{apiError}</p>
           </div>

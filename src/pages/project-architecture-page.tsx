@@ -47,7 +47,7 @@ function ArchitectureNotFound({ slug }: { slug: string }) {
   usePageTitle('Architecture not found')
   return (
     <main className="flex min-h-[60vh] flex-col items-center justify-center gap-6 px-6 text-center">
-      <p className="text-xs font-semibold uppercase tracking-widest text-text-tertiary">404</p>
+      <p className="text-xs font-semibold tracking-widest text-text-tertiary uppercase">404</p>
       <h1 className="text-2xl font-bold text-text-primary">Architecture not found</h1>
       <p className="max-w-sm text-sm text-text-secondary">
         No architecture document found for{' '}
@@ -80,13 +80,8 @@ export function ProjectArchitecturePage() {
 }
 
 // Separated so the hook isn't called conditionally
-function ArchitectureExplorer({
-  arch,
-}: {
-  arch: NonNullable<(typeof ARCHITECTURES)[string]>
-}) {
-  const { selectedNodeId, activeView, selectNode, clearSelection, setView } =
-    useArchitectureState()
+function ArchitectureExplorer({ arch }: { arch: NonNullable<(typeof ARCHITECTURES)[string]> }) {
+  const { selectedNodeId, activeView, selectNode, clearSelection, setView } = useArchitectureState()
 
   const selectedNode = selectedNodeId ? arch.nodes[selectedNodeId] : undefined
   const isPanelOpen = selectedNode !== undefined
@@ -95,7 +90,7 @@ function ArchitectureExplorer({
     <main aria-labelledby="arch-hero-heading">
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <div className="border-b border-border">
-        <Container className="pb-10 pt-8">
+        <Container className="pt-8 pb-10">
           <Link
             to={ROUTES.ARCHITECTURE}
             className="mb-4 inline-flex items-center gap-1.5 text-xs text-text-tertiary transition-colors hover:text-text-secondary"
@@ -104,7 +99,7 @@ function ArchitectureExplorer({
             Architecture Explorer
           </Link>
 
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             System design
           </p>
           <h1
@@ -129,7 +124,7 @@ function ArchitectureExplorer({
             </span>
           </div>
 
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-text-secondary border-l-2 border-accent/30 pl-4">
+          <p className="mt-4 max-w-3xl border-l-2 border-accent/30 pl-4 text-sm leading-relaxed text-text-secondary">
             {arch.metadata.summary}
           </p>
         </Container>
@@ -137,11 +132,12 @@ function ArchitectureExplorer({
 
       {/* ── Explorer ─────────────────────────────────────────────────────── */}
       <Container className="py-10">
-
         {/* View tabs */}
         <Tabs
           value={activeView}
-          onValueChange={(v) => { setView(v as typeof activeView) }}
+          onValueChange={(v) => {
+            setView(v as typeof activeView)
+          }}
         >
           <TabsList className="mb-6" aria-label="Architecture views">
             {VIEW_DEFINITIONS.map((view) => (
@@ -155,14 +151,11 @@ function ArchitectureExplorer({
           <div
             className={cn(
               'grid gap-6',
-              isPanelOpen
-                ? 'grid-cols-1 xl:grid-cols-[1fr,380px]'
-                : 'grid-cols-1',
+              isPanelOpen ? 'grid-cols-1 xl:grid-cols-[1fr,380px]' : 'grid-cols-1',
             )}
           >
             {/* Main view area */}
             <div className="min-w-0">
-
               {/* Logical architecture */}
               <TabsContent value="logical">
                 {/* Desktop canvas */}
@@ -206,16 +199,12 @@ function ArchitectureExplorer({
               <TabsContent value="deployment">
                 <DeploymentView stack={arch.deploymentStack} />
               </TabsContent>
-
             </div>
 
             {/* Side panel — only rendered when a node is selected */}
             {isPanelOpen && selectedNode && (
               <div>
-                <ArchitectureSidePanel
-                  node={selectedNode}
-                  onClose={clearSelection}
-                />
+                <ArchitectureSidePanel node={selectedNode} onClose={clearSelection} />
               </div>
             )}
           </div>
@@ -223,7 +212,6 @@ function ArchitectureExplorer({
 
         {/* Engineering decisions */}
         <EngineeringDecisions decisions={arch.decisions} />
-
       </Container>
     </main>
   )

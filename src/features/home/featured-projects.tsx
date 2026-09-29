@@ -71,9 +71,7 @@ function ProjectCard({ project }: { project: ProjectListItem }) {
         </h3>
 
         {/* Description */}
-        <p className="text-sm leading-relaxed text-text-secondary">
-          {project.description}
-        </p>
+        <p className="text-sm leading-relaxed text-text-secondary">{project.description}</p>
 
         {/* Tech stack */}
         <div
@@ -81,7 +79,7 @@ function ProjectCard({ project }: { project: ProjectListItem }) {
           role="list"
           aria-label={`Technologies used in ${project.title}`}
         >
-          {project.tech_stack.slice(0, 5).map(t => (
+          {project.tech_stack.slice(0, 5).map((t) => (
             <span key={t} role="listitem">
               <Badge variant="outline" size="sm">
                 {t}
@@ -127,7 +125,7 @@ export function FeaturedProjectsSection() {
       <Container>
         {/* Section header */}
         <div className="mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Selected Work
           </p>
           <h2
@@ -137,8 +135,8 @@ export function FeaturedProjectsSection() {
             Engineering case studies
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-text-secondary">
-            Production systems that solve real problems — from AI-powered SaaS to
-            backend infrastructure.
+            Production systems that solve real problems — from AI-powered SaaS to backend
+            infrastructure.
           </p>
         </div>
 
@@ -146,9 +144,12 @@ export function FeaturedProjectsSection() {
         {isLoading ? (
           <Grid cols={3} gap={6}>
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-6">
+              <div
+                key={i}
+                className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-6"
+              >
                 <Skeleton variant="text" className="w-16" />
-                <Skeleton variant="text" className="w-3/4 h-6" />
+                <Skeleton variant="text" className="h-6 w-3/4" />
                 <Skeleton variant="text" className="w-full" />
                 <Skeleton variant="text" className="w-2/3" />
               </div>
@@ -156,7 +157,7 @@ export function FeaturedProjectsSection() {
           </Grid>
         ) : projects.length > 0 ? (
           <Grid cols={3} gap={6}>
-            {projects.map(project => (
+            {projects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </Grid>

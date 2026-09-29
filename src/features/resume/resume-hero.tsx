@@ -25,9 +25,9 @@ export function ResumeHero() {
 
   return (
     <div className="border-b border-border">
-      <Container className="pb-14 pt-10">
+      <Container className="pt-10 pb-14">
         {/* Eyebrow */}
-        <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-4 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Resume
         </p>
 
@@ -35,14 +35,12 @@ export function ResumeHero() {
         <h1 className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
           {SITE_META.name}
         </h1>
-        <p className="mt-2 text-xl font-medium text-accent sm:text-2xl">
-          {SITE_META.role}
-        </p>
+        <p className="mt-2 text-xl font-medium text-accent sm:text-2xl">{SITE_META.role}</p>
 
         {/* Positioning tagline */}
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">
-          Building scalable Python/FastAPI backends and AI SaaS products with
-          production-grade architecture, clean layered design, and strong testing discipline.
+          Building scalable Python/FastAPI backends and AI SaaS products with production-grade
+          architecture, clean layered design, and strong testing discipline.
         </p>
 
         {/* CTAs */}

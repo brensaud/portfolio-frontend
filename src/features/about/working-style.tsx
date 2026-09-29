@@ -13,15 +13,7 @@
  *   - Icons are aria-hidden; meaning is carried by the title + description
  *   - ul / li semantics for the grid items
  */
-import {
-  BookOpen,
-  FileText,
-  FlaskConical,
-  GitBranch,
-  Repeat2,
-  ScanText,
-  Users,
-} from 'lucide-react'
+import { BookOpen, FileText, FlaskConical, GitBranch, Repeat2, ScanText, Users } from 'lucide-react'
 import { type LucideIcon } from 'lucide-react'
 import { Container } from '@/components/ui/container'
 import { Section } from '@/components/ui/section'
@@ -99,9 +91,7 @@ function WorkStyleCell({ item }: { item: WorkStyle }) {
         <h3 className="mb-1 text-sm font-semibold tracking-tight text-text-primary">
           {item.title}
         </h3>
-        <p className="text-sm leading-relaxed text-text-secondary">
-          {item.description}
-        </p>
+        <p className="text-sm leading-relaxed text-text-secondary">{item.description}</p>
       </div>
     </li>
   )
@@ -115,7 +105,7 @@ export function WorkingStyleSection() {
       <Container>
         {/* Section header */}
         <div className="mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Process
           </p>
           <h2
@@ -135,7 +125,7 @@ export function WorkingStyleSection() {
           className="grid grid-cols-1 gap-4 sm:grid-cols-2"
           aria-label="Working style principles"
         >
-          {WORK_STYLES.map(item => (
+          {WORK_STYLES.map((item) => (
             <WorkStyleCell key={item.title} item={item} />
           ))}
         </ul>

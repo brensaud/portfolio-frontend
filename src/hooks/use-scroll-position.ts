@@ -11,9 +11,7 @@
 import { useEffect, useState } from 'react'
 
 export function useScrollPosition(): number {
-  const [scrollY, setScrollY] = useState<number>(
-    typeof window === 'undefined' ? 0 : window.scrollY,
-  )
+  const [scrollY, setScrollY] = useState<number>(typeof window === 'undefined' ? 0 : window.scrollY)
 
   useEffect(() => {
     let rafId: number

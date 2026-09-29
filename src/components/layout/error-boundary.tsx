@@ -46,7 +46,7 @@ function DefaultFallback({ error }: { error: Error | null }) {
       role="alert"
       className="flex min-h-[calc(100vh-120px)] flex-col items-center justify-center px-6 py-24 text-center"
     >
-      <p className="mb-4 text-xs font-medium uppercase tracking-widest text-text-tertiary">
+      <p className="mb-4 text-xs font-medium tracking-widest text-text-tertiary uppercase">
         Unexpected Error
       </p>
 
@@ -70,21 +70,19 @@ function DefaultFallback({ error }: { error: Error | null }) {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="rounded-md bg-accent px-6 py-2.5 text-sm font-medium text-text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="rounded-md bg-accent px-6 py-2.5 text-sm font-medium text-text-on-accent transition-colors hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           Refresh page
         </button>
         <Link
           to={ROUTES.HOME}
-          className="rounded-md border border-border px-6 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="rounded-md border border-border px-6 py-2.5 text-sm font-medium text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           Go home
         </Link>
       </div>
 
-      <p className="mt-12 text-xs text-text-muted">
-        {SITE_META.name}
-      </p>
+      <p className="mt-12 text-xs text-text-muted">{SITE_META.name}</p>
     </div>
   )
 }
@@ -109,9 +107,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   render(): ReactNode {
     if (this.state.hasError) {
-      return this.props.fallback
-        ? this.props.fallback(this.state.error!)
-        : <DefaultFallback error={this.state.error} />
+      return this.props.fallback ? (
+        this.props.fallback(this.state.error!)
+      ) : (
+        <DefaultFallback error={this.state.error} />
+      )
     }
     return this.props.children
   }

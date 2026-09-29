@@ -69,9 +69,7 @@ function FocusGroupCard({ group }: { group: FocusGroup }) {
       className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-6"
     >
       {/* Category label */}
-      <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-        {group.category}
-      </p>
+      <p className="text-xs font-semibold tracking-wider text-accent uppercase">{group.category}</p>
 
       {/* Headline */}
       <h3
@@ -82,9 +80,7 @@ function FocusGroupCard({ group }: { group: FocusGroup }) {
       </h3>
 
       {/* Description */}
-      <p className="text-sm leading-relaxed text-text-secondary">
-        {group.description}
-      </p>
+      <p className="text-sm leading-relaxed text-text-secondary">{group.description}</p>
 
       {/* Tech badges */}
       <div
@@ -92,7 +88,7 @@ function FocusGroupCard({ group }: { group: FocusGroup }) {
         role="list"
         aria-label={`Technologies in ${group.category}`}
       >
-        {group.tech.map(t => (
+        {group.tech.map((t) => (
           <span key={t} role="listitem">
             <Badge variant="outline" size="sm">
               {t}
@@ -112,7 +108,7 @@ export function CurrentFocusSection() {
       <Container>
         {/* Section header */}
         <div className="mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Right Now
           </p>
           <h2
@@ -128,7 +124,7 @@ export function CurrentFocusSection() {
 
         {/* 2×2 grid of focus groups */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {FOCUS_GROUPS.map(group => (
+          {FOCUS_GROUPS.map((group) => (
             <FocusGroupCard key={group.id} group={group} />
           ))}
         </div>

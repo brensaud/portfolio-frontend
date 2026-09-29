@@ -16,9 +16,11 @@ export async function subscribeNewsletter(
   if (!res.ok) {
     let detail = 'Subscription failed. Please try again.'
     try {
-      const body = await res.json() as { detail?: string }
+      const body = (await res.json()) as { detail?: string }
       if (typeof body.detail === 'string') detail = body.detail
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
     throw new Error(detail)
   }
   return res.json() as Promise<SubscribeResponse>

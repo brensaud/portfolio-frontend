@@ -17,7 +17,7 @@ export function CoreSkills() {
     <Section id="skills" aria-labelledby="skills-heading">
       <Container>
         <div className="mb-10">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Core skills
           </p>
           <h2
@@ -30,7 +30,9 @@ export function CoreSkills() {
 
         {isLoading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {Array.from({ length: 7 }).map((_, i) => <Skeleton key={i} className="h-28 w-full rounded-xl" />)}
+            {Array.from({ length: 7 }).map((_, i) => (
+              <Skeleton key={i} className="h-28 w-full rounded-xl" />
+            ))}
           </div>
         ) : (
           <div
@@ -38,17 +40,17 @@ export function CoreSkills() {
             role="list"
             aria-label="Skill groups"
           >
-            {data?.skill_groups.map(group => (
+            {data?.skill_groups.map((group) => (
               <div
                 key={group.id}
                 role="listitem"
                 className="rounded-xl border border-border bg-surface p-4"
               >
-                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">
+                <h3 className="mb-3 text-xs font-semibold tracking-wider text-accent uppercase">
                   {group.group_name}
                 </h3>
                 <ul className="flex flex-wrap gap-1.5" aria-label={`${group.group_name} skills`}>
-                  {group.skills.map(skill => (
+                  {group.skills.map((skill) => (
                     <li key={skill}>
                       <span className="rounded-md border border-border bg-surface-raised px-2.5 py-1 text-xs font-medium text-text-secondary">
                         {skill}

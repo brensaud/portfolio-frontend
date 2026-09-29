@@ -204,7 +204,7 @@ export const PRACTICE_AREAS: readonly PracticeArea[] = [
       {
         title: 'Consistent error envelope',
         description:
-          'All errors return { detail: string, code?: string } — matching FastAPI\'s default shape. Client libraries can handle errors without parsing error messages. HTTP status codes are used semantically.',
+          "All errors return { detail: string, code?: string } — matching FastAPI's default shape. Client libraries can handle errors without parsing error messages. HTTP status codes are used semantically.",
       },
       {
         title: 'Cursor-based pagination on list endpoints',
@@ -384,42 +384,48 @@ export const QUALITY_AREAS: readonly QualityArea[] = [
     id: 'testing',
     eyebrow: 'Testing',
     title: 'Testing strategy',
-    description:
-      'Testing is layered, deterministic, and fast enough to run on every commit.',
+    description: 'Testing is layered, deterministic, and fast enough to run on every commit.',
     items: [
       {
         title: 'Unit tests — service layer',
-        description: 'Service functions tested in isolation with mocked repositories and a mock AI provider. No network calls. No database. Runs in milliseconds.',
+        description:
+          'Service functions tested in isolation with mocked repositories and a mock AI provider. No network calls. No database. Runs in milliseconds.',
         tools: ['pytest', 'pytest-asyncio', 'unittest.mock'],
       },
       {
         title: 'API contract tests — HTTP layer',
-        description: 'Full request-response cycle against a real FastAPI test app with a test database. Tests cover happy paths, validation errors, and auth failures.',
+        description:
+          'Full request-response cycle against a real FastAPI test app with a test database. Tests cover happy paths, validation errors, and auth failures.',
         tools: ['pytest', 'httpx async client', 'pytest-postgresql'],
       },
       {
         title: 'Repository tests — database layer',
-        description: 'ORM queries, constraints, and migration correctness tested against a real PostgreSQL instance in Docker. Ensures the database layer matches the schema definition.',
+        description:
+          'ORM queries, constraints, and migration correctness tested against a real PostgreSQL instance in Docker. Ensures the database layer matches the schema definition.',
         tools: ['pytest', 'SQLAlchemy async', 'Docker fixtures'],
       },
       {
         title: 'AI evaluation tests — prompt integrity',
-        description: 'Snapshot tests for prompt templates detect unintended changes. All service and API tests use a deterministic mock LLM provider — no real API calls in CI.',
+        description:
+          'Snapshot tests for prompt templates detect unintended changes. All service and API tests use a deterministic mock LLM provider — no real API calls in CI.',
         tools: ['pytest', 'syrupy (snapshots)', 'mock LLM provider'],
       },
       {
         title: 'Frontend component tests',
-        description: 'React component tests covering rendering, interaction, and accessibility. API calls are intercepted by MSW for deterministic component test behaviour.',
+        description:
+          'React component tests covering rendering, interaction, and accessibility. API calls are intercepted by MSW for deterministic component test behaviour.',
         tools: ['Vitest', 'React Testing Library', 'MSW'],
       },
       {
         title: 'Accessibility tests',
-        description: 'Automated accessibility checks in the component test suite using jest-axe / vitest-axe. Keyboard navigation and ARIA attribute correctness are tested alongside functionality.',
+        description:
+          'Automated accessibility checks in the component test suite using jest-axe / vitest-axe. Keyboard navigation and ARIA attribute correctness are tested alongside functionality.',
         tools: ['vitest-axe', 'React Testing Library'],
       },
       {
         title: 'End-to-end tests (planned)',
-        description: 'Full user flow tests from browser through API to database are planned using Playwright. Critical user journeys — session start, answer submission, feedback retrieval — will be covered.',
+        description:
+          'Full user flow tests from browser through API to database are planned using Playwright. Critical user journeys — session start, answer submission, feedback retrieval — will be covered.',
         tools: ['Playwright (planned)'],
       },
     ],

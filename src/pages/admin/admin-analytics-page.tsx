@@ -8,7 +8,12 @@
 
 import { useState } from 'react'
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
   ResponsiveContainer,
 } from 'recharts'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -25,7 +30,7 @@ import { cn } from '@/lib/utils'
 // ─── Period picker ────────────────────────────────────────────────────────────
 
 const PERIODS: { label: string; value: AnalyticsPeriod }[] = [
-  { label: '7 days',  value: '7d'  },
+  { label: '7 days', value: '7d' },
   { label: '30 days', value: '30d' },
   { label: 'All time', value: 'all' },
 ]
@@ -63,7 +68,7 @@ function PeriodPicker({
 function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="rounded-xl border border-border bg-surface p-5">
-      <p className="text-xs font-semibold uppercase tracking-widest text-text-tertiary">{label}</p>
+      <p className="text-xs font-semibold tracking-widest text-text-tertiary uppercase">{label}</p>
       <p className="mt-2 text-3xl font-bold text-text-primary">{value}</p>
     </div>
   )
@@ -82,7 +87,7 @@ function DailyChart({ data }: { data: { date: string; views: number }[] }) {
 
   return (
     <div className="rounded-xl border border-border bg-surface p-5">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+      <p className="mb-4 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
         Daily Views
       </p>
       <ResponsiveContainer width="100%" height={180}>
@@ -133,7 +138,7 @@ function BreakdownTable({
   if (rows.length === 0) {
     return (
       <div className="rounded-xl border border-border bg-surface p-5">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           {title}
         </p>
         <p className="text-sm text-text-tertiary">No data</p>
@@ -143,16 +148,14 @@ function BreakdownTable({
 
   return (
     <div className="rounded-xl border border-border bg-surface p-5">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+      <p className="mb-4 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
         {title}
       </p>
       <div className="space-y-2">
         {rows.map((row, i) => (
           <div key={i} className="space-y-1">
             <div className="flex items-center justify-between">
-              <span className="max-w-[75%] truncate text-xs text-text-primary">
-                {row.label}
-              </span>
+              <span className="max-w-[75%] truncate text-xs text-text-primary">{row.label}</span>
               <span className="text-xs font-medium text-text-secondary">{row.views}</span>
             </div>
             <div className="h-1 overflow-hidden rounded-full bg-border">
@@ -174,14 +177,14 @@ export function AdminAnalyticsPage() {
   usePageTitle('Analytics — Admin')
   const [period, setPeriod] = useState<AnalyticsPeriod>('7d')
 
-  const summary   = useAnalyticsSummary(period)
-  const pages     = useAnalyticsPages(period, 10)
+  const summary = useAnalyticsSummary(period)
+  const pages = useAnalyticsPages(period, 10)
   const referrers = useAnalyticsReferrers(period, 10)
   const countries = useAnalyticsCountries(period, 10)
 
-  const maxPageViews     = pages.data?.pages[0]?.views ?? 1
+  const maxPageViews = pages.data?.pages[0]?.views ?? 1
   const maxReferrerViews = referrers.data?.referrers[0]?.views ?? 1
-  const maxCountryViews  = countries.data?.countries[0]?.views ?? 1
+  const maxCountryViews = countries.data?.countries[0]?.views ?? 1
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
@@ -205,12 +208,9 @@ export function AdminAnalyticsPage() {
           </>
         ) : (
           <>
-            <StatCard label="Total Views"     value={summary.data?.total_views ?? 0} />
+            <StatCard label="Total Views" value={summary.data?.total_views ?? 0} />
             <StatCard label="Unique Sessions" value={summary.data?.unique_sessions ?? 0} />
-            <StatCard
-              label="Top Page"
-              value={summary.data?.top_page ?? '—'}
-            />
+            <StatCard label="Top Page" value={summary.data?.top_page ?? '—'} />
           </>
         )}
       </div>

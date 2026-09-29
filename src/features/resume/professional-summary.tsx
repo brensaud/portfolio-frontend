@@ -14,14 +14,10 @@ export function ProfessionalSummary() {
   const { data, isLoading } = useResume()
 
   return (
-    <Section
-      id="summary"
-      aria-labelledby="summary-heading"
-      className="bg-surface"
-    >
+    <Section id="summary" aria-labelledby="summary-heading" className="bg-surface">
       <Container>
         <div className="mb-8">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Professional summary
           </p>
           {isLoading ? (

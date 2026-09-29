@@ -38,7 +38,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             // Default border
             'border-border',
             // Focus
-            'focus-visible:outline-none focus-visible:border-accent/40',
+            'focus-visible:border-accent/40 focus-visible:outline-none',
             'focus-visible:ring-2 focus-visible:ring-accent/20 focus-visible:ring-offset-0',
             // Error
             isError && 'border-error focus-visible:border-error focus-visible:ring-error/20',

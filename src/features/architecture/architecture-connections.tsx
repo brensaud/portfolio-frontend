@@ -24,10 +24,10 @@ import { CANVAS } from './types'
 const HALF_NODE_H = CANVAS.NODE_H / 2
 
 const CONNECTION_COLORS: Record<string, string> = {
-  sync: '#6366f1',   // accent indigo
-  async: '#f59e0b',  // amber
-  data: '#8b5cf6',   // violet
-  auth: '#22c55e',   // green
+  sync: '#6366f1', // accent indigo
+  async: '#f59e0b', // amber
+  data: '#8b5cf6', // violet
+  auth: '#22c55e', // green
 }
 
 interface ConnectionPathProps {
@@ -121,9 +121,7 @@ export function ArchitectureConnections({
         if (!fromNode || !toNode) return null
 
         const dimmed =
-          highlightNodeId !== null &&
-          conn.from !== highlightNodeId &&
-          conn.to !== highlightNodeId
+          highlightNodeId !== null && conn.from !== highlightNodeId && conn.to !== highlightNodeId
 
         return (
           <ConnectionPath

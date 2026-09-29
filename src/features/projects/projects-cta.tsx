@@ -32,7 +32,7 @@ export function ProjectsCtaSection() {
       />
 
       <Container className="relative text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Go deeper
         </p>
 
@@ -44,8 +44,8 @@ export function ProjectsCtaSection() {
         </h2>
 
         <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-text-secondary">
-          The case studies go deeper into the technical decisions, trade-offs,
-          and lessons learned behind each project.
+          The case studies go deeper into the technical decisions, trade-offs, and lessons learned
+          behind each project.
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">

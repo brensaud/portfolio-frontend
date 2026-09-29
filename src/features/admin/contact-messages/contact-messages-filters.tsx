@@ -54,7 +54,7 @@ export function ContactMessagesFilters({
       <div className="relative flex-1">
         <Search
           size={14}
-          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
+          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-text-muted"
           aria-hidden="true"
         />
         <input
@@ -63,16 +63,13 @@ export function ContactMessagesFilters({
           onChange={handleSearchChange}
           placeholder="Search name, email or subject…"
           aria-label="Search messages"
-          className="h-9 w-full rounded-md border border-border bg-surface-raised pl-9 pr-3 text-sm text-text-primary placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/20"
+          className="h-9 w-full rounded-md border border-border bg-surface-raised pr-3 pl-9 text-sm text-text-primary placeholder:text-text-muted focus-visible:ring-2 focus-visible:ring-accent/20 focus-visible:outline-none"
         />
       </div>
 
       {/* Status filter */}
       <Select value={status} onValueChange={(v) => onStatusChange(v as StatusFilter)}>
-        <SelectTrigger
-          aria-label="Filter by status"
-          className="h-9 w-full text-sm sm:w-36"
-        >
+        <SelectTrigger aria-label="Filter by status" className="h-9 w-full text-sm sm:w-36">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

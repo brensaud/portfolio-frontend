@@ -10,17 +10,17 @@ Personal portfolio for **Bren Saud** — Python Backend Engineer.
 
 ## Stack
 
-| Layer | Technology |
-|---|---|
-| Framework | React 19 |
-| Language | TypeScript ~6 (strict) |
-| Build tool | Vite 8 |
-| Styling | Tailwind CSS v4 |
-| Routing | React Router v7 |
+| Layer      | Technology                     |
+| ---------- | ------------------------------ |
+| Framework  | React 19                       |
+| Language   | TypeScript ~6 (strict)         |
+| Build tool | Vite 8                         |
+| Styling    | Tailwind CSS v4                |
+| Routing    | React Router v7                |
 | Unit tests | Vitest + React Testing Library |
-| E2E tests | Playwright |
-| Linting | ESLint + Prettier |
-| Hosting | Vercel |
+| E2E tests  | Playwright                     |
+| Linting    | ESLint + Prettier              |
+| Hosting    | Vercel                         |
 
 ---
 
@@ -38,27 +38,27 @@ Open [http://localhost:5173](http://localhost:5173). The backend must be running
 
 ## Commands
 
-| Command | Description |
-|---|---|
-| `pnpm dev` | Vite dev server |
-| `pnpm build` | Type-check + production build |
-| `pnpm preview` | Preview production build |
-| `pnpm type-check` | TypeScript check (no emit) |
-| `pnpm lint` | ESLint |
-| `pnpm format:check` | Prettier check (CI) |
-| `pnpm format` | Prettier write |
-| `pnpm test:run` | Vitest single run |
-| `pnpm test:coverage` | Vitest + V8 coverage |
-| `pnpm test:e2e` | Playwright E2E |
+| Command              | Description                   |
+| -------------------- | ----------------------------- |
+| `pnpm dev`           | Vite dev server               |
+| `pnpm build`         | Type-check + production build |
+| `pnpm preview`       | Preview production build      |
+| `pnpm type-check`    | TypeScript check (no emit)    |
+| `pnpm lint`          | ESLint                        |
+| `pnpm format:check`  | Prettier check (CI)           |
+| `pnpm format`        | Prettier write                |
+| `pnpm test:run`      | Vitest single run             |
+| `pnpm test:coverage` | Vitest + V8 coverage          |
+| `pnpm test:e2e`      | Playwright E2E                |
 
 ---
 
 ## Environment variables
 
-| Variable | Description |
-|---|---|
+| Variable            | Description                                   |
+| ------------------- | --------------------------------------------- |
 | `VITE_API_BASE_URL` | Backend base URL (`https://api.brensaud.com`) |
-| `VITE_SITE_URL` | Canonical site URL (`https://brensaud.com`) |
+| `VITE_SITE_URL`     | Canonical site URL (`https://brensaud.com`)   |
 
 ---
 
@@ -66,12 +66,12 @@ Open [http://localhost:5173](http://localhost:5173). The backend must be running
 
 Runs on every push and pull request to `main`.
 
-| Job | What it checks |
-|---|---|
-| **Quality** | ESLint, Prettier, TypeScript |
-| **Test** | Vitest unit tests + coverage artifact |
-| **Build** | Production Vite build + dist artifact |
-| **Audit** | `pnpm audit --audit-level=high` (advisory, non-blocking) |
+| Job         | What it checks                                           |
+| ----------- | -------------------------------------------------------- |
+| **Quality** | ESLint, Prettier, TypeScript                             |
+| **Test**    | Vitest unit tests + coverage artifact                    |
+| **Build**   | Production Vite build + dist artifact                    |
+| **Audit**   | `pnpm audit --audit-level=high` (advisory, non-blocking) |
 
 ### Quality gates (must pass before merge)
 
@@ -87,27 +87,27 @@ Runs on every push and pull request to `main`.
 
 Vercel deploys automatically via the GitHub integration.
 
-| Event | Result |
-|---|---|
+| Event          | Result                      |
+| -------------- | --------------------------- |
 | Push to `main` | Production → `brensaud.com` |
-| Pull request | Preview → `*.vercel.app` |
+| Pull request   | Preview → `*.vercel.app`    |
 
 **Vercel settings:**
 
-| Setting | Value |
-|---|---|
-| Framework | Vite |
-| Build command | `pnpm build` |
-| Output directory | `dist` |
-| Install command | `pnpm install --frozen-lockfile` |
-| Node version | 22 |
+| Setting          | Value                            |
+| ---------------- | -------------------------------- |
+| Framework        | Vite                             |
+| Build command    | `pnpm build`                     |
+| Output directory | `dist`                           |
+| Install command  | `pnpm install --frozen-lockfile` |
+| Node version     | 22                               |
 
 **Environment variables** (set in Vercel dashboard):
 
-| Variable | Value |
-|---|---|
+| Variable            | Value                      |
+| ------------------- | -------------------------- |
 | `VITE_API_BASE_URL` | `https://api.brensaud.com` |
-| `VITE_SITE_URL` | `https://brensaud.com` |
+| `VITE_SITE_URL`     | `https://brensaud.com`     |
 
 **Custom domains:** Add `brensaud.com` in Vercel → Domains. Set `www.brensaud.com` to redirect to `brensaud.com`. DNS is managed via Cloudflare — add a CNAME pointing to `cname.vercel-dns.com`.
 
@@ -115,11 +115,11 @@ Vercel deploys automatically via the GitHub integration.
 
 ## Branch strategy
 
-| Branch | Purpose |
-|---|---|
-| `main` | Production — always deployable |
-| `feat/*` | Features and new pages |
-| `fix/*` | Bug fixes |
-| `chore/*` | Tooling, CI, dependencies |
+| Branch    | Purpose                        |
+| --------- | ------------------------------ |
+| `main`    | Production — always deployable |
+| `feat/*`  | Features and new pages         |
+| `fix/*`   | Bug fixes                      |
+| `chore/*` | Tooling, CI, dependencies      |
 
 Use [Conventional Commits](https://www.conventionalcommits.org/): `feat`, `fix`, `chore`, `docs`, `refactor`, `test`.

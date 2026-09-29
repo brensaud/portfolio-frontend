@@ -30,7 +30,7 @@ export function ResumeCta() {
       />
 
       <Container className="relative text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Get in touch
         </p>
 
@@ -42,8 +42,8 @@ export function ResumeCta() {
         </h2>
 
         <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-text-secondary">
-          I'm actively looking for backend engineering opportunities where I can apply
-          Python, FastAPI, and AI architecture skills to production systems.
+          I'm actively looking for backend engineering opportunities where I can apply Python,
+          FastAPI, and AI architecture skills to production systems.
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -73,7 +73,10 @@ export function ResumeCta() {
 
           <Link
             to={ROUTES.CONTACT}
-            className={cn(buttonVariants({ variant: isPdfAvailable ? 'secondary' : 'primary' , size: 'lg' }), 'gap-2')}
+            className={cn(
+              buttonVariants({ variant: isPdfAvailable ? 'secondary' : 'primary', size: 'lg' }),
+              'gap-2',
+            )}
           >
             <Mail size={16} aria-hidden />
             Contact Me

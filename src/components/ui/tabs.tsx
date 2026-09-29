@@ -37,14 +37,14 @@ export function TabsTrigger({ className, ...props }: RadixTabs.TabsTriggerProps)
   return (
     <RadixTabs.Trigger
       className={cn(
-        'inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5',
+        'inline-flex items-center justify-center rounded-md px-3 py-1.5 whitespace-nowrap',
         'text-sm font-medium text-text-secondary',
         'transition-colors duration-[--duration-fast]',
         'hover:text-text-primary',
         // Active state
         'data-[state=active]:bg-surface data-[state=active]:text-text-primary data-[state=active]:shadow-sm',
         // Focus
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-raised',
+        'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface-raised focus-visible:outline-none',
         'disabled:pointer-events-none disabled:opacity-50',
         className,
       )}
@@ -60,7 +60,7 @@ export function TabsContent({ className, ...props }: RadixTabs.TabsContentProps)
     <RadixTabs.Content
       className={cn(
         'mt-4',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
         className,
       )}
       {...props}

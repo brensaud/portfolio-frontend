@@ -34,7 +34,9 @@ function safeStringify(obj: unknown): string {
   }
 }
 
-function safeParse(str: string): { ok: true; value: Record<string, unknown> } | { ok: false; error: string } {
+function safeParse(
+  str: string,
+): { ok: true; value: Record<string, unknown> } | { ok: false; error: string } {
   try {
     const parsed = JSON.parse(str) as unknown
     if (typeof parsed !== 'object' || Array.isArray(parsed) || parsed === null) {
@@ -74,7 +76,10 @@ function CreateForm({ onCancel }: { onCancel: () => void }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-surface p-6">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-4 rounded-xl border border-border bg-surface p-6"
+    >
       <h2 className="text-sm font-semibold text-text-primary">New Case Study</h2>
 
       <div className="space-y-1">
@@ -101,7 +106,10 @@ function CreateForm({ onCancel }: { onCancel: () => void }) {
         <label className="text-xs text-text-secondary">Content JSON</label>
         <Textarea
           value={contentStr}
-          onChange={(e) => { setContentStr(e.target.value); setJsonError(null) }}
+          onChange={(e) => {
+            setContentStr(e.target.value)
+            setJsonError(null)
+          }}
           className="font-mono text-xs"
           rows={12}
           placeholder="{}"
@@ -160,34 +168,32 @@ function EditForm({ cs, onBack }: { cs: AdminCaseStudyOut; onBack: () => void })
         Back to list
       </button>
 
-      <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-surface p-6">
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-4 rounded-xl border border-border bg-surface p-6"
+      >
         <h2 className="text-sm font-semibold text-text-primary">
           Editing: <span className="font-mono">{cs.slug}</span>
         </h2>
 
         <div className="space-y-1">
           <label className="text-xs text-text-secondary">Project slug *</label>
-          <Input
-            value={slug}
-            onChange={(e) => setSlug(e.target.value)}
-            required
-          />
+          <Input value={slug} onChange={(e) => setSlug(e.target.value)} required />
         </div>
 
         <div className="space-y-1">
           <label className="text-xs text-text-secondary">Disclaimer</label>
-          <Textarea
-            value={disclaimer}
-            onChange={(e) => setDisclaimer(e.target.value)}
-            rows={3}
-          />
+          <Textarea value={disclaimer} onChange={(e) => setDisclaimer(e.target.value)} rows={3} />
         </div>
 
         <div className="space-y-1">
           <label className="text-xs text-text-secondary">Content JSON</label>
           <Textarea
             value={contentStr}
-            onChange={(e) => { setContentStr(e.target.value); setJsonError(null) }}
+            onChange={(e) => {
+              setContentStr(e.target.value)
+              setJsonError(null)
+            }}
             className="font-mono text-xs"
             rows={24}
           />
@@ -248,10 +254,7 @@ function CaseStudyRow({
         )}
       </div>
 
-      <Badge
-        variant={isPublished ? 'success' : 'default'}
-        size="sm"
-      >
+      <Badge variant={isPublished ? 'success' : 'default'} size="sm">
         {isPublished ? 'Published' : 'Draft'}
       </Badge>
 
@@ -264,21 +267,16 @@ function CaseStudyRow({
           disabled={isBusy}
           title={isPublished ? 'Unpublish' : 'Publish'}
         >
-          {isBusy
-            ? <Loader2 size={14} className="animate-spin" aria-hidden />
-            : isPublished
-              ? <EyeOff size={14} aria-hidden />
-              : <Eye size={14} aria-hidden />
-          }
+          {isBusy ? (
+            <Loader2 size={14} className="animate-spin" aria-hidden />
+          ) : isPublished ? (
+            <EyeOff size={14} aria-hidden />
+          ) : (
+            <Eye size={14} aria-hidden />
+          )}
         </Button>
 
-        <Button
-          variant="ghost"
-          size="sm"
-          iconOnly
-          onClick={() => onEdit(cs)}
-          title="Edit"
-        >
+        <Button variant="ghost" size="sm" iconOnly onClick={() => onEdit(cs)} title="Edit">
           <Pencil size={14} aria-hidden />
         </Button>
 
@@ -368,13 +366,9 @@ export function AdminCaseStudiesPage() {
         />
       )}
 
-      {view.type === 'create' && (
-        <CreateForm onCancel={() => setView({ type: 'list' })} />
-      )}
+      {view.type === 'create' && <CreateForm onCancel={() => setView({ type: 'list' })} />}
 
-      {view.type === 'edit' && (
-        <EditForm cs={view.cs} onBack={() => setView({ type: 'list' })} />
-      )}
+      {view.type === 'edit' && <EditForm cs={view.cs} onBack={() => setView({ type: 'list' })} />}
     </div>
   )
 }

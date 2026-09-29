@@ -7,8 +7,15 @@
 
 import { useCallback, useState } from 'react'
 import {
-  AlertCircle, ChevronLeft, ChevronRight,
-  Eye, Loader2, Star, Trash2, ArrowUp, ArrowDown,
+  AlertCircle,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Loader2,
+  Star,
+  Trash2,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react'
 import { usePageTitle } from '@/hooks/use-page-title'
 import { Button } from '@/components/ui/button'
@@ -46,7 +53,9 @@ const PAGE_SIZE = 20
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-US', {
-    month: 'short', day: 'numeric', year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
   })
 }
 
@@ -55,11 +64,21 @@ function SkeletonRows() {
     <>
       {Array.from({ length: 5 }).map((_, i) => (
         <tr key={i} className="border-b border-border">
-          <td className="px-4 py-3"><Skeleton variant="text" className="w-16" /></td>
-          <td className="px-4 py-3"><Skeleton variant="text" className="w-48" /></td>
-          <td className="px-4 py-3"><Skeleton variant="text" className="w-20" /></td>
-          <td className="px-4 py-3"><Skeleton variant="text" className="w-16" /></td>
-          <td className="px-4 py-3"><Skeleton variant="rect" className="h-7 w-28" /></td>
+          <td className="px-4 py-3">
+            <Skeleton variant="text" className="w-16" />
+          </td>
+          <td className="px-4 py-3">
+            <Skeleton variant="text" className="w-48" />
+          </td>
+          <td className="px-4 py-3">
+            <Skeleton variant="text" className="w-20" />
+          </td>
+          <td className="px-4 py-3">
+            <Skeleton variant="text" className="w-16" />
+          </td>
+          <td className="px-4 py-3">
+            <Skeleton variant="rect" className="h-7 w-28" />
+          </td>
         </tr>
       ))}
     </>
@@ -74,16 +93,20 @@ export function AdminProjectsPage() {
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
   const [pendingDeleteTitle, setPendingDeleteTitle] = useState('')
 
-  const publish   = usePublishProject()
+  const publish = usePublishProject()
   const unpublish = useUnpublishProject()
-  const archive   = useArchiveProject()
-  const feature   = useFeatureProject()
-  const del       = useDeleteProject()
-  const reorder   = useReorderProjects()
+  const archive = useArchiveProject()
+  const feature = useFeatureProject()
+  const del = useDeleteProject()
+  const reorder = useReorderProjects()
 
   const anyPending =
-    publish.isPending || unpublish.isPending || archive.isPending ||
-    feature.isPending || del.isPending || reorder.isPending
+    publish.isPending ||
+    unpublish.isPending ||
+    archive.isPending ||
+    feature.isPending ||
+    del.isPending ||
+    reorder.isPending
 
   const { data, isLoading, isError, refetch } = useAdminProjects({
     page,
@@ -112,23 +135,22 @@ export function AdminProjectsPage() {
   }, [pendingDeleteId, del])
 
   // Move a project one slot up or down in the current page list
-  const handleReorder = useCallback((
-    items: AdminProjectSummary[],
-    index: number,
-    direction: 'up' | 'down',
-  ) => {
-    const swapIndex = direction === 'up' ? index - 1 : index + 1
-    if (swapIndex < 0 || swapIndex >= items.length) return
-    const current = items[index]
-    const target = items[swapIndex]
-    if (!current || !target) return
-    const reordered = items.map((p, i) => {
-      if (i === index) return { id: p.id, display_order: target.display_order }
-      if (i === swapIndex) return { id: p.id, display_order: current.display_order }
-      return { id: p.id, display_order: p.display_order }
-    })
-    reorder.mutate({ items: reordered })
-  }, [reorder])
+  const handleReorder = useCallback(
+    (items: AdminProjectSummary[], index: number, direction: 'up' | 'down') => {
+      const swapIndex = direction === 'up' ? index - 1 : index + 1
+      if (swapIndex < 0 || swapIndex >= items.length) return
+      const current = items[index]
+      const target = items[swapIndex]
+      if (!current || !target) return
+      const reordered = items.map((p, i) => {
+        if (i === index) return { id: p.id, display_order: target.display_order }
+        if (i === swapIndex) return { id: p.id, display_order: current.display_order }
+        return { id: p.id, display_order: p.display_order }
+      })
+      reorder.mutate({ items: reordered })
+    },
+    [reorder],
+  )
 
   const totalPages = data?.pages ?? 0
   const items = data?.items ?? []
@@ -137,11 +159,13 @@ export function AdminProjectsPage() {
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
       {/* Page header */}
       <div className="mb-6">
-        <p className="text-xs font-medium uppercase tracking-widest text-text-tertiary">Admin</p>
+        <p className="text-xs font-medium tracking-widest text-text-tertiary uppercase">Admin</p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">Projects</h1>
         {data && (
           <p className="mt-1 text-sm text-text-secondary">
-            {data.total === 0 ? 'No projects' : `${data.total} project${data.total === 1 ? '' : 's'}`}
+            {data.total === 0
+              ? 'No projects'
+              : `${data.total} project${data.total === 1 ? '' : 's'}`}
           </p>
         )}
       </div>
@@ -166,7 +190,12 @@ export function AdminProjectsPage() {
         <div className="mb-4 flex items-center gap-3 rounded-lg border border-error/30 bg-error/10 px-4 py-3 text-sm text-error">
           <AlertCircle size={16} aria-hidden />
           <span>Failed to load projects.</span>
-          <Button variant="ghost" size="sm" onClick={() => void refetch()} className="ml-auto text-error">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => void refetch()}
+            className="ml-auto text-error"
+          >
             Retry
           </Button>
         </div>
@@ -177,12 +206,24 @@ export function AdminProjectsPage() {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-border bg-surface-raised text-left">
-              <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">Status</th>
-              <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">Title</th>
-              <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">Category</th>
-              <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">Order</th>
-              <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">Created</th>
-              <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">Actions</th>
+              <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
+                Status
+              </th>
+              <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
+                Title
+              </th>
+              <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
+                Category
+              </th>
+              <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
+                Order
+              </th>
+              <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
+                Created
+              </th>
+              <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -203,7 +244,12 @@ export function AdminProjectsPage() {
                   <td className="max-w-xs px-4 py-3">
                     <div className="flex items-center gap-1.5">
                       {project.is_featured && (
-                        <Star size={12} className="shrink-0 text-amber-500" aria-label="Featured" fill="currentColor" />
+                        <Star
+                          size={12}
+                          className="shrink-0 text-amber-500"
+                          aria-label="Featured"
+                          fill="currentColor"
+                        />
                       )}
                       <p className="truncate font-medium text-text-primary" title={project.title}>
                         {project.title}
@@ -236,7 +282,7 @@ export function AdminProjectsPage() {
                       </Button>
                     </div>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-xs text-text-tertiary">
+                  <td className="px-4 py-3 text-xs whitespace-nowrap text-text-tertiary">
                     {formatDate(project.created_at)}
                   </td>
                   <td className="px-4 py-3">
@@ -248,14 +294,25 @@ export function AdminProjectsPage() {
                         disabled={anyPending}
                         onClick={() => feature.mutate(project.id)}
                         title={project.is_featured ? 'Unfeature' : 'Feature'}
-                        aria-label={project.is_featured ? `Unfeature ${project.title}` : `Feature ${project.title}`}
+                        aria-label={
+                          project.is_featured
+                            ? `Unfeature ${project.title}`
+                            : `Feature ${project.title}`
+                        }
                         className={project.is_featured ? 'text-amber-500' : ''}
                       >
-                        <Star size={14} aria-hidden fill={project.is_featured ? 'currentColor' : 'none'} />
+                        <Star
+                          size={14}
+                          aria-hidden
+                          fill={project.is_featured ? 'currentColor' : 'none'}
+                        />
                       </Button>
                       {/* Publish / Unpublish */}
                       {project.status === 'draft' && (
-                        <Button variant="ghost" size="sm" disabled={anyPending}
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          disabled={anyPending}
                           onClick={() => publish.mutate(project.id)}
                           aria-label={`Publish ${project.title}`}
                         >
@@ -264,7 +321,10 @@ export function AdminProjectsPage() {
                         </Button>
                       )}
                       {project.status === 'published' && (
-                        <Button variant="ghost" size="sm" disabled={anyPending}
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          disabled={anyPending}
                           onClick={() => unpublish.mutate(project.id)}
                           aria-label={`Unpublish ${project.title}`}
                         >
@@ -273,7 +333,10 @@ export function AdminProjectsPage() {
                       )}
                       {/* Archive */}
                       {project.status !== 'archived' && (
-                        <Button variant="ghost" size="sm" disabled={anyPending}
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          disabled={anyPending}
                           onClick={() => archive.mutate(project.id)}
                           aria-label={`Archive ${project.title}`}
                         >
@@ -282,7 +345,9 @@ export function AdminProjectsPage() {
                       )}
                       {/* Delete */}
                       <Button
-                        variant="ghost" size="sm" disabled={anyPending}
+                        variant="ghost"
+                        size="sm"
+                        disabled={anyPending}
                         onClick={() => handleDeleteRequest(project)}
                         aria-label={`Delete ${project.title}`}
                         className="text-error hover:text-error"
@@ -301,15 +366,29 @@ export function AdminProjectsPage() {
       {/* Pagination */}
       {data && totalPages > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm">
-          <span className="text-text-tertiary">Page {page} of {totalPages}</span>
+          <span className="text-text-tertiary">
+            Page {page} of {totalPages}
+          </span>
           <div className="flex items-center gap-2">
-            <Button variant="secondary" size="sm" disabled={page <= 1 || anyPending}
-              onClick={() => setPage(p => p - 1)} aria-label="Previous page">
-              <ChevronLeft size={14} aria-hidden />Prev
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={page <= 1 || anyPending}
+              onClick={() => setPage((p) => p - 1)}
+              aria-label="Previous page"
+            >
+              <ChevronLeft size={14} aria-hidden />
+              Prev
             </Button>
-            <Button variant="secondary" size="sm" disabled={page >= totalPages || anyPending}
-              onClick={() => setPage(p => p + 1)} aria-label="Next page">
-              Next<ChevronRight size={14} aria-hidden />
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={page >= totalPages || anyPending}
+              onClick={() => setPage((p) => p + 1)}
+              aria-label="Next page"
+            >
+              Next
+              <ChevronRight size={14} aria-hidden />
             </Button>
           </div>
         </div>
@@ -318,7 +397,9 @@ export function AdminProjectsPage() {
       {/* Delete confirm dialog */}
       <Dialog
         open={pendingDeleteId !== null}
-        onOpenChange={(v) => { if (!v) setPendingDeleteId(null) }}
+        onOpenChange={(v) => {
+          if (!v) setPendingDeleteId(null)
+        }}
       >
         <DialogContent>
           <DialogHeader>
@@ -329,7 +410,11 @@ export function AdminProjectsPage() {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setPendingDeleteId(null)} disabled={del.isPending}>
+            <Button
+              variant="secondary"
+              onClick={() => setPendingDeleteId(null)}
+              disabled={del.isPending}
+            >
               Cancel
             </Button>
             <Button

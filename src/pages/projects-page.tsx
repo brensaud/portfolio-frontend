@@ -20,7 +20,8 @@ export function ProjectsPage() {
   usePageTitle('Work')
   useSEO({
     title: 'Work',
-    description: 'Portfolio of production backend systems, APIs, and AI products built with Python and FastAPI.',
+    description:
+      'Portfolio of production backend systems, APIs, and AI products built with Python and FastAPI.',
     url: '/work',
   })
 

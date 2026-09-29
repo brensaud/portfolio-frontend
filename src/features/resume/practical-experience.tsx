@@ -17,7 +17,7 @@ export function PracticalExperience() {
     <Section id="experience" aria-labelledby="experience-heading">
       <Container>
         <div className="mb-10">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Experience
           </p>
           <h2
@@ -34,8 +34,10 @@ export function PracticalExperience() {
 
         <div className="space-y-5" role="list" aria-label="Experience items">
           {isLoading
-            ? Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-36 w-full rounded-xl" />)
-            : data?.experience.map(item => (
+            ? Array.from({ length: 3 }).map((_, i) => (
+                <Skeleton key={i} className="h-36 w-full rounded-xl" />
+              ))
+            : data?.experience.map((item) => (
                 <article
                   key={item.id}
                   role="listitem"

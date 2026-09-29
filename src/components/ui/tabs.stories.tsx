@@ -29,9 +29,7 @@ export const Default: Story = {
         </p>
       </TabsContent>
       <TabsContent value="links">
-        <p className="text-sm text-text-secondary">
-          GitHub · Live Demo · Case Study
-        </p>
+        <p className="text-sm text-text-secondary">GitHub · Live Demo · Case Study</p>
       </TabsContent>
     </Tabs>
   ),

@@ -19,7 +19,8 @@ export function ContactPage() {
   usePageTitle('Contact')
   useSEO({
     title: 'Contact',
-    description: 'Get in touch to discuss backend engineering, Python systems, or freelance opportunities.',
+    description:
+      'Get in touch to discuss backend engineering, Python systems, or freelance opportunities.',
     url: '/contact',
   })
   return (

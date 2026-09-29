@@ -5,7 +5,18 @@
  * Sprint 2: added Contact Messages navigation link.
  */
 
-import { LogOut, Mail, PenLine, Settings, Shield, Briefcase, Signal, FileText, BookOpen, BarChart2 } from 'lucide-react'
+import {
+  LogOut,
+  Mail,
+  PenLine,
+  Settings,
+  Shield,
+  Briefcase,
+  Signal,
+  FileText,
+  BookOpen,
+  BarChart2,
+} from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useAdminAuth } from '@/features/admin/auth/admin-auth-context'
 import { Button } from '@/components/ui/button'
@@ -162,15 +173,13 @@ export function AdminNav() {
 
       {/* Session info + logout */}
       <div className="flex items-center gap-4">
-        {admin && (
-          <span className="hidden text-xs text-text-tertiary sm:block">
-            {admin.email}
-          </span>
-        )}
+        {admin && <span className="hidden text-xs text-text-tertiary sm:block">{admin.email}</span>}
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => { void handleLogout() }}
+          onClick={() => {
+            void handleLogout()
+          }}
           aria-label="Sign out of the admin panel"
         >
           <LogOut size={14} aria-hidden="true" />

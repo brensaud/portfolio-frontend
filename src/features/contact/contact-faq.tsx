@@ -17,7 +17,7 @@ import { ChevronDown } from 'lucide-react'
 
 interface FaqItem {
   question: string
-  answer:   string
+  answer: string
 }
 
 const FAQ_ITEMS: FaqItem[] = [
@@ -39,7 +39,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How do you prefer to collaborate?',
     answer:
-      'Asynchronous-first with clear written communication. I produce detailed documentation and prefer PRs with thorough descriptions. I am comfortable working independently or pairing closely depending on the team\'s needs. Remote works well for me.',
+      "Asynchronous-first with clear written communication. I produce detailed documentation and prefer PRs with thorough descriptions. I am comfortable working independently or pairing closely depending on the team's needs. Remote works well for me.",
   },
   {
     question: 'What is your typical response time?',
@@ -61,35 +61,27 @@ export function ContactFaq() {
       <Container>
         {/* Section header */}
         <div className="mb-10 border-b border-border pb-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             FAQ
           </p>
-          <h2
-            id="faq-heading"
-            className="text-2xl font-bold tracking-tight text-text-primary"
-          >
+          <h2 id="faq-heading" className="text-2xl font-bold tracking-tight text-text-primary">
             Common questions
           </h2>
           <p className="mt-3 max-w-xl text-base text-text-secondary">
-            Answers to what recruiters, hiring managers, and collaborators most
-            often ask before reaching out.
+            Answers to what recruiters, hiring managers, and collaborators most often ask before
+            reaching out.
           </p>
         </div>
 
         {/* Accordion list */}
         <dl className="divide-y divide-border">
           {FAQ_ITEMS.map(({ question, answer }) => (
-            <details
-              key={question}
-              className="group py-5 first:pt-0 last:pb-0"
-            >
+            <details key={question} className="group py-5 first:pt-0 last:pb-0">
               <summary
-                className="flex cursor-pointer list-none items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
+                className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm text-left focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 aria-expanded={undefined /* managed natively by <details> */}
               >
-                <dt className="text-sm font-semibold text-text-primary">
-                  {question}
-                </dt>
+                <dt className="text-sm font-semibold text-text-primary">{question}</dt>
                 <ChevronDown
                   size={16}
                   aria-hidden

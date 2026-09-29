@@ -32,7 +32,7 @@ export function AboutCtaSection() {
 
       <Container className="relative text-center">
         {/* Label */}
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           What's next
         </p>
 
@@ -46,16 +46,13 @@ export function AboutCtaSection() {
 
         {/* Supporting text */}
         <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-text-secondary">
-          The projects show the engineering. The articles show the thinking behind it.
-          If either resonates, I would like to hear from you.
+          The projects show the engineering. The articles show the thinking behind it. If either
+          resonates, I would like to hear from you.
         </p>
 
         {/* CTAs */}
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link
-            to={ROUTES.WORK}
-            className={cn(buttonVariants({ variant: 'primary', size: 'lg' }))}
-          >
+          <Link to={ROUTES.WORK} className={cn(buttonVariants({ variant: 'primary', size: 'lg' }))}>
             View Projects
             <ArrowRight size={16} aria-hidden="true" />
           </Link>

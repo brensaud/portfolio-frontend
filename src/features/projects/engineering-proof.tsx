@@ -100,12 +100,8 @@ function CapabilityCell({ cap }: { cap: Capability }) {
       >
         <Icon size={18} aria-hidden={true} />
       </div>
-      <h3 className="text-sm font-semibold tracking-tight text-text-primary">
-        {cap.title}
-      </h3>
-      <p className="text-sm leading-relaxed text-text-secondary">
-        {cap.description}
-      </p>
+      <h3 className="text-sm font-semibold tracking-tight text-text-primary">{cap.title}</h3>
+      <p className="text-sm leading-relaxed text-text-secondary">{cap.description}</p>
     </div>
   )
 }
@@ -118,7 +114,7 @@ export function EngineeringProofSection() {
       <Container>
         {/* Section header */}
         <div className="mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Demonstrated Capabilities
           </p>
           <h2
@@ -134,7 +130,7 @@ export function EngineeringProofSection() {
 
         {/* 3-column capability grid */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CAPABILITIES.map(cap => (
+          {CAPABILITIES.map((cap) => (
             <CapabilityCell key={cap.title} cap={cap} />
           ))}
         </div>

@@ -9,13 +9,10 @@ import { Container } from '@/components/ui/container'
 
 export function ProjectsHeroSection() {
   return (
-    <section
-      aria-labelledby="projects-heading"
-      className="border-b border-border py-14 sm:py-20"
-    >
+    <section aria-labelledby="projects-heading" className="border-b border-border py-14 sm:py-20">
       <Container>
         {/* Eyebrow */}
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Work
         </p>
 
@@ -29,9 +26,8 @@ export function ProjectsHeroSection() {
 
         {/* Supporting copy */}
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">
-          Built to sharpen backend architecture, AI integration, and production
-          engineering skills. Each project has a specific engineering focus —
-          not just "I built this," but why and how.
+          Built to sharpen backend architecture, AI integration, and production engineering skills.
+          Each project has a specific engineering focus — not just "I built this," but why and how.
         </p>
       </Container>
     </section>

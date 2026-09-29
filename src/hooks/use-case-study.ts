@@ -6,10 +6,7 @@
  */
 
 import { useQuery } from '@tanstack/react-query'
-import {
-  getCaseStudy,
-  type CaseStudyPublicResponse,
-} from '@/lib/case-study-api'
+import { getCaseStudy, type CaseStudyPublicResponse } from '@/lib/case-study-api'
 
 export function caseStudyKey(slug: string) {
   return ['case-study', slug] as const

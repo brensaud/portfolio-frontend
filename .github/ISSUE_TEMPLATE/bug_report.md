@@ -7,6 +7,7 @@ labels: bug
 **What is broken?**
 
 **Steps to reproduce**
+
 1. Go to …
 2. …
 
@@ -15,6 +16,7 @@ labels: bug
 **Actual behaviour**
 
 **Environment**
+
 - Browser:
 - Device / viewport:
 - URL path:

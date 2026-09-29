@@ -23,7 +23,7 @@ function DecisionCard({ decision, index }: DecisionCardProps) {
         className={cn(
           'flex cursor-pointer list-none items-start gap-4 px-5 py-4',
           'transition-colors duration-150 hover:bg-surface-raised',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset',
+          'focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none focus-visible:ring-inset',
         )}
       >
         {/* Decision number */}
@@ -35,9 +35,7 @@ function DecisionCard({ decision, index }: DecisionCardProps) {
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="font-semibold text-sm text-text-primary leading-snug">
-            {decision.title}
-          </p>
+          <p className="text-sm leading-snug font-semibold text-text-primary">{decision.title}</p>
           <p className="mt-1 line-clamp-1 text-xs text-text-tertiary">
             {decision.problem.slice(0, 120)}…
           </p>
@@ -53,10 +51,9 @@ function DecisionCard({ decision, index }: DecisionCardProps) {
       {/* Expanded content */}
       <div className="border-t border-border px-5 py-4">
         <div className="space-y-4">
-
           {/* Problem */}
           <div>
-            <h4 className="mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-text-tertiary">
+            <h4 className="mb-1.5 text-[10px] font-semibold tracking-widest text-text-tertiary uppercase">
               Problem
             </h4>
             <p className="text-xs leading-relaxed text-text-secondary">{decision.problem}</p>
@@ -64,7 +61,7 @@ function DecisionCard({ decision, index }: DecisionCardProps) {
 
           {/* Decision */}
           <div>
-            <h4 className="mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-accent/80">
+            <h4 className="mb-1.5 text-[10px] font-semibold tracking-widest text-accent/80 uppercase">
               Decision
             </h4>
             <p className="text-xs leading-relaxed text-text-secondary">{decision.decision}</p>
@@ -73,7 +70,7 @@ function DecisionCard({ decision, index }: DecisionCardProps) {
           {/* Alternatives */}
           {decision.alternatives.length > 0 && (
             <div>
-              <h4 className="mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-text-tertiary">
+              <h4 className="mb-1.5 text-[10px] font-semibold tracking-widest text-text-tertiary uppercase">
                 Alternatives considered
               </h4>
               <ul className="space-y-1">
@@ -92,7 +89,7 @@ function DecisionCard({ decision, index }: DecisionCardProps) {
 
           {/* Trade-offs */}
           <div>
-            <h4 className="mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-text-tertiary">
+            <h4 className="mb-1.5 text-[10px] font-semibold tracking-widest text-text-tertiary uppercase">
               Trade-offs
             </h4>
             <p className="text-xs leading-relaxed text-text-secondary">{decision.tradeoffs}</p>
@@ -101,7 +98,7 @@ function DecisionCard({ decision, index }: DecisionCardProps) {
           {/* Lessons learned */}
           {decision.lessonsLearned && (
             <div>
-              <h4 className="mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-text-tertiary">
+              <h4 className="mb-1.5 text-[10px] font-semibold tracking-widest text-text-tertiary uppercase">
                 Lessons learned
               </h4>
               <p className="text-xs leading-relaxed text-text-secondary">
@@ -109,7 +106,6 @@ function DecisionCard({ decision, index }: DecisionCardProps) {
               </p>
             </div>
           )}
-
         </div>
       </div>
     </details>
@@ -126,7 +122,7 @@ export function EngineeringDecisions({ decisions }: EngineeringDecisionsProps) {
   return (
     <section aria-labelledby="decisions-heading" className="mt-12">
       <div className="mb-6">
-        <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-1 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Architecture decision records
         </p>
         <h2

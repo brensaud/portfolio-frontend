@@ -67,10 +67,7 @@ export function ArchitectureCanvas({
       </div>
 
       {/* Canvas */}
-      <div
-        className="relative mx-auto"
-        style={{ width: canvasWidth, height: canvasHeight }}
-      >
+      <div className="relative mx-auto" style={{ width: canvasWidth, height: canvasHeight }}>
         {/* SVG connections layer — behind the node cards */}
         <ArchitectureConnections
           connections={connections}
@@ -109,7 +106,9 @@ export function ArchitectureCanvas({
                 <ArchitectureNodeCard
                   node={node}
                   isSelected={selectedNodeId === node.id}
-                  onClick={() => { onNodeSelect(node.id) }}
+                  onClick={() => {
+                    onNodeSelect(node.id)
+                  }}
                 />
               </div>
             </div>

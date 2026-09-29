@@ -59,18 +59,15 @@ export class AdminNetworkError extends Error {
 
 // ─── Internal fetch wrapper ───────────────────────────────────────────────────
 
-async function adminFetch(
-  path: string,
-  init: RequestInit = {},
-): Promise<Response> {
+async function adminFetch(path: string, init: RequestInit = {}): Promise<Response> {
   let response: Response
   try {
     response = await fetch(`${BASE}${path}`, {
       ...init,
-      credentials: 'include',         // send HTTPOnly auth cookies
+      credentials: 'include', // send HTTPOnly auth cookies
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'application/json',
+        Accept: 'application/json',
         ...(init.headers ?? {}),
       },
     })
@@ -82,7 +79,7 @@ async function adminFetch(
     const retryAfter = response.headers.get('Retry-After')
     let detail = 'An unexpected error occurred.'
     try {
-      const body = await response.json() as { detail?: string }
+      const body = (await response.json()) as { detail?: string }
       if (typeof body.detail === 'string') detail = body.detail
     } catch {
       // body was not JSON — keep the default message
@@ -218,9 +215,7 @@ export async function adminGetContactMessages(
  *
  * Fetches a single message.  Side-effect: auto-marks unread → read.
  */
-export async function adminGetContactMessage(
-  id: string,
-): Promise<AdminContactMessageDetail> {
+export async function adminGetContactMessage(id: string): Promise<AdminContactMessageDetail> {
   const res = await adminFetch(`/admin/api/contact-messages/${id}`)
   return res.json() as Promise<AdminContactMessageDetail>
 }
@@ -325,9 +320,7 @@ export interface ArticleUpdatePayload {
 }
 
 /** GET /admin/api/articles */
-export async function adminGetArticles(
-  query: AdminArticlesQuery = {},
-): Promise<AdminArticlesPage> {
+export async function adminGetArticles(query: AdminArticlesQuery = {}): Promise<AdminArticlesPage> {
   const params = new URLSearchParams()
   if (query.page != null) params.set('page', String(query.page))
   if (query.page_size != null) params.set('page_size', String(query.page_size))
@@ -469,9 +462,7 @@ export interface ProjectReorderPayload {
 }
 
 /** GET /admin/api/projects */
-export async function adminGetProjects(
-  query: AdminProjectsQuery = {},
-): Promise<AdminProjectsPage> {
+export async function adminGetProjects(query: AdminProjectsQuery = {}): Promise<AdminProjectsPage> {
   const params = new URLSearchParams()
   if (query.page != null) params.set('page', String(query.page))
   if (query.page_size != null) params.set('page_size', String(query.page_size))
@@ -623,9 +614,7 @@ export async function adminGetProfile(): Promise<AdminProfileOut> {
 }
 
 /** PUT /admin/api/settings/profile */
-export async function adminUpdateProfile(
-  payload: ProfileUpdatePayload,
-): Promise<AdminProfileOut> {
+export async function adminUpdateProfile(payload: ProfileUpdatePayload): Promise<AdminProfileOut> {
   const res = await adminFetch('/admin/api/settings/profile', {
     method: 'PUT',
     body: JSON.stringify(payload),
@@ -634,9 +623,7 @@ export async function adminUpdateProfile(
 }
 
 /** PATCH /admin/api/auth/password */
-export async function adminChangePassword(
-  payload: PasswordChangePayload,
-): Promise<void> {
+export async function adminChangePassword(payload: PasswordChangePayload): Promise<void> {
   await adminFetch('/admin/api/auth/password', {
     method: 'PATCH',
     body: JSON.stringify(payload),
@@ -996,9 +983,7 @@ export async function adminGetAnalyticsPages(
   period: AnalyticsPeriod = '7d',
   limit = 10,
 ): Promise<AnalyticsPagesOut> {
-  const res = await adminFetch(
-    `/admin/api/analytics/pages?period=${period}&limit=${limit}`,
-  )
+  const res = await adminFetch(`/admin/api/analytics/pages?period=${period}&limit=${limit}`)
   return res.json() as Promise<AnalyticsPagesOut>
 }
 
@@ -1007,9 +992,7 @@ export async function adminGetAnalyticsReferrers(
   period: AnalyticsPeriod = '7d',
   limit = 10,
 ): Promise<AnalyticsReferrersOut> {
-  const res = await adminFetch(
-    `/admin/api/analytics/referrers?period=${period}&limit=${limit}`,
-  )
+  const res = await adminFetch(`/admin/api/analytics/referrers?period=${period}&limit=${limit}`)
   return res.json() as Promise<AnalyticsReferrersOut>
 }
 
@@ -1018,9 +1001,7 @@ export async function adminGetAnalyticsCountries(
   period: AnalyticsPeriod = '7d',
   limit = 10,
 ): Promise<AnalyticsCountriesOut> {
-  const res = await adminFetch(
-    `/admin/api/analytics/countries?period=${period}&limit=${limit}`,
-  )
+  const res = await adminFetch(`/admin/api/analytics/countries?period=${period}&limit=${limit}`)
   return res.json() as Promise<AnalyticsCountriesOut>
 }
 

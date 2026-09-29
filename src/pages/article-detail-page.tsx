@@ -41,12 +41,12 @@ function formatDate(iso: string): string {
 
 function ArticleSkeleton() {
   return (
-    <Container className="py-16 max-w-3xl">
+    <Container className="max-w-3xl py-16">
       <Skeleton variant="text" className="mb-6 w-20" />
       <Skeleton variant="text" className="mb-4 h-10 w-3/4" />
       <Skeleton variant="text" className="mb-2 w-full" />
       <Skeleton variant="text" className="mb-8 w-2/3" />
-      <div className="space-y-3 mt-12">
+      <div className="mt-12 space-y-3">
         {Array.from({ length: 8 }).map((_, i) => (
           <Skeleton key={i} variant="text" className={i % 4 === 3 ? 'w-2/3' : 'w-full'} />
         ))}
@@ -59,13 +59,11 @@ function ArticleSkeleton() {
 
 function ArticleNotFound() {
   return (
-    <Container className="py-24 max-w-3xl text-center">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+    <Container className="max-w-3xl py-24 text-center">
+      <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
         Not found
       </p>
-      <h1 className="mb-4 text-2xl font-bold text-text-primary">
-        Article not found
-      </h1>
+      <h1 className="mb-4 text-2xl font-bold text-text-primary">Article not found</h1>
       <p className="mb-8 text-text-secondary">
         This article doesn't exist or hasn't been published yet.
       </p>
@@ -85,7 +83,11 @@ function ArticleNotFound() {
 export function ArticleDetailPage() {
   const { slug } = useParams<{ slug: string }>()
 
-  const { data: article, isLoading, error } = useQuery({
+  const {
+    data: article,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ['articles', 'detail', slug],
     queryFn: () => getArticle(slug!),
     enabled: !!slug,
@@ -124,19 +126,28 @@ export function ArticleDetailPage() {
               '@context': 'https://schema.org',
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Writing', item: `${config.siteUrl.replace(/\/$/, '')}/writing` },
-                { '@type': 'ListItem', position: 2, name: article.title, item: `${config.siteUrl.replace(/\/$/, '')}${articleUrl}` },
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Writing',
+                  item: `${config.siteUrl.replace(/\/$/, '')}/writing`,
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: article.title,
+                  item: `${config.siteUrl.replace(/\/$/, '')}${articleUrl}`,
+                },
               ],
             },
           ],
         }
-      : {}
+      : {},
   )
 
   if (isLoading) return <ArticleSkeleton />
 
-  const isNotFound =
-    error instanceof ArticleApiError && error.status === 404
+  const isNotFound = error instanceof ArticleApiError && error.status === 404
   if (error || !article) return <ArticleNotFound />
   if (isNotFound) return <ArticleNotFound />
 
@@ -144,11 +155,10 @@ export function ArticleDetailPage() {
     <main>
       <article className="py-12 sm:py-16" aria-labelledby="article-heading">
         <Container className="max-w-3xl">
-
           {/* Back link */}
           <Link
             to={ROUTES.WRITING}
-            className="mb-10 inline-flex items-center gap-2 text-sm text-text-tertiary hover:text-text-primary transition-colors"
+            className="mb-10 inline-flex items-center gap-2 text-sm text-text-tertiary transition-colors hover:text-text-primary"
           >
             <ArrowLeft size={14} aria-hidden />
             All articles
@@ -157,7 +167,9 @@ export function ArticleDetailPage() {
           {/* Article header */}
           <header className="mb-12">
             <div className="mb-4 flex flex-wrap items-center gap-3">
-              <Badge variant="accent" size="sm">{article.category}</Badge>
+              <Badge variant="accent" size="sm">
+                {article.category}
+              </Badge>
               {article.reading_time_minutes && (
                 <span className="flex items-center gap-1.5 text-xs text-text-tertiary">
                   <Clock size={12} aria-hidden />
@@ -168,19 +180,17 @@ export function ArticleDetailPage() {
 
             <h1
               id="article-heading"
-              className="mb-4 text-3xl font-bold leading-snug tracking-tight text-text-primary sm:text-4xl"
+              className="mb-4 text-3xl leading-snug font-bold tracking-tight text-text-primary sm:text-4xl"
             >
               {article.title}
             </h1>
 
-            <p className="mb-6 text-lg leading-relaxed text-text-secondary">
-              {article.summary}
-            </p>
+            <p className="mb-6 text-lg leading-relaxed text-text-secondary">{article.summary}</p>
 
             {/* Tags */}
             {article.tags.length > 0 && (
               <ul className="mb-6 flex flex-wrap gap-2" aria-label="Article tags">
-                {article.tags.map(tag => (
+                {article.tags.map((tag) => (
                   <li key={tag}>
                     <span className="rounded border border-border bg-surface-raised px-2.5 py-1 text-xs text-text-secondary">
                       {tag}
@@ -204,23 +214,8 @@ export function ArticleDetailPage() {
 
           {/* Markdown body */}
           {article.body ? (
-            <div className="prose prose-sm sm:prose-base max-w-none
-              prose-headings:text-text-primary prose-headings:font-bold prose-headings:tracking-tight
-              prose-p:text-text-secondary prose-p:leading-relaxed
-              prose-a:text-accent prose-a:no-underline hover:prose-a:underline
-              prose-strong:text-text-primary prose-strong:font-semibold
-              prose-code:text-accent prose-code:before:content-none prose-code:after:content-none
-              prose-code:rounded prose-code:bg-surface-raised prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm
-              prose-pre:bg-surface-raised prose-pre:border prose-pre:border-border prose-pre:rounded-lg
-              prose-blockquote:border-l-accent prose-blockquote:text-text-secondary
-              prose-hr:border-border
-              prose-li:text-text-secondary
-              prose-img:rounded-lg prose-img:border prose-img:border-border"
-            >
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                rehypePlugins={[rehypeHighlight]}
-              >
+            <div className="prose prose-sm sm:prose-base prose-headings:text-text-primary prose-headings:font-bold prose-headings:tracking-tight prose-p:text-text-secondary prose-p:leading-relaxed prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-strong:text-text-primary prose-strong:font-semibold prose-code:text-accent prose-code:before:content-none prose-code:after:content-none prose-code:rounded prose-code:bg-surface-raised prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm prose-pre:bg-surface-raised prose-pre:border prose-pre:border-border prose-pre:rounded-lg prose-blockquote:border-l-accent prose-blockquote:text-text-secondary prose-hr:border-border prose-li:text-text-secondary prose-img:rounded-lg prose-img:border prose-img:border-border max-w-none">
+              <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
                 {article.body}
               </ReactMarkdown>
             </div>
@@ -234,12 +229,8 @@ export function ArticleDetailPage() {
             <p className="mb-5 text-sm text-text-secondary">
               Subscribe to get notified when I publish new posts.
             </p>
-            <NewsletterCapture
-              source="article"
-              className="mx-auto max-w-sm"
-            />
+            <NewsletterCapture source="article" className="mx-auto max-w-sm" />
           </div>
-
         </Container>
       </article>
     </main>

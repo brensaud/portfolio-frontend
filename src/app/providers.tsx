@@ -41,9 +41,7 @@ export function AppProviders({ children }: AppProvidersProps) {
   return (
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
-        <AdminAuthProvider>
-          {children}
-        </AdminAuthProvider>
+        <AdminAuthProvider>{children}</AdminAuthProvider>
         {/* Sonner toast container — rendered outside AdminAuthProvider so
             toasts are visible even during auth transitions. */}
         <Toaster

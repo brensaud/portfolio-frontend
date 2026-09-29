@@ -19,11 +19,7 @@ interface PlaceholderPageProps {
  *
  * This component will be deleted when the last placeholder page is replaced.
  */
-export function PlaceholderPage({
-  title,
-  description,
-  implementedInPhase,
-}: PlaceholderPageProps) {
+export function PlaceholderPage({ title, description, implementedInPhase }: PlaceholderPageProps) {
   usePageTitle(title)
   return (
     <div className="flex min-h-[calc(100vh-120px)] flex-col items-center justify-center px-6 py-24">

@@ -72,26 +72,26 @@ function DeleteConfirmDialog({
   onCancel,
 }: DeleteConfirmProps) {
   return (
-    <Dialog open={open} onOpenChange={(v) => { if (!v) onCancel() }}>
+    <Dialog
+      open={open}
+      onOpenChange={(v) => {
+        if (!v) onCancel()
+      }}
+    >
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Delete message?</DialogTitle>
           <DialogDescription>
             This will permanently delete the message from{' '}
-            <strong className="text-text-primary">{senderName}</strong>. This
-            action cannot be undone. Consider archiving instead.
+            <strong className="text-text-primary">{senderName}</strong>. This action cannot be
+            undone. Consider archiving instead.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="secondary" size="sm" onClick={onCancel} disabled={isPending}>
             Cancel
           </Button>
-          <Button
-            variant="danger"
-            size="sm"
-            onClick={onConfirm}
-            disabled={isPending}
-          >
+          <Button variant="danger" size="sm" onClick={onConfirm} disabled={isPending}>
             {isPending ? (
               <Loader2 size={14} className="animate-spin" aria-hidden="true" />
             ) : (
@@ -139,9 +139,7 @@ interface DetailContentProps {
   message: AdminContactMessageDetail
 }
 
-function DetailContent({
-  message,
-}: DetailContentProps) {
+function DetailContent({ message }: DetailContentProps) {
   return (
     <div className="flex flex-col gap-4">
       {/* Sender meta */}
@@ -156,12 +154,12 @@ function DetailContent({
       {/* Metadata row */}
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-text-tertiary sm:grid-cols-3">
         <div>
-          <dt className="font-medium uppercase tracking-wider">Received</dt>
+          <dt className="font-medium tracking-wider uppercase">Received</dt>
           <dd>{formatDateLong(message.created_at)}</dd>
         </div>
         {message.ip_address && (
           <div>
-            <dt className="font-medium uppercase tracking-wider">IP</dt>
+            <dt className="font-medium tracking-wider uppercase">IP</dt>
             <dd className="font-mono">{message.ip_address}</dd>
           </div>
         )}
@@ -169,7 +167,7 @@ function DetailContent({
 
       {/* Message body */}
       <div className="rounded-md border border-border bg-surface-raised p-4">
-        <p className="whitespace-pre-wrap text-sm leading-relaxed text-text-secondary">
+        <p className="text-sm leading-relaxed whitespace-pre-wrap text-text-secondary">
           {message.message}
         </p>
       </div>
@@ -193,8 +191,7 @@ export function ContactMessageDetail({ messageId, onClose }: ContactMessageDetai
   const archive = useArchiveMessage()
   const del = useDeleteMessage()
 
-  const isPending =
-    markRead.isPending || markUnread.isPending || archive.isPending || del.isPending
+  const isPending = markRead.isPending || markUnread.isPending || archive.isPending || del.isPending
 
   function handleMarkRead() {
     if (!messageId) return
@@ -221,23 +218,22 @@ export function ContactMessageDetail({ messageId, onClose }: ContactMessageDetai
 
   return (
     <>
-      <Dialog open={messageId !== null} onOpenChange={(v) => { if (!v) onClose() }}>
+      <Dialog
+        open={messageId !== null}
+        onOpenChange={(v) => {
+          if (!v) onClose()
+        }}
+      >
         <DialogContent className="max-w-xl">
           <DialogHeader>
-            <DialogTitle>
-              {isLoading ? 'Loading…' : (data?.subject ?? 'Message')}
-            </DialogTitle>
+            <DialogTitle>{isLoading ? 'Loading…' : (data?.subject ?? 'Message')}</DialogTitle>
           </DialogHeader>
 
           {/* Body */}
           <div className="max-h-[60vh] overflow-y-auto pr-1">
             {isLoading && <DetailSkeleton />}
             {isError && <DetailError onRetry={() => void refetch()} />}
-            {data && (
-              <DetailContent
-                message={data}
-              />
-            )}
+            {data && <DetailContent message={data} />}
           </div>
 
           {/* Footer actions */}

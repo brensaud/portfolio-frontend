@@ -6,8 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio</title>
     <!-- RSS/JSON Feed autodiscovery — crawlers and feed readers detect these automatically -->
-    <link rel="alternate" type="application/rss+xml" title="Bren Saud — Writing" href="/api/v1/feed.xml" />
-    <link rel="alternate" type="application/feed+json" title="Bren Saud — Writing" href="/api/v1/feed.json" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Bren Saud — Writing"
+      href="/api/v1/feed.xml"
+    />
+    <link
+      rel="alternate"
+      type="application/feed+json"
+      title="Bren Saud — Writing"
+      href="/api/v1/feed.json"
+    />
     <!--
       FOUC (Flash Of Unstyled Content) prevention.
       This script runs synchronously before any CSS or JavaScript loads,
@@ -18,17 +28,13 @@
       the THEME_STORAGE_KEY constant in src/components/layout/theme-provider.tsx.
     -->
     <script>
-      (function () {
+      ;(function () {
         try {
           var stored = localStorage.getItem('portfolio-theme')
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
           // Priority: 1) explicit user choice, 2) OS preference, 3) dark (default)
           var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : prefersDark
-                ? 'dark'
-                : 'light'
+            stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light'
           document.documentElement.setAttribute('data-theme', theme)
         } catch (_) {
           // localStorage may be blocked in private browsing or sandboxed environments.

@@ -28,7 +28,7 @@ export function EngineeringQuality() {
             <Container>
               {/* Section heading */}
               <div className="mb-10">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+                <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
                   {area.eyebrow}
                 </p>
                 <h2
@@ -44,27 +44,21 @@ export function EngineeringQuality() {
 
               {/* Testing: list rows with tool badges */}
               {isTesting ? (
-                <div
-                  className="space-y-3"
-                  role="list"
-                  aria-label="Testing layers"
-                >
-                  {area.items.map(item => (
+                <div className="space-y-3" role="list" aria-label="Testing layers">
+                  {area.items.map((item) => (
                     <div
                       key={item.title}
                       role="listitem"
                       className="rounded-xl border border-border bg-surface p-5"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
-                        <h3 className="text-sm font-semibold text-text-primary">
-                          {item.title}
-                        </h3>
+                        <h3 className="text-sm font-semibold text-text-primary">{item.title}</h3>
                         {item.tools && (
                           <div
                             className="flex flex-wrap gap-1.5"
                             aria-label={`Tools: ${item.tools.join(', ')}`}
                           >
-                            {item.tools.map(tool => (
+                            {item.tools.map((tool) => (
                               <span
                                 key={tool}
                                 className="rounded border border-border bg-surface-raised px-2 py-0.5 font-mono text-xs text-text-tertiary"
@@ -88,13 +82,13 @@ export function EngineeringQuality() {
                   role="list"
                   aria-label={`${area.eyebrow} items`}
                 >
-                  {area.items.map(item => (
+                  {area.items.map((item) => (
                     <div
                       key={item.title}
                       role="listitem"
                       className="rounded-xl border border-border bg-surface-raised p-4"
                     >
-                      <h3 className="mb-2 text-sm font-semibold leading-snug text-text-primary">
+                      <h3 className="mb-2 text-sm leading-snug font-semibold text-text-primary">
                         {item.title}
                       </h3>
                       <p className="text-xs leading-relaxed text-text-secondary">

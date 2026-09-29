@@ -22,7 +22,7 @@ interface SectionHeadingProps {
 function SectionHeading({ eyebrow, title, description, id }: SectionHeadingProps) {
   return (
     <div className="mb-10">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+      <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
         {eyebrow}
       </p>
       <h2 id={id} className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">
@@ -45,11 +45,7 @@ interface OverviewProps {
 
 function Overview({ overview }: OverviewProps) {
   return (
-    <Section
-      id="overview"
-      aria-labelledby="overview-heading"
-      className="bg-surface"
-    >
+    <Section id="overview" aria-labelledby="overview-heading" className="bg-surface">
       <Container>
         <SectionHeading
           eyebrow="Project overview"
@@ -60,32 +56,34 @@ function Overview({ overview }: OverviewProps) {
           {/* What / Who / Why */}
           <div className="space-y-6">
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-accent">What</p>
+              <p className="mb-1 text-xs font-semibold tracking-wider text-accent uppercase">
+                What
+              </p>
               <p className="text-sm leading-relaxed text-text-secondary">{overview.what}</p>
             </div>
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-accent">Who it's for</p>
+              <p className="mb-1 text-xs font-semibold tracking-wider text-accent uppercase">
+                Who it's for
+              </p>
               <p className="text-sm leading-relaxed text-text-secondary">{overview.who}</p>
             </div>
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-accent">Why it matters</p>
+              <p className="mb-1 text-xs font-semibold tracking-wider text-accent uppercase">
+                Why it matters
+              </p>
               <p className="text-sm leading-relaxed text-text-secondary">{overview.whyItMatters}</p>
             </div>
           </div>
 
           {/* Engineering focus */}
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-accent">
+            <p className="mb-4 text-xs font-semibold tracking-wider text-accent uppercase">
               Engineering focus
             </p>
             <ul className="space-y-3" aria-label="Engineering focus areas">
-              {overview.engineeringFocus.map(item => (
+              {overview.engineeringFocus.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2
-                    size={14}
-                    className="mt-0.5 shrink-0 text-accent"
-                    aria-hidden
-                  />
+                  <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden />
                   <span className="text-sm leading-relaxed text-text-secondary">{item}</span>
                 </li>
               ))}
@@ -105,10 +103,7 @@ interface ProblemStatementProps {
 
 function ProblemStatement({ problemStatement }: ProblemStatementProps) {
   return (
-    <Section
-      id="problem"
-      aria-labelledby="problem-heading"
-    >
+    <Section id="problem" aria-labelledby="problem-heading">
       <Container>
         <SectionHeading
           eyebrow="The problem"
@@ -118,10 +113,7 @@ function ProblemStatement({ problemStatement }: ProblemStatementProps) {
         />
         <div className="grid gap-5 sm:grid-cols-2">
           {problemStatement.points.map((point, idx) => (
-            <div
-              key={point.title}
-              className="rounded-xl border border-border bg-surface p-5"
-            >
+            <div key={point.title} className="rounded-xl border border-border bg-surface p-5">
               <div className="mb-3 flex items-start gap-3">
                 <span
                   className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-accent/10 text-xs font-bold text-accent"
@@ -129,7 +121,7 @@ function ProblemStatement({ problemStatement }: ProblemStatementProps) {
                 >
                   {idx + 1}
                 </span>
-                <h3 className="text-sm font-semibold leading-snug text-text-primary">
+                <h3 className="text-sm leading-snug font-semibold text-text-primary">
                   {point.title}
                 </h3>
               </div>
@@ -152,11 +144,7 @@ interface GoalsProps {
 
 function Goals({ goals }: GoalsProps) {
   return (
-    <Section
-      id="goals"
-      aria-labelledby="goals-heading"
-      className="bg-surface"
-    >
+    <Section id="goals" aria-labelledby="goals-heading" className="bg-surface">
       <Container>
         <SectionHeading
           eyebrow="Engineering goals"
@@ -166,22 +154,15 @@ function Goals({ goals }: GoalsProps) {
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {goals.map((goal, idx) => (
-            <div
-              key={goal.title}
-              className="rounded-xl border border-border bg-surface-raised p-5"
-            >
+            <div key={goal.title} className="rounded-xl border border-border bg-surface-raised p-5">
               <span
                 className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-subtle text-sm font-bold text-accent"
                 aria-hidden
               >
                 {idx + 1}
               </span>
-              <h3 className="mb-2 text-sm font-semibold text-text-primary">
-                {goal.title}
-              </h3>
-              <p className="text-xs leading-relaxed text-text-secondary">
-                {goal.description}
-              </p>
+              <h3 className="mb-2 text-sm font-semibold text-text-primary">{goal.title}</h3>
+              <p className="text-xs leading-relaxed text-text-secondary">{goal.description}</p>
             </div>
           ))}
         </div>

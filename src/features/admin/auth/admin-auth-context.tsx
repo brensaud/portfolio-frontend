@@ -96,7 +96,9 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
         if (!cancelled) setStatus('unauthenticated')
       })
 
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   const login = useCallback(async (payload: LoginPayload) => {
@@ -121,11 +123,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     [status, admin, login, logout],
   )
 
-  return (
-    <AdminAuthContext.Provider value={value}>
-      {children}
-    </AdminAuthContext.Provider>
-  )
+  return <AdminAuthContext.Provider value={value}>{children}</AdminAuthContext.Provider>
 }
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────

@@ -14,14 +14,7 @@
  * Design intent: the cells use a subtle top-border accent on the left edge,
  * referencing the terminal-prompt / code-block aesthetic without being literal.
  */
-import {
-  Cloud,
-  Code2,
-  Database,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react'
+import { Cloud, Code2, Database, Layers, ShieldCheck, Sparkles } from 'lucide-react'
 import { type ComponentType } from 'react'
 import { Container } from '@/components/ui/container'
 import { Section } from '@/components/ui/section'
@@ -30,7 +23,11 @@ import { Grid } from '@/components/ui/grid'
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 interface Specialisation {
-  icon: ComponentType<{ size?: number; className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>
+  icon: ComponentType<{
+    size?: number
+    className?: string
+    'aria-hidden'?: boolean | 'true' | 'false'
+  }>
   title: string
   description: string
 }
@@ -90,14 +87,10 @@ function SpecialisationCell({ spec }: { spec: Specialisation }) {
       </div>
 
       {/* Title */}
-      <h3 className="text-base font-semibold tracking-tight text-text-primary">
-        {spec.title}
-      </h3>
+      <h3 className="text-base font-semibold tracking-tight text-text-primary">{spec.title}</h3>
 
       {/* Description */}
-      <p className="text-sm leading-relaxed text-text-secondary">
-        {spec.description}
-      </p>
+      <p className="text-sm leading-relaxed text-text-secondary">{spec.description}</p>
     </div>
   )
 }
@@ -106,14 +99,11 @@ function SpecialisationCell({ spec }: { spec: Specialisation }) {
 
 export function EngineeringFocusSection() {
   return (
-    <Section
-      aria-labelledby="engineering-focus-heading"
-      className="bg-surface"
-    >
+    <Section aria-labelledby="engineering-focus-heading" className="bg-surface">
       <Container>
         {/* Section header */}
         <div className="mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Specialisations
           </p>
           <h2
@@ -129,7 +119,7 @@ export function EngineeringFocusSection() {
 
         {/* Specialisation cells */}
         <Grid cols={3} gap={4}>
-          {SPECIALISATIONS.map(spec => (
+          {SPECIALISATIONS.map((spec) => (
             <SpecialisationCell key={spec.title} spec={spec} />
           ))}
         </Grid>

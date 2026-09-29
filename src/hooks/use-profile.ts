@@ -25,7 +25,7 @@ export function useProfile() {
   return useQuery<ProfilePublic>({
     queryKey: ['profile'],
     queryFn: fetchProfile,
-    staleTime: 5 * 60_000,   // 5 minutes — profile changes rarely
+    staleTime: 5 * 60_000, // 5 minutes — profile changes rarely
     gcTime: 10 * 60_000,
   })
 }

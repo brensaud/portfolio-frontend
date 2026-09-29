@@ -19,12 +19,14 @@ const CATEGORIES = [
   },
   {
     name: 'FastAPI',
-    description: 'Deep dives into FastAPI — routing, dependency injection, validation, and testing.',
+    description:
+      'Deep dives into FastAPI — routing, dependency injection, validation, and testing.',
     accent: false,
   },
   {
     name: 'AI Engineering',
-    description: 'Building AI-powered features with production discipline — abstraction, evaluation, and safety.',
+    description:
+      'Building AI-powered features with production discipline — abstraction, evaluation, and safety.',
     accent: false,
   },
   {
@@ -44,12 +46,14 @@ const CATEGORIES = [
   },
   {
     name: 'Testing',
-    description: 'Layered test strategies for Python backends — unit, integration, and AI evaluation tests.',
+    description:
+      'Layered test strategies for Python backends — unit, integration, and AI evaluation tests.',
     accent: false,
   },
   {
     name: 'Career Notes',
-    description: 'Reflections on engineering growth, communication, and what senior engineering actually means.',
+    description:
+      'Reflections on engineering growth, communication, and what senior engineering actually means.',
     accent: false,
   },
 ] as const
@@ -75,7 +79,7 @@ const WHY_WRITE_REASONS = [
   {
     title: 'Teaching deepens understanding',
     description:
-      "Explaining something to someone else — even hypothetically in an article — reveals gaps in understanding that years of practice can miss. The act of writing is itself a learning exercise.",
+      'Explaining something to someone else — even hypothetically in an article — reveals gaps in understanding that years of practice can miss. The act of writing is itself a learning exercise.',
   },
   {
     title: 'Public notes show learning discipline',
@@ -87,27 +91,44 @@ const WHY_WRITE_REASONS = [
 // ─── Roadmap data ─────────────────────────────────────────────────────────────
 
 const ROADMAP_THEMES = [
-  { topic: 'FastAPI production patterns', description: 'Routing, auth, validation, and testing in real applications.' },
-  { topic: 'Backend architecture deep dives', description: 'Layered architecture, dependency injection, and domain modeling.' },
-  { topic: 'AI SaaS system design', description: 'Building AI features that are durable, testable, and vendor-agnostic.' },
-  { topic: 'RAG and vector search', description: 'pgvector, embedding pipelines, and retrieval-augmented generation.' },
-  { topic: 'Database design decisions', description: 'Schema design, indexing, constraints, and migration strategy.' },
-  { topic: 'Cloud deployment & DevOps', description: 'Docker, GitHub Actions, production configuration, and observability.' },
-  { topic: 'Senior engineer preparation', description: 'Technical communication, system design thinking, and engineering maturity.' },
+  {
+    topic: 'FastAPI production patterns',
+    description: 'Routing, auth, validation, and testing in real applications.',
+  },
+  {
+    topic: 'Backend architecture deep dives',
+    description: 'Layered architecture, dependency injection, and domain modeling.',
+  },
+  {
+    topic: 'AI SaaS system design',
+    description: 'Building AI features that are durable, testable, and vendor-agnostic.',
+  },
+  {
+    topic: 'RAG and vector search',
+    description: 'pgvector, embedding pipelines, and retrieval-augmented generation.',
+  },
+  {
+    topic: 'Database design decisions',
+    description: 'Schema design, indexing, constraints, and migration strategy.',
+  },
+  {
+    topic: 'Cloud deployment & DevOps',
+    description: 'Docker, GitHub Actions, production configuration, and observability.',
+  },
+  {
+    topic: 'Senior engineer preparation',
+    description: 'Technical communication, system design thinking, and engineering maturity.',
+  },
 ] as const
 
 // ─── §4 Categories ────────────────────────────────────────────────────────────
 
 function WritingCategories() {
   return (
-    <Section
-      id="categories"
-      aria-labelledby="categories-heading"
-      className="bg-surface"
-    >
+    <Section id="categories" aria-labelledby="categories-heading" className="bg-surface">
       <Container>
         <div className="mb-10">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Topics
           </p>
           <h2
@@ -126,18 +147,14 @@ function WritingCategories() {
           role="list"
           aria-label="Writing categories"
         >
-          {CATEGORIES.map(cat => (
+          {CATEGORIES.map((cat) => (
             <div
               key={cat.name}
               role="listitem"
               className="rounded-xl border border-border bg-surface-raised p-4"
             >
-              <h3 className="mb-1.5 text-sm font-semibold text-text-primary">
-                {cat.name}
-              </h3>
-              <p className="text-xs leading-relaxed text-text-secondary">
-                {cat.description}
-              </p>
+              <h3 className="mb-1.5 text-sm font-semibold text-text-primary">{cat.name}</h3>
+              <p className="text-xs leading-relaxed text-text-secondary">{cat.description}</p>
             </div>
           ))}
         </div>
@@ -153,7 +170,7 @@ function WhyIWrite() {
     <Section id="why-write" aria-labelledby="why-write-heading">
       <Container>
         <div className="mb-10">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Purpose
           </p>
           <h2
@@ -177,12 +194,8 @@ function WhyIWrite() {
                 <CheckCircle2 size={15} className="text-accent" aria-hidden />
               </div>
               <div>
-                <h3 className="mb-1.5 text-sm font-semibold text-text-primary">
-                  {reason.title}
-                </h3>
-                <p className="text-xs leading-relaxed text-text-secondary">
-                  {reason.description}
-                </p>
+                <h3 className="mb-1.5 text-sm font-semibold text-text-primary">{reason.title}</h3>
+                <p className="text-xs leading-relaxed text-text-secondary">{reason.description}</p>
               </div>
             </div>
           ))}
@@ -196,14 +209,10 @@ function WhyIWrite() {
 
 function LearningRoadmap() {
   return (
-    <Section
-      id="roadmap"
-      aria-labelledby="writing-roadmap-heading"
-      className="bg-surface"
-    >
+    <Section id="roadmap" aria-labelledby="writing-roadmap-heading" className="bg-surface">
       <Container>
         <div className="mb-10">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Learning roadmap
           </p>
           <h2
@@ -235,12 +244,8 @@ function LearningRoadmap() {
                 <BookOpen size={13} className="text-accent" />
               </div>
               <div>
-                <h3 className="mb-1 text-sm font-semibold text-text-primary">
-                  {theme.topic}
-                </h3>
-                <p className="text-xs leading-relaxed text-text-secondary">
-                  {theme.description}
-                </p>
+                <h3 className="mb-1 text-sm font-semibold text-text-primary">{theme.topic}</h3>
+                <p className="text-xs leading-relaxed text-text-secondary">{theme.description}</p>
               </div>
             </div>
           ))}

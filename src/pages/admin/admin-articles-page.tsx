@@ -11,7 +11,17 @@
  */
 
 import { useCallback, useState } from 'react'
-import { AlertCircle, ChevronLeft, ChevronRight, Eye, Loader2, PenLine, Pencil, Plus, Trash2 } from 'lucide-react'
+import {
+  AlertCircle,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Loader2,
+  PenLine,
+  Pencil,
+  Plus,
+  Trash2,
+} from 'lucide-react'
 import { usePageTitle } from '@/hooks/use-page-title'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -48,7 +58,9 @@ const PAGE_SIZE = 20
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-US', {
-    month: 'short', day: 'numeric', year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
   })
 }
 
@@ -59,11 +71,21 @@ function SkeletonRows() {
     <>
       {Array.from({ length: 5 }).map((_, i) => (
         <tr key={i} className="border-b border-border">
-          <td className="px-4 py-3"><Skeleton variant="text" className="w-16" /></td>
-          <td className="px-4 py-3"><Skeleton variant="text" className="w-48" /></td>
-          <td className="px-4 py-3"><Skeleton variant="text" className="w-20" /></td>
-          <td className="px-4 py-3"><Skeleton variant="text" className="w-24" /></td>
-          <td className="px-4 py-3"><Skeleton variant="rect" className="h-7 w-20" /></td>
+          <td className="px-4 py-3">
+            <Skeleton variant="text" className="w-16" />
+          </td>
+          <td className="px-4 py-3">
+            <Skeleton variant="text" className="w-48" />
+          </td>
+          <td className="px-4 py-3">
+            <Skeleton variant="text" className="w-20" />
+          </td>
+          <td className="px-4 py-3">
+            <Skeleton variant="text" className="w-24" />
+          </td>
+          <td className="px-4 py-3">
+            <Skeleton variant="rect" className="h-7 w-20" />
+          </td>
         </tr>
       ))}
     </>
@@ -82,13 +104,12 @@ export function AdminArticlesPage() {
   const [pendingDeleteTitle, setPendingDeleteTitle] = useState('')
   const [formArticleId, setFormArticleId] = useState<string | 'new' | null>(null)
 
-  const publish   = usePublishArticle()
+  const publish = usePublishArticle()
   const unpublish = useUnpublishArticle()
-  const archive   = useArchiveAdminArticle()
-  const del       = useDeleteAdminArticle()
+  const archive = useArchiveAdminArticle()
+  const del = useDeleteAdminArticle()
 
-  const anyPending =
-    publish.isPending || unpublish.isPending || archive.isPending || del.isPending
+  const anyPending = publish.isPending || unpublish.isPending || archive.isPending || del.isPending
 
   const { data, isLoading, isError, refetch } = useAdminArticles({
     page,
@@ -127,7 +148,7 @@ export function AdminArticlesPage() {
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
       {/* Page header */}
       <div className="mb-6">
-        <p className="text-xs font-medium uppercase tracking-widest text-text-tertiary">Admin</p>
+        <p className="text-xs font-medium tracking-widest text-text-tertiary uppercase">Admin</p>
         <div className="flex items-center justify-between">
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">Articles</h1>
           <Button variant="primary" size="sm" onClick={() => setFormArticleId('new')}>
@@ -137,7 +158,9 @@ export function AdminArticlesPage() {
         </div>
         {data && (
           <p className="mt-1 text-sm text-text-secondary">
-            {data.total === 0 ? 'No articles' : `${data.total} article${data.total === 1 ? '' : 's'}`}
+            {data.total === 0
+              ? 'No articles'
+              : `${data.total} article${data.total === 1 ? '' : 's'}`}
           </p>
         )}
       </div>
@@ -172,7 +195,12 @@ export function AdminArticlesPage() {
         <div className="mb-4 flex items-center gap-3 rounded-lg border border-error/30 bg-error/10 px-4 py-3 text-sm text-error">
           <AlertCircle size={16} aria-hidden />
           <span>Failed to load articles.</span>
-          <Button variant="ghost" size="sm" onClick={() => void refetch()} className="ml-auto text-error">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => void refetch()}
+            className="ml-auto text-error"
+          >
             Retry
           </Button>
         </div>
@@ -183,11 +211,21 @@ export function AdminArticlesPage() {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-border bg-surface-raised text-left">
-              <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">Status</th>
-              <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">Title</th>
-              <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">Category</th>
-              <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">Created</th>
-              <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">Actions</th>
+              <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
+                Status
+              </th>
+              <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
+                Title
+              </th>
+              <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
+                Category
+              </th>
+              <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
+                Created
+              </th>
+              <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -201,11 +239,8 @@ export function AdminArticlesPage() {
                 </td>
               </tr>
             ) : (
-              (data?.items ?? []).map(article => (
-                <tr
-                  key={article.id}
-                  className="border-b border-border last:border-0"
-                >
+              (data?.items ?? []).map((article) => (
+                <tr key={article.id} className="border-b border-border last:border-0">
                   <td className="px-4 py-3">
                     <ArticleStatusBadge status={article.status} />
                   </td>
@@ -216,7 +251,7 @@ export function AdminArticlesPage() {
                     <p className="truncate text-xs text-text-tertiary">{article.slug}</p>
                   </td>
                   <td className="px-4 py-3 text-text-secondary">{article.category}</td>
-                  <td className="whitespace-nowrap px-4 py-3 text-xs text-text-tertiary">
+                  <td className="px-4 py-3 text-xs whitespace-nowrap text-text-tertiary">
                     {formatDate(article.created_at)}
                   </td>
                   <td className="px-4 py-3">
@@ -295,36 +330,64 @@ export function AdminArticlesPage() {
       {/* Pagination */}
       {data && totalPages > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm">
-          <span className="text-text-tertiary">Page {page} of {totalPages}</span>
+          <span className="text-text-tertiary">
+            Page {page} of {totalPages}
+          </span>
           <div className="flex items-center gap-2">
-            <Button variant="secondary" size="sm" disabled={page <= 1 || anyPending}
-              onClick={() => setPage(p => p - 1)} aria-label="Previous page">
-              <ChevronLeft size={14} aria-hidden />Prev
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={page <= 1 || anyPending}
+              onClick={() => setPage((p) => p - 1)}
+              aria-label="Previous page"
+            >
+              <ChevronLeft size={14} aria-hidden />
+              Prev
             </Button>
-            <Button variant="secondary" size="sm" disabled={page >= totalPages || anyPending}
-              onClick={() => setPage(p => p + 1)} aria-label="Next page">
-              Next<ChevronRight size={14} aria-hidden />
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={page >= totalPages || anyPending}
+              onClick={() => setPage((p) => p + 1)}
+              aria-label="Next page"
+            >
+              Next
+              <ChevronRight size={14} aria-hidden />
             </Button>
           </div>
         </div>
       )}
 
       {/* Delete confirm dialog */}
-      <Dialog open={pendingDeleteId !== null} onOpenChange={(v) => { if (!v) setPendingDeleteId(null) }}>
+      <Dialog
+        open={pendingDeleteId !== null}
+        onOpenChange={(v) => {
+          if (!v) setPendingDeleteId(null)
+        }}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Delete article permanently?</DialogTitle>
             <DialogDescription>
-              <strong className="text-text-primary">{pendingDeleteTitle}</strong> will be permanently
-              removed. This cannot be undone. Consider archiving instead.
+              <strong className="text-text-primary">{pendingDeleteTitle}</strong> will be
+              permanently removed. This cannot be undone. Consider archiving instead.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="secondary" size="sm" disabled={del.isPending}
-              onClick={() => setPendingDeleteId(null)}>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={del.isPending}
+              onClick={() => setPendingDeleteId(null)}
+            >
               Cancel
             </Button>
-            <Button variant="danger" size="sm" disabled={del.isPending} onClick={handleDeleteConfirm}>
+            <Button
+              variant="danger"
+              size="sm"
+              disabled={del.isPending}
+              onClick={handleDeleteConfirm}
+            >
               {del.isPending && <Loader2 size={14} className="animate-spin" aria-hidden />}
               Delete permanently
             </Button>
@@ -332,10 +395,7 @@ export function AdminArticlesPage() {
         </DialogContent>
       </Dialog>
 
-      <ArticleFormDialog
-        articleId={formArticleId}
-        onClose={() => setFormArticleId(null)}
-      />
+      <ArticleFormDialog articleId={formArticleId} onClose={() => setFormArticleId(null)} />
     </div>
   )
 }

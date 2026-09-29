@@ -24,7 +24,7 @@ export function AboutPreviewSection() {
       <Container>
         <div className="mx-auto max-w-2xl">
           {/* Label */}
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             About
           </p>
 
@@ -45,9 +45,9 @@ export function AboutPreviewSection() {
               production deployment.
             </p>
             <p className="text-base leading-relaxed text-text-secondary">
-              Lately, I have been building AI-powered SaaS products, working at the intersection
-              of LLM tooling, vector search, and production backend infrastructure. I want to work
-              on ambitious technical problems where good engineering genuinely matters.
+              Lately, I have been building AI-powered SaaS products, working at the intersection of
+              LLM tooling, vector search, and production backend infrastructure. I want to work on
+              ambitious technical problems where good engineering genuinely matters.
             </p>
           </div>
 

@@ -19,17 +19,16 @@ export const Accordion = RadixAccordion.Root
 // ─── Item ─────────────────────────────────────────────────────────────────────
 
 export function AccordionItem({ className, ...props }: RadixAccordion.AccordionItemProps) {
-  return (
-    <RadixAccordion.Item
-      className={cn('border-b border-border', className)}
-      {...props}
-    />
-  )
+  return <RadixAccordion.Item className={cn('border-b border-border', className)} {...props} />
 }
 
 // ─── Trigger ─────────────────────────────────────────────────────────────────
 
-export function AccordionTrigger({ className, children, ...props }: RadixAccordion.AccordionTriggerProps) {
+export function AccordionTrigger({
+  className,
+  children,
+  ...props
+}: RadixAccordion.AccordionTriggerProps) {
   return (
     <RadixAccordion.Header className="flex">
       <RadixAccordion.Trigger
@@ -37,7 +36,7 @@ export function AccordionTrigger({ className, children, ...props }: RadixAccordi
           'flex flex-1 items-center justify-between py-4',
           'text-sm font-medium text-text-primary',
           'transition-colors duration-[--duration-fast] hover:text-accent',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+          'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
           // Rotate chevron on open
           '[&[data-state=open]>svg]:rotate-180',
           className,
@@ -57,7 +56,11 @@ export function AccordionTrigger({ className, children, ...props }: RadixAccordi
 
 // ─── Content ─────────────────────────────────────────────────────────────────
 
-export function AccordionContent({ className, children, ...props }: RadixAccordion.AccordionContentProps) {
+export function AccordionContent({
+  className,
+  children,
+  ...props
+}: RadixAccordion.AccordionContentProps) {
   return (
     <RadixAccordion.Content
       className={cn(
@@ -67,7 +70,7 @@ export function AccordionContent({ className, children, ...props }: RadixAccordi
       )}
       {...props}
     >
-      <div className="pb-4 pt-0">{children}</div>
+      <div className="pt-0 pb-4">{children}</div>
     </RadixAccordion.Content>
   )
 }

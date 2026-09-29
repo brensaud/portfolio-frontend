@@ -13,7 +13,7 @@ export function TechnicalStrengths() {
     <Section id="strengths" aria-labelledby="strengths-heading">
       <Container>
         <div className="mb-10">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Technical strengths
           </p>
           <h2
@@ -29,18 +29,14 @@ export function TechnicalStrengths() {
           role="list"
           aria-label="Technical strengths"
         >
-          {TECHNICAL_STRENGTHS.map(strength => (
+          {TECHNICAL_STRENGTHS.map((strength) => (
             <div
               key={strength.title}
               role="listitem"
               className="rounded-xl border border-border bg-surface p-5"
             >
-              <h3 className="mb-2 text-sm font-semibold text-text-primary">
-                {strength.title}
-              </h3>
-              <p className="text-xs leading-relaxed text-text-secondary">
-                {strength.description}
-              </p>
+              <h3 className="mb-2 text-sm font-semibold text-text-primary">{strength.title}</h3>
+              <p className="text-xs leading-relaxed text-text-secondary">{strength.description}</p>
             </div>
           ))}
         </div>

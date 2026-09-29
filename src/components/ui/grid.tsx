@@ -26,20 +26,20 @@ type GridCols = 1 | 2 | 3 | 4 | 'auto'
 type GapValue = 0 | 2 | 3 | 4 | 6 | 8 | 10 | 12
 
 const COLS_CLASSES: Record<GridCols, string> = {
-  1:    'grid-cols-1',
-  2:    'grid-cols-1 sm:grid-cols-2',
-  3:    'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
-  4:    'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+  1: 'grid-cols-1',
+  2: 'grid-cols-1 sm:grid-cols-2',
+  3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+  4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
   auto: 'grid-cols-[repeat(auto-fill,minmax(280px,1fr))]',
 }
 
 const GAP_CLASSES: Record<GapValue, string> = {
-  0:  'gap-0',
-  2:  'gap-2',
-  3:  'gap-3',
-  4:  'gap-4',
-  6:  'gap-6',
-  8:  'gap-8',
+  0: 'gap-0',
+  2: 'gap-2',
+  3: 'gap-3',
+  4: 'gap-4',
+  6: 'gap-6',
+  8: 'gap-8',
   10: 'gap-10',
   12: 'gap-12',
 }
@@ -52,10 +52,5 @@ export interface GridProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export function Grid({ cols = 3, gap = 6, className, ...props }: GridProps) {
-  return (
-    <div
-      className={cn('grid', COLS_CLASSES[cols], GAP_CLASSES[gap], className)}
-      {...props}
-    />
-  )
+  return <div className={cn('grid', COLS_CLASSES[cols], GAP_CLASSES[gap], className)} {...props} />
 }

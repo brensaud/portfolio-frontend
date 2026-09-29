@@ -74,7 +74,13 @@ const JOURNEY_STAGES: JourneyStage[] = [
     title: 'Production Systems & Career Growth',
     description:
       'Deepening focus on production quality: system design, observability, full test coverage, Docker deployment, and CI/CD. Building the engineering depth that senior roles require, and actively seeking those opportunities.',
-    highlights: ['System design', 'Docker & CI/CD', 'Test coverage', 'Observability', 'Senior roles'],
+    highlights: [
+      'System design',
+      'Docker & CI/CD',
+      'Test coverage',
+      'Observability',
+      'Senior roles',
+    ],
   },
   {
     id: 'next',
@@ -95,12 +101,12 @@ function TimelineDot({ status }: { status: StageStatus }) {
       className={cn(
         'relative z-10 flex shrink-0 items-center justify-center',
         'rounded-full',
-        status === 'past'    && 'h-3 w-3 bg-border',
+        status === 'past' && 'h-3 w-3 bg-border',
         status === 'current' && [
           'h-4 w-4 bg-accent',
           'ring-2 ring-accent ring-offset-2 ring-offset-background',
         ],
-        status === 'next'    && 'h-3 w-3 border-2 border-dashed border-text-tertiary bg-background',
+        status === 'next' && 'h-3 w-3 border-2 border-dashed border-text-tertiary bg-background',
       )}
       aria-hidden="true"
     />
@@ -109,13 +115,7 @@ function TimelineDot({ status }: { status: StageStatus }) {
 
 // ─── Stage item ───────────────────────────────────────────────────────────────
 
-function TimelineItem({
-  stage,
-  isLast,
-}: {
-  stage: JourneyStage
-  isLast: boolean
-}) {
+function TimelineItem({ stage, isLast }: { stage: JourneyStage; isLast: boolean }) {
   return (
     <li
       aria-current={stage.status === 'current' ? 'step' : undefined}
@@ -141,10 +141,10 @@ function TimelineItem({
         <div className="mb-1.5 flex flex-wrap items-center gap-2">
           <span
             className={cn(
-              'text-xs font-semibold uppercase tracking-wider',
+              'text-xs font-semibold tracking-wider uppercase',
               stage.status === 'current' && 'text-accent',
-              stage.status === 'next'    && 'text-text-tertiary',
-              stage.status === 'past'    && 'text-text-tertiary',
+              stage.status === 'next' && 'text-text-tertiary',
+              stage.status === 'past' && 'text-text-tertiary',
             )}
           >
             {stage.stage}
@@ -172,9 +172,7 @@ function TimelineItem({
         </h3>
 
         {/* Description */}
-        <p className="mb-4 text-sm leading-relaxed text-text-secondary">
-          {stage.description}
-        </p>
+        <p className="mb-4 text-sm leading-relaxed text-text-secondary">{stage.description}</p>
 
         {/* Highlights */}
         <ul
@@ -182,7 +180,7 @@ function TimelineItem({
           className="flex flex-wrap gap-1.5"
           aria-label={`Key areas in ${stage.stage} stage`}
         >
-          {stage.highlights.map(item => (
+          {stage.highlights.map((item) => (
             <li
               key={item}
               className="rounded-full border border-border bg-surface-raised px-2.5 py-0.5 text-xs font-medium text-text-secondary"
@@ -200,14 +198,11 @@ function TimelineItem({
 
 export function JourneyTimelineSection() {
   return (
-    <Section
-      aria-labelledby="timeline-heading"
-      className="bg-surface"
-    >
+    <Section aria-labelledby="timeline-heading" className="bg-surface">
       <Container>
         {/* Section header */}
         <div className="mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Journey
           </p>
           <h2

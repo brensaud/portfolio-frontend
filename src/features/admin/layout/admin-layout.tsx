@@ -21,11 +21,7 @@ export function AdminLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <AdminNav />
-      <main
-        id="admin-main"
-        className="flex flex-1 flex-col"
-        tabIndex={-1}
-      >
+      <main id="admin-main" className="flex flex-1 flex-col" tabIndex={-1}>
         <Outlet />
       </main>
     </div>

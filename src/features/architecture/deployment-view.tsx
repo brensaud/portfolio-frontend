@@ -19,10 +19,7 @@ interface DeploymentViewProps {
 export function DeploymentView({ stack }: DeploymentViewProps) {
   return (
     <div className="mx-auto max-w-sm">
-      <ol
-        className="space-y-0"
-        aria-label="Deployment infrastructure stack, top to bottom"
-      >
+      <ol className="space-y-0" aria-label="Deployment infrastructure stack, top to bottom">
         {stack.map((node, idx) => {
           const styles = CATEGORY_STYLES[node.category]
           const isLast = idx === stack.length - 1
@@ -38,18 +35,15 @@ export function DeploymentView({ stack }: DeploymentViewProps) {
               >
                 <div className="flex items-center gap-3">
                   {/* Category dot */}
-                  <span
-                    aria-hidden
-                    className={cn('h-2 w-2 shrink-0 rounded-full', styles.dot)}
-                  />
+                  <span aria-hidden className={cn('h-2 w-2 shrink-0 rounded-full', styles.dot)} />
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-semibold text-sm text-text-primary">{node.label}</p>
+                      <p className="text-sm font-semibold text-text-primary">{node.label}</p>
                       {node.provider && (
                         <span
                           className={cn(
-                            'rounded px-1.5 py-px font-mono text-[9px] font-semibold uppercase tracking-widest',
+                            'rounded px-1.5 py-px font-mono text-[9px] font-semibold tracking-widest uppercase',
                             styles.badge,
                           )}
                         >
@@ -63,7 +57,7 @@ export function DeploymentView({ stack }: DeploymentViewProps) {
                       </p>
                     )}
                     {node.note && (
-                      <p className="mt-1 text-xs text-text-secondary leading-relaxed">
+                      <p className="mt-1 text-xs leading-relaxed text-text-secondary">
                         {node.note}
                       </p>
                     )}
@@ -73,10 +67,7 @@ export function DeploymentView({ stack }: DeploymentViewProps) {
 
               {/* Connector */}
               {!isLast && (
-                <div
-                  aria-hidden
-                  className="flex items-center justify-center py-1"
-                >
+                <div aria-hidden className="flex items-center justify-center py-1">
                   <ArrowDown size={13} className="text-border motion-reduce:hidden" />
                   <span className="hidden h-3 w-px bg-border motion-reduce:block" />
                 </div>

@@ -21,10 +21,10 @@ interface CaseStudyHeroProps {
 
 // Maps project link types to icons
 const LINK_ICON: Record<string, React.ReactNode> = {
-  github:     <Github size={16} aria-hidden />,
-  demo:       <ExternalLink size={16} aria-hidden />,
+  github: <Github size={16} aria-hidden />,
+  demo: <ExternalLink size={16} aria-hidden />,
   'case-study': <ExternalLink size={16} aria-hidden />,
-  article:    <ExternalLink size={16} aria-hidden />,
+  article: <ExternalLink size={16} aria-hidden />,
 }
 
 export function CaseStudyHero({ project, caseStudy }: CaseStudyHeroProps) {
@@ -32,8 +32,7 @@ export function CaseStudyHero({ project, caseStudy }: CaseStudyHeroProps) {
 
   return (
     <div className="border-b border-border">
-      <Container className="pb-0 pt-8">
-
+      <Container className="pt-8 pb-0">
         {/* Back navigation */}
         <Link
           to={ROUTES.WORK}
@@ -46,10 +45,14 @@ export function CaseStudyHero({ project, caseStudy }: CaseStudyHeroProps) {
 
         {/* Categories */}
         <div className="mt-6 flex flex-wrap gap-2">
-          {project.categories.map(cat => (
-            <Badge key={cat} variant="accent" size="sm">{cat}</Badge>
+          {project.categories.map((cat) => (
+            <Badge key={cat} variant="accent" size="sm">
+              {cat}
+            </Badge>
           ))}
-          <Badge variant={badgeVariant} size="sm">{project.status}</Badge>
+          <Badge variant={badgeVariant} size="sm">
+            {project.status}
+          </Badge>
         </div>
 
         {/* Title */}
@@ -69,15 +72,13 @@ export function CaseStudyHero({ project, caseStudy }: CaseStudyHeroProps) {
             role="note"
             aria-label="Project status disclaimer"
           >
-            <p className="text-sm leading-relaxed text-warning/90">
-              {caseStudy.disclaimer}
-            </p>
+            <p className="text-sm leading-relaxed text-warning/90">{caseStudy.disclaimer}</p>
           </div>
         )}
 
         {/* Tech stack */}
         <div className="mt-6 flex flex-wrap gap-2" aria-label="Technology stack">
-          {project.techStack.map(tech => (
+          {project.techStack.map((tech) => (
             <span
               key={tech}
               className="rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-text-secondary"
@@ -90,16 +91,13 @@ export function CaseStudyHero({ project, caseStudy }: CaseStudyHeroProps) {
         {/* CTAs */}
         {project.links.length > 0 && (
           <div className="mt-6 flex flex-wrap gap-3">
-            {project.links.map(link => (
+            {project.links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(
-                  buttonVariants({ variant: 'secondary', size: 'sm' }),
-                  'gap-1.5',
-                )}
+                className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'gap-1.5')}
                 aria-label={`${link.label} (opens in new tab)`}
               >
                 {LINK_ICON[link.type]}
@@ -114,7 +112,7 @@ export function CaseStudyHero({ project, caseStudy }: CaseStudyHeroProps) {
           aria-label="On this page"
           className="mt-10 overflow-x-auto border-t border-border py-4"
         >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             On this page
           </p>
           <ol className="flex flex-wrap gap-x-1 gap-y-2">
@@ -122,7 +120,7 @@ export function CaseStudyHero({ project, caseStudy }: CaseStudyHeroProps) {
               <li key={section.id} className="flex items-center gap-1">
                 <a
                   href={`#${section.id}`}
-                  className="rounded px-2 py-1 text-sm text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="rounded px-2 py-1 text-sm text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                 >
                   <span className="mr-1 text-xs text-text-tertiary">
                     {String(idx + 1).padStart(2, '0')}
@@ -130,7 +128,9 @@ export function CaseStudyHero({ project, caseStudy }: CaseStudyHeroProps) {
                   {section.label}
                 </a>
                 {idx < caseStudy.tocSections.length - 1 && (
-                  <span className="text-text-tertiary/50" aria-hidden>·</span>
+                  <span className="text-text-tertiary/50" aria-hidden>
+                    ·
+                  </span>
                 )}
               </li>
             ))}

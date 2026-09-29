@@ -26,7 +26,7 @@ export function WritingCta() {
       />
 
       <Container className="relative text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Go deeper
         </p>
 

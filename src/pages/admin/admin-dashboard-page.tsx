@@ -1,7 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { Mail, FileText, Briefcase, Users, BarChart2, Activity } from 'lucide-react'
-import { adminGetDashboardSummary, adminUpdateAvailability, type DashboardSummaryOut, type AdminAvailabilityStatus } from '@/lib/admin-api'
+import {
+  adminGetDashboardSummary,
+  adminUpdateAvailability,
+  type DashboardSummaryOut,
+  type AdminAvailabilityStatus,
+} from '@/lib/admin-api'
 import { useAdminAuth } from '@/features/admin/auth/admin-auth-context'
 import { usePageTitle } from '@/hooks/use-page-title'
 import { ADMIN_ROUTES } from '@/constants/routes'
@@ -30,12 +35,12 @@ interface StatCardProps {
 
 function StatCard({ icon, label, value, sub, href }: StatCardProps) {
   const inner = (
-    <div className="flex items-start gap-4 rounded-xl border border-border bg-background p-5 hover:bg-muted/30 transition-colors">
-      <div className="mt-0.5 rounded-lg bg-muted p-2.5 text-muted-foreground">{icon}</div>
+    <div className="hover:bg-muted/30 flex items-start gap-4 rounded-xl border border-border bg-background p-5 transition-colors">
+      <div className="bg-muted text-muted-foreground mt-0.5 rounded-lg p-2.5">{icon}</div>
       <div>
-        <p className="text-xs font-medium text-muted-foreground">{label}</p>
-        <p className="mt-1 text-2xl font-bold text-foreground leading-none">{value}</p>
-        {sub && <p className="mt-1 text-xs text-muted-foreground">{sub}</p>}
+        <p className="text-muted-foreground text-xs font-medium">{label}</p>
+        <p className="text-foreground mt-1 text-2xl leading-none font-bold">{value}</p>
+        {sub && <p className="text-muted-foreground mt-1 text-xs">{sub}</p>}
       </div>
     </div>
   )
@@ -45,14 +50,20 @@ function StatCard({ icon, label, value, sub, href }: StatCardProps) {
 // ── Availability badge colours ────────────────────────────────────────────────
 
 const AVAIL_CLASSES: Record<AdminAvailabilityStatus, string> = {
-  available:   'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-  limited:     'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
+  available: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
+  limited: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
   unavailable: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
 }
 
 // ── Quick availability toggle ─────────────────────────────────────────────────
 
-function AvailabilityWidget({ status, message }: { status: AdminAvailabilityStatus; message: string | null }) {
+function AvailabilityWidget({
+  status,
+  message,
+}: {
+  status: AdminAvailabilityStatus
+  message: string | null
+}) {
   async function cycle() {
     const next: AdminAvailabilityStatus =
       status === 'available' ? 'limited' : status === 'limited' ? 'unavailable' : 'available'
@@ -66,19 +77,19 @@ function AvailabilityWidget({ status, message }: { status: AdminAvailabilityStat
 
   return (
     <div className="rounded-xl border border-border bg-background p-5">
-      <p className="mb-3 text-xs font-medium text-muted-foreground">Availability</p>
+      <p className="text-muted-foreground mb-3 text-xs font-medium">Availability</p>
       <div className="flex items-center gap-3">
         <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${AVAIL_CLASSES[status]}`}>
           {status}
         </span>
         <button
           onClick={cycle}
-          className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+          className="text-muted-foreground hover:text-foreground text-xs underline-offset-2 hover:underline"
         >
           Cycle
         </button>
       </div>
-      {message && <p className="mt-2 text-xs text-muted-foreground truncate">{message}</p>}
+      {message && <p className="text-muted-foreground mt-2 truncate text-xs">{message}</p>}
     </div>
   )
 }
@@ -102,14 +113,17 @@ export function AdminDashboardPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
         {admin && (
-          <p className="mt-1 text-sm text-muted-foreground">Welcome back, {admin.email}.</p>
+          <p className="text-muted-foreground mt-1 text-sm">Welcome back, {admin.email}.</p>
         )}
       </div>
 
       {isLoading || !data ? (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-24 animate-pulse rounded-xl border border-border bg-muted/30" />
+            <div
+              key={i}
+              className="bg-muted/30 h-24 animate-pulse rounded-xl border border-border"
+            />
           ))}
         </div>
       ) : (
@@ -160,17 +174,27 @@ export function AdminDashboardPage() {
           {/* Recent activity */}
           {data.recent_activity.length > 0 && (
             <div>
-              <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground">
+              <h2 className="text-foreground mb-3 flex items-center gap-2 text-sm font-semibold">
                 <Activity size={14} />
                 Recent activity
               </h2>
-              <div className="divide-y rounded-xl border border-border overflow-hidden">
+              <div className="divide-y overflow-hidden rounded-xl border border-border">
                 {data.recent_activity.map((entry) => (
-                  <div key={entry.id} className="flex items-center gap-4 px-4 py-3 text-sm bg-background hover:bg-muted/30 transition-colors">
-                    <span className="flex-1 font-medium text-foreground capitalize">{activityLabel(entry.action)}</span>
+                  <div
+                    key={entry.id}
+                    className="hover:bg-muted/30 flex items-center gap-4 bg-background px-4 py-3 text-sm transition-colors"
+                  >
+                    <span className="text-foreground flex-1 font-medium capitalize">
+                      {activityLabel(entry.action)}
+                    </span>
                     <span className="text-muted-foreground text-xs">{entry.actor}</span>
-                    <span className="text-muted-foreground text-xs tabular-nums whitespace-nowrap">
-                      {new Date(entry.created_at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                    <span className="text-muted-foreground text-xs whitespace-nowrap tabular-nums">
+                      {new Date(entry.created_at).toLocaleString(undefined, {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}
                     </span>
                   </div>
                 ))}
@@ -182,4 +206,3 @@ export function AdminDashboardPage() {
     </div>
   )
 }
-

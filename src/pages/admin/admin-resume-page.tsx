@@ -72,7 +72,10 @@ function ProfileTab() {
     e.preventDefault()
     update.mutate({
       headline,
-      summary_paragraphs: paragraphs.split('\n\n').map((p) => p.trim()).filter(Boolean),
+      summary_paragraphs: paragraphs
+        .split('\n\n')
+        .map((p) => p.trim())
+        .filter(Boolean),
       pdf_url: pdfUrl || null,
     })
   }
@@ -146,7 +149,18 @@ function ExperienceRow({ item }: { item: AdminResumeExperienceOut }) {
 
   function save() {
     update.mutate(
-      { id: item.id, payload: { role, context, period, highlights: highlights.split('\n').map((h) => h.trim()).filter(Boolean) } },
+      {
+        id: item.id,
+        payload: {
+          role,
+          context,
+          period,
+          highlights: highlights
+            .split('\n')
+            .map((h) => h.trim())
+            .filter(Boolean),
+        },
+      },
       { onSuccess: () => setEditing(false) },
     )
   }
@@ -157,14 +171,18 @@ function ExperienceRow({ item }: { item: AdminResumeExperienceOut }) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="font-medium text-text-primary">{item.role}</p>
-            <p className="text-sm text-text-secondary">{item.context} · {item.period}</p>
+            <p className="text-sm text-text-secondary">
+              {item.context} · {item.period}
+            </p>
             <ul className="mt-2 space-y-1">
               {item.highlights.map((h, i) => (
-                <li key={i} className="text-xs text-text-tertiary">• {h}</li>
+                <li key={i} className="text-xs text-text-tertiary">
+                  • {h}
+                </li>
               ))}
             </ul>
           </div>
-          <div className="flex gap-2 shrink-0">
+          <div className="flex shrink-0 gap-2">
             <Button size="sm" variant="ghost" onClick={() => setEditing(true)} aria-label="Edit">
               <Pencil size={14} />
             </Button>
@@ -185,7 +203,7 @@ function ExperienceRow({ item }: { item: AdminResumeExperienceOut }) {
   }
 
   return (
-    <div className="rounded-lg border border-accent bg-surface p-4 space-y-3">
+    <div className="space-y-3 rounded-lg border border-accent bg-surface p-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <label className="text-xs font-medium text-text-tertiary">Role</label>
@@ -210,7 +228,8 @@ function ExperienceRow({ item }: { item: AdminResumeExperienceOut }) {
           <span className="ml-1">Save</span>
         </Button>
         <Button size="sm" variant="ghost" onClick={() => setEditing(false)}>
-          <X size={12} /><span className="ml-1">Cancel</span>
+          <X size={12} />
+          <span className="ml-1">Cancel</span>
         </Button>
       </div>
     </div>
@@ -229,8 +248,24 @@ function ExperienceTab() {
   function handleAdd(e: React.FormEvent) {
     e.preventDefault()
     create.mutate(
-      { role, context, period, highlights: highlights.split('\n').map((h) => h.trim()).filter(Boolean) },
-      { onSuccess: () => { setAdding(false); setRole(''); setContext(''); setPeriod(''); setHighlights('') } },
+      {
+        role,
+        context,
+        period,
+        highlights: highlights
+          .split('\n')
+          .map((h) => h.trim())
+          .filter(Boolean),
+      },
+      {
+        onSuccess: () => {
+          setAdding(false)
+          setRole('')
+          setContext('')
+          setPeriod('')
+          setHighlights('')
+        },
+      },
     )
   }
 
@@ -243,37 +278,68 @@ function ExperienceTab() {
       ))}
 
       {adding ? (
-        <form onSubmit={handleAdd} className="rounded-lg border border-dashed border-border p-4 space-y-3">
+        <form
+          onSubmit={handleAdd}
+          className="space-y-3 rounded-lg border border-dashed border-border p-4"
+        >
           <p className="text-sm font-medium text-text-primary">New experience entry</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1">
               <label className="text-xs font-medium text-text-tertiary">Role *</label>
-              <Input value={role} onChange={(e) => setRole(e.target.value)} required maxLength={200} placeholder="Backend Engineer" />
+              <Input
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                required
+                maxLength={200}
+                placeholder="Backend Engineer"
+              />
             </div>
             <div className="space-y-1">
               <label className="text-xs font-medium text-text-tertiary">Context *</label>
-              <Input value={context} onChange={(e) => setContext(e.target.value)} required maxLength={200} placeholder="Company / Independent" />
+              <Input
+                value={context}
+                onChange={(e) => setContext(e.target.value)}
+                required
+                maxLength={200}
+                placeholder="Company / Independent"
+              />
             </div>
             <div className="space-y-1">
               <label className="text-xs font-medium text-text-tertiary">Period *</label>
-              <Input value={period} onChange={(e) => setPeriod(e.target.value)} required maxLength={100} placeholder="2024 – present" />
+              <Input
+                value={period}
+                onChange={(e) => setPeriod(e.target.value)}
+                required
+                maxLength={100}
+                placeholder="2024 – present"
+              />
             </div>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-medium text-text-tertiary">Highlights (one per line)</label>
-            <Textarea value={highlights} onChange={(e) => setHighlights(e.target.value)} rows={4} placeholder="Built API…" />
+            <label className="text-xs font-medium text-text-tertiary">
+              Highlights (one per line)
+            </label>
+            <Textarea
+              value={highlights}
+              onChange={(e) => setHighlights(e.target.value)}
+              rows={4}
+              placeholder="Built API…"
+            />
           </div>
           <div className="flex gap-2">
             <Button type="submit" size="sm" variant="primary" disabled={create.isPending}>
               {create.isPending && <Loader2 size={12} className="mr-1 animate-spin" />}
               Add entry
             </Button>
-            <Button type="button" size="sm" variant="ghost" onClick={() => setAdding(false)}>Cancel</Button>
+            <Button type="button" size="sm" variant="ghost" onClick={() => setAdding(false)}>
+              Cancel
+            </Button>
           </div>
         </form>
       ) : (
         <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
-          <Plus size={14} className="mr-1" />Add experience
+          <Plus size={14} className="mr-1" />
+          Add experience
         </Button>
       )}
     </div>
@@ -291,7 +357,16 @@ function SkillGroupRow({ item }: { item: AdminResumeSkillGroupOut }) {
 
   function save() {
     update.mutate(
-      { id: item.id, payload: { group_name: groupName, skills: skills.split(',').map((s) => s.trim()).filter(Boolean) } },
+      {
+        id: item.id,
+        payload: {
+          group_name: groupName,
+          skills: skills
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean),
+        },
+      },
       { onSuccess: () => setEditing(false) },
     )
   }
@@ -304,9 +379,20 @@ function SkillGroupRow({ item }: { item: AdminResumeSkillGroupOut }) {
             <p className="font-medium text-text-primary">{item.group_name}</p>
             <p className="mt-1 text-sm text-text-secondary">{item.skills.join(' · ')}</p>
           </div>
-          <div className="flex gap-2 shrink-0">
-            <Button size="sm" variant="ghost" onClick={() => setEditing(true)} aria-label="Edit"><Pencil size={14} /></Button>
-            <Button size="sm" variant="ghost" onClick={() => remove.mutate(item.id)} disabled={remove.isPending} aria-label="Delete" className="text-error hover:text-error"><Trash2 size={14} /></Button>
+          <div className="flex shrink-0 gap-2">
+            <Button size="sm" variant="ghost" onClick={() => setEditing(true)} aria-label="Edit">
+              <Pencil size={14} />
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => remove.mutate(item.id)}
+              disabled={remove.isPending}
+              aria-label="Delete"
+              className="text-error hover:text-error"
+            >
+              <Trash2 size={14} />
+            </Button>
           </div>
         </div>
       </div>
@@ -314,7 +400,7 @@ function SkillGroupRow({ item }: { item: AdminResumeSkillGroupOut }) {
   }
 
   return (
-    <div className="rounded-lg border border-accent bg-surface p-4 space-y-3">
+    <div className="space-y-3 rounded-lg border border-accent bg-surface p-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <label className="text-xs font-medium text-text-tertiary">Group name</label>
@@ -322,7 +408,11 @@ function SkillGroupRow({ item }: { item: AdminResumeSkillGroupOut }) {
         </div>
         <div className="space-y-1">
           <label className="text-xs font-medium text-text-tertiary">Skills (comma-separated)</label>
-          <Input value={skills} onChange={(e) => setSkills(e.target.value)} placeholder="Python, FastAPI, …" />
+          <Input
+            value={skills}
+            onChange={(e) => setSkills(e.target.value)}
+            placeholder="Python, FastAPI, …"
+          />
         </div>
       </div>
       <div className="flex gap-2">
@@ -330,7 +420,10 @@ function SkillGroupRow({ item }: { item: AdminResumeSkillGroupOut }) {
           {update.isPending ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
           <span className="ml-1">Save</span>
         </Button>
-        <Button size="sm" variant="ghost" onClick={() => setEditing(false)}><X size={12} /><span className="ml-1">Cancel</span></Button>
+        <Button size="sm" variant="ghost" onClick={() => setEditing(false)}>
+          <X size={12} />
+          <span className="ml-1">Cancel</span>
+        </Button>
       </div>
     </div>
   )
@@ -346,8 +439,20 @@ function SkillsTab() {
   function handleAdd(e: React.FormEvent) {
     e.preventDefault()
     create.mutate(
-      { group_name: groupName, skills: skills.split(',').map((s) => s.trim()).filter(Boolean) },
-      { onSuccess: () => { setAdding(false); setGroupName(''); setSkills('') } },
+      {
+        group_name: groupName,
+        skills: skills
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean),
+      },
+      {
+        onSuccess: () => {
+          setAdding(false)
+          setGroupName('')
+          setSkills('')
+        },
+      },
     )
   }
 
@@ -355,31 +460,51 @@ function SkillsTab() {
 
   return (
     <div className="space-y-4">
-      {data.skill_groups.map((item) => <SkillGroupRow key={item.id} item={item} />)}
+      {data.skill_groups.map((item) => (
+        <SkillGroupRow key={item.id} item={item} />
+      ))}
 
       {adding ? (
-        <form onSubmit={handleAdd} className="rounded-lg border border-dashed border-border p-4 space-y-3">
+        <form
+          onSubmit={handleAdd}
+          className="space-y-3 rounded-lg border border-dashed border-border p-4"
+        >
           <p className="text-sm font-medium text-text-primary">New skill group</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1">
               <label className="text-xs font-medium text-text-tertiary">Group name *</label>
-              <Input value={groupName} onChange={(e) => setGroupName(e.target.value)} required maxLength={100} placeholder="Backend" />
+              <Input
+                value={groupName}
+                onChange={(e) => setGroupName(e.target.value)}
+                required
+                maxLength={100}
+                placeholder="Backend"
+              />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-medium text-text-tertiary">Skills (comma-separated)</label>
-              <Input value={skills} onChange={(e) => setSkills(e.target.value)} placeholder="Python, FastAPI, …" />
+              <label className="text-xs font-medium text-text-tertiary">
+                Skills (comma-separated)
+              </label>
+              <Input
+                value={skills}
+                onChange={(e) => setSkills(e.target.value)}
+                placeholder="Python, FastAPI, …"
+              />
             </div>
           </div>
           <div className="flex gap-2">
             <Button type="submit" size="sm" variant="primary" disabled={create.isPending}>
               {create.isPending && <Loader2 size={12} className="mr-1 animate-spin" />}Add group
             </Button>
-            <Button type="button" size="sm" variant="ghost" onClick={() => setAdding(false)}>Cancel</Button>
+            <Button type="button" size="sm" variant="ghost" onClick={() => setAdding(false)}>
+              Cancel
+            </Button>
           </div>
         </form>
       ) : (
         <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
-          <Plus size={14} className="mr-1" />Add skill group
+          <Plus size={14} className="mr-1" />
+          Add skill group
         </Button>
       )}
     </div>
@@ -410,12 +535,25 @@ function EducationRow({ item }: { item: AdminResumeEducationOut }) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="font-medium text-text-primary">{item.institution}</p>
-            <p className="text-sm text-text-secondary">{item.degree} · {item.status}</p>
+            <p className="text-sm text-text-secondary">
+              {item.degree} · {item.status}
+            </p>
             {item.notes && <p className="mt-1 text-xs text-text-tertiary">{item.notes}</p>}
           </div>
-          <div className="flex gap-2 shrink-0">
-            <Button size="sm" variant="ghost" onClick={() => setEditing(true)} aria-label="Edit"><Pencil size={14} /></Button>
-            <Button size="sm" variant="ghost" onClick={() => remove.mutate(item.id)} disabled={remove.isPending} aria-label="Delete" className="text-error hover:text-error"><Trash2 size={14} /></Button>
+          <div className="flex shrink-0 gap-2">
+            <Button size="sm" variant="ghost" onClick={() => setEditing(true)} aria-label="Edit">
+              <Pencil size={14} />
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => remove.mutate(item.id)}
+              disabled={remove.isPending}
+              aria-label="Delete"
+              className="text-error hover:text-error"
+            >
+              <Trash2 size={14} />
+            </Button>
           </div>
         </div>
       </div>
@@ -423,11 +561,15 @@ function EducationRow({ item }: { item: AdminResumeEducationOut }) {
   }
 
   return (
-    <div className="rounded-lg border border-accent bg-surface p-4 space-y-3">
+    <div className="space-y-3 rounded-lg border border-accent bg-surface p-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <label className="text-xs font-medium text-text-tertiary">Institution</label>
-          <Input value={institution} onChange={(e) => setInstitution(e.target.value)} maxLength={200} />
+          <Input
+            value={institution}
+            onChange={(e) => setInstitution(e.target.value)}
+            maxLength={200}
+          />
         </div>
         <div className="space-y-1">
           <label className="text-xs font-medium text-text-tertiary">Degree / Program</label>
@@ -435,8 +577,16 @@ function EducationRow({ item }: { item: AdminResumeEducationOut }) {
         </div>
         <div className="space-y-1">
           <label className="text-xs font-medium text-text-tertiary">Status</label>
-          <select value={status} onChange={(e) => setStatus(e.target.value as CredentialStatus)} className="h-9 w-full rounded-md border border-border bg-surface px-3 text-sm text-text-primary">
-            {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value as CredentialStatus)}
+            className="h-9 w-full rounded-md border border-border bg-surface px-3 text-sm text-text-primary"
+          >
+            {STATUS_OPTIONS.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
           </select>
         </div>
       </div>
@@ -446,9 +596,13 @@ function EducationRow({ item }: { item: AdminResumeEducationOut }) {
       </div>
       <div className="flex gap-2">
         <Button size="sm" variant="primary" onClick={save} disabled={update.isPending}>
-          {update.isPending ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}<span className="ml-1">Save</span>
+          {update.isPending ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
+          <span className="ml-1">Save</span>
         </Button>
-        <Button size="sm" variant="ghost" onClick={() => setEditing(false)}><X size={12} /><span className="ml-1">Cancel</span></Button>
+        <Button size="sm" variant="ghost" onClick={() => setEditing(false)}>
+          <X size={12} />
+          <span className="ml-1">Cancel</span>
+        </Button>
       </div>
     </div>
   )
@@ -467,7 +621,15 @@ function EducationTab() {
     e.preventDefault()
     create.mutate(
       { institution, degree, status, notes: notes || null },
-      { onSuccess: () => { setAdding(false); setInstitution(''); setDegree(''); setStatus('In progress'); setNotes('') } },
+      {
+        onSuccess: () => {
+          setAdding(false)
+          setInstitution('')
+          setDegree('')
+          setStatus('In progress')
+          setNotes('')
+        },
+      },
     )
   }
 
@@ -475,24 +637,49 @@ function EducationTab() {
 
   return (
     <div className="space-y-4">
-      {data.education.map((item) => <EducationRow key={item.id} item={item} />)}
+      {data.education.map((item) => (
+        <EducationRow key={item.id} item={item} />
+      ))}
 
       {adding ? (
-        <form onSubmit={handleAdd} className="rounded-lg border border-dashed border-border p-4 space-y-3">
+        <form
+          onSubmit={handleAdd}
+          className="space-y-3 rounded-lg border border-dashed border-border p-4"
+        >
           <p className="text-sm font-medium text-text-primary">New education entry</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1">
               <label className="text-xs font-medium text-text-tertiary">Institution *</label>
-              <Input value={institution} onChange={(e) => setInstitution(e.target.value)} required maxLength={200} placeholder="MIT" />
+              <Input
+                value={institution}
+                onChange={(e) => setInstitution(e.target.value)}
+                required
+                maxLength={200}
+                placeholder="MIT"
+              />
             </div>
             <div className="space-y-1">
               <label className="text-xs font-medium text-text-tertiary">Degree *</label>
-              <Input value={degree} onChange={(e) => setDegree(e.target.value)} required maxLength={200} placeholder="Computer Science" />
+              <Input
+                value={degree}
+                onChange={(e) => setDegree(e.target.value)}
+                required
+                maxLength={200}
+                placeholder="Computer Science"
+              />
             </div>
             <div className="space-y-1">
               <label className="text-xs font-medium text-text-tertiary">Status</label>
-              <select value={status} onChange={(e) => setStatus(e.target.value as CredentialStatus)} className="h-9 w-full rounded-md border border-border bg-surface px-3 text-sm text-text-primary">
-                {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value as CredentialStatus)}
+                className="h-9 w-full rounded-md border border-border bg-surface px-3 text-sm text-text-primary"
+              >
+                {STATUS_OPTIONS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -504,12 +691,15 @@ function EducationTab() {
             <Button type="submit" size="sm" variant="primary" disabled={create.isPending}>
               {create.isPending && <Loader2 size={12} className="mr-1 animate-spin" />}Add entry
             </Button>
-            <Button type="button" size="sm" variant="ghost" onClick={() => setAdding(false)}>Cancel</Button>
+            <Button type="button" size="sm" variant="ghost" onClick={() => setAdding(false)}>
+              Cancel
+            </Button>
           </div>
         </form>
       ) : (
         <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
-          <Plus size={14} className="mr-1" />Add education
+          <Plus size={14} className="mr-1" />
+          Add education
         </Button>
       )}
     </div>
@@ -539,11 +729,24 @@ function CertificationRow({ item }: { item: AdminResumeCertificationOut }) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="font-medium text-text-primary">{item.title}</p>
-            <p className="text-sm text-text-secondary">{item.provider} · {item.status}</p>
+            <p className="text-sm text-text-secondary">
+              {item.provider} · {item.status}
+            </p>
           </div>
-          <div className="flex gap-2 shrink-0">
-            <Button size="sm" variant="ghost" onClick={() => setEditing(true)} aria-label="Edit"><Pencil size={14} /></Button>
-            <Button size="sm" variant="ghost" onClick={() => remove.mutate(item.id)} disabled={remove.isPending} aria-label="Delete" className="text-error hover:text-error"><Trash2 size={14} /></Button>
+          <div className="flex shrink-0 gap-2">
+            <Button size="sm" variant="ghost" onClick={() => setEditing(true)} aria-label="Edit">
+              <Pencil size={14} />
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => remove.mutate(item.id)}
+              disabled={remove.isPending}
+              aria-label="Delete"
+              className="text-error hover:text-error"
+            >
+              <Trash2 size={14} />
+            </Button>
           </div>
         </div>
       </div>
@@ -551,7 +754,7 @@ function CertificationRow({ item }: { item: AdminResumeCertificationOut }) {
   }
 
   return (
-    <div className="rounded-lg border border-accent bg-surface p-4 space-y-3">
+    <div className="space-y-3 rounded-lg border border-accent bg-surface p-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="space-y-1">
           <label className="text-xs font-medium text-text-tertiary">Title</label>
@@ -563,16 +766,28 @@ function CertificationRow({ item }: { item: AdminResumeCertificationOut }) {
         </div>
         <div className="space-y-1">
           <label className="text-xs font-medium text-text-tertiary">Status</label>
-          <select value={status} onChange={(e) => setStatus(e.target.value as CredentialStatus)} className="h-9 w-full rounded-md border border-border bg-surface px-3 text-sm text-text-primary">
-            {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value as CredentialStatus)}
+            className="h-9 w-full rounded-md border border-border bg-surface px-3 text-sm text-text-primary"
+          >
+            {STATUS_OPTIONS.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
           </select>
         </div>
       </div>
       <div className="flex gap-2">
         <Button size="sm" variant="primary" onClick={save} disabled={update.isPending}>
-          {update.isPending ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}<span className="ml-1">Save</span>
+          {update.isPending ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
+          <span className="ml-1">Save</span>
         </Button>
-        <Button size="sm" variant="ghost" onClick={() => setEditing(false)}><X size={12} /><span className="ml-1">Cancel</span></Button>
+        <Button size="sm" variant="ghost" onClick={() => setEditing(false)}>
+          <X size={12} />
+          <span className="ml-1">Cancel</span>
+        </Button>
       </div>
     </div>
   )
@@ -590,7 +805,14 @@ function CertificationsTab() {
     e.preventDefault()
     create.mutate(
       { title, provider, status },
-      { onSuccess: () => { setAdding(false); setTitle(''); setProvider(''); setStatus('Planned') } },
+      {
+        onSuccess: () => {
+          setAdding(false)
+          setTitle('')
+          setProvider('')
+          setStatus('Planned')
+        },
+      },
     )
   }
 
@@ -598,24 +820,49 @@ function CertificationsTab() {
 
   return (
     <div className="space-y-4">
-      {data.certifications.map((item) => <CertificationRow key={item.id} item={item} />)}
+      {data.certifications.map((item) => (
+        <CertificationRow key={item.id} item={item} />
+      ))}
 
       {adding ? (
-        <form onSubmit={handleAdd} className="rounded-lg border border-dashed border-border p-4 space-y-3">
+        <form
+          onSubmit={handleAdd}
+          className="space-y-3 rounded-lg border border-dashed border-border p-4"
+        >
           <p className="text-sm font-medium text-text-primary">New certification / learning item</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="space-y-1">
               <label className="text-xs font-medium text-text-tertiary">Title *</label>
-              <Input value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={200} placeholder="AWS Solutions Architect" />
+              <Input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+                maxLength={200}
+                placeholder="AWS Solutions Architect"
+              />
             </div>
             <div className="space-y-1">
               <label className="text-xs font-medium text-text-tertiary">Provider *</label>
-              <Input value={provider} onChange={(e) => setProvider(e.target.value)} required maxLength={200} placeholder="AWS Training" />
+              <Input
+                value={provider}
+                onChange={(e) => setProvider(e.target.value)}
+                required
+                maxLength={200}
+                placeholder="AWS Training"
+              />
             </div>
             <div className="space-y-1">
               <label className="text-xs font-medium text-text-tertiary">Status</label>
-              <select value={status} onChange={(e) => setStatus(e.target.value as CredentialStatus)} className="h-9 w-full rounded-md border border-border bg-surface px-3 text-sm text-text-primary">
-                {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value as CredentialStatus)}
+                className="h-9 w-full rounded-md border border-border bg-surface px-3 text-sm text-text-primary"
+              >
+                {STATUS_OPTIONS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -623,12 +870,15 @@ function CertificationsTab() {
             <Button type="submit" size="sm" variant="primary" disabled={create.isPending}>
               {create.isPending && <Loader2 size={12} className="mr-1 animate-spin" />}Add item
             </Button>
-            <Button type="button" size="sm" variant="ghost" onClick={() => setAdding(false)}>Cancel</Button>
+            <Button type="button" size="sm" variant="ghost" onClick={() => setAdding(false)}>
+              Cancel
+            </Button>
           </div>
         </form>
       ) : (
         <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
-          <Plus size={14} className="mr-1" />Add certification
+          <Plus size={14} className="mr-1" />
+          Add certification
         </Button>
       )}
     </div>
@@ -672,10 +922,10 @@ export function AdminResumePage() {
       </div>
 
       {/* Tab content */}
-      {activeTab === 'profile'       && <ProfileTab />}
-      {activeTab === 'experience'    && <ExperienceTab />}
-      {activeTab === 'skills'        && <SkillsTab />}
-      {activeTab === 'education'     && <EducationTab />}
+      {activeTab === 'profile' && <ProfileTab />}
+      {activeTab === 'experience' && <ExperienceTab />}
+      {activeTab === 'skills' && <SkillsTab />}
+      {activeTab === 'education' && <EducationTab />}
       {activeTab === 'certifications' && <CertificationsTab />}
     </div>
   )

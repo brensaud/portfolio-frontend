@@ -327,7 +327,13 @@ export const INTERVIEWPILOT_AI_ARCHITECTURE: ProjectArchitecture = {
           'Maintains audit trail via append-only audit_logs table',
           'Hosts the Alembic migration history',
         ],
-        technologies: ['PostgreSQL 16', 'Neon (serverless Postgres)', 'asyncpg', 'SQLAlchemy 2.0', 'Alembic'],
+        technologies: [
+          'PostgreSQL 16',
+          'Neon (serverless Postgres)',
+          'asyncpg',
+          'SQLAlchemy 2.0',
+          'Alembic',
+        ],
         whyItExists:
           'PostgreSQL is the correct default for relational, transactional data. Its rich type system (JSONB, arrays, enums) reduces the need for application-layer serialisation logic.',
         alternativesConsidered: [
@@ -338,8 +344,7 @@ export const INTERVIEWPILOT_AI_ARCHITECTURE: ProjectArchitecture = {
           },
           {
             option: 'SQLite',
-            whyNotChosen:
-              'Not suitable for concurrent async writes from multiple Uvicorn workers.',
+            whyNotChosen: 'Not suitable for concurrent async writes from multiple Uvicorn workers.',
           },
         ],
         tradeoffs: [
@@ -590,7 +595,7 @@ export const INTERVIEWPILOT_AI_ARCHITECTURE: ProjectArchitecture = {
     {
       id: 'browser',
       label: 'Browser',
-      sublabel: 'User\'s device',
+      sublabel: "User's device",
       category: 'frontend',
     },
     {
@@ -651,7 +656,7 @@ export const INTERVIEWPILOT_AI_ARCHITECTURE: ProjectArchitecture = {
       problem:
         'Interview feedback must appear progressively as the AI generates it. Waiting for the full response (3–8 seconds) before displaying anything creates an unresponsive experience.',
       decision:
-        'Server-Sent Events (SSE) with async generator endpoints in FastAPI. The AI Service yields tokens as they arrive from OpenAI\'s streaming API, and FastAPI forwards them as SSE events over a persistent HTTP connection.',
+        "Server-Sent Events (SSE) with async generator endpoints in FastAPI. The AI Service yields tokens as they arrive from OpenAI's streaming API, and FastAPI forwards them as SSE events over a persistent HTTP connection.",
       alternatives: [
         'WebSockets: bidirectional, but adds connection state complexity that is not needed — feedback is always server-to-client.',
         'Short polling: simple but generates unnecessary requests and introduces up to 500 ms of extra latency.',
@@ -660,7 +665,7 @@ export const INTERVIEWPILOT_AI_ARCHITECTURE: ProjectArchitecture = {
       tradeoffs:
         'SSE connections are unidirectional (server→client), which is all we need. They are simpler than WebSockets and work through HTTP/2 multiplexing. The trade-off: a single slow SSE stream holds a Uvicorn worker slot — mitigated by async generators that yield immediately on each token.',
       lessonsLearned:
-        'FastAPI\'s StreamingResponse with an async generator is the cleanest SSE pattern. Buffering must be disabled in Nginx/Cloudflare (X-Accel-Buffering: no) or streaming stalls at the proxy layer.',
+        "FastAPI's StreamingResponse with an async generator is the cleanest SSE pattern. Buffering must be disabled in Nginx/Cloudflare (X-Accel-Buffering: no) or streaming stalls at the proxy layer.",
     },
     {
       id: 'd2',

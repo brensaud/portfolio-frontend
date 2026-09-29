@@ -45,10 +45,10 @@ export function ArchitectureNodeCard({
       }}
       className={cn(
         // Base
-        'relative cursor-pointer select-none rounded-lg border bg-surface',
+        'relative cursor-pointer rounded-lg border bg-surface select-none',
         'transition-colors duration-150',
         // Focus ring
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
         // Category-specific hover border
         styles.card,
         // Selected state overrides
@@ -58,10 +58,7 @@ export function ArchitectureNodeCard({
     >
       {/* Selected indicator — left accent bar */}
       {isSelected && (
-        <div
-          aria-hidden
-          className="absolute inset-y-0 left-0 w-0.5 rounded-l-lg bg-accent"
-        />
+        <div aria-hidden className="absolute inset-y-0 left-0 w-0.5 rounded-l-lg bg-accent" />
       )}
 
       <div className={cn('flex items-start gap-2.5', compact && 'gap-3')}>
@@ -81,7 +78,7 @@ export function ArchitectureNodeCard({
             <div className="mb-1 flex flex-wrap items-center gap-2">
               <span
                 className={cn(
-                  'rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider',
+                  'rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider uppercase',
                   styles.badge,
                 )}
               >
@@ -92,7 +89,7 @@ export function ArchitectureNodeCard({
             <span
               aria-hidden
               className={cn(
-                'mb-1 block rounded px-1 py-px font-mono text-[9px] font-semibold uppercase tracking-widest',
+                'mb-1 block rounded px-1 py-px font-mono text-[9px] font-semibold tracking-widest uppercase',
                 styles.badge,
               )}
             >
@@ -103,7 +100,7 @@ export function ArchitectureNodeCard({
           {/* Node label */}
           <p
             className={cn(
-              'font-semibold leading-tight text-text-primary',
+              'leading-tight font-semibold text-text-primary',
               compact ? 'text-sm' : 'text-xs',
             )}
           >

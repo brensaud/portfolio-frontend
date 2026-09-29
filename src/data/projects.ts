@@ -61,15 +61,12 @@ export interface Project {
 
 // ─── Status badge variant map ─────────────────────────────────────────────────
 
-export const STATUS_BADGE_VARIANT: Record<
-  ProjectStatus,
-  'success' | 'warning' | 'default'
-> = {
-  'In development':          'warning',
-  'Case study planned':      'default',
-  'Prototype':               'default',
-  'Learning project':        'default',
-  'Production-focused build':'success',
+export const STATUS_BADGE_VARIANT: Record<ProjectStatus, 'success' | 'warning' | 'default'> = {
+  'In development': 'warning',
+  'Case study planned': 'default',
+  Prototype: 'default',
+  'Learning project': 'default',
+  'Production-focused build': 'success',
 }
 
 // ─── Project data ─────────────────────────────────────────────────────────────
@@ -77,9 +74,9 @@ export const STATUS_BADGE_VARIANT: Record<
 export const PROJECTS: readonly Project[] = [
   // ── 1. InterviewPilot AI ────────────────────────────────────────────────────
   {
-    id:       'interviewpilot-ai',
-    slug:     'interviewpilot-ai',
-    title:    'InterviewPilot AI',
+    id: 'interviewpilot-ai',
+    slug: 'interviewpilot-ai',
+    title: 'InterviewPilot AI',
     subtitle: 'AI-powered technical interview preparation',
     description:
       'An AI SaaS product that generates personalised technical interview questions, ' +
@@ -87,13 +84,13 @@ export const PROJECTS: readonly Project[] = [
       'the specifics of real technical interviews rather than generic prep content.',
     problem:
       "Generic interview prep resources don't reflect the specifics of real technical " +
-      'interviews. Candidates walk in under-prepared, guessing what they\'ll be asked.',
+      "interviews. Candidates walk in under-prepared, guessing what they'll be asked.",
     solution:
       'AI-powered system that generates role-specific technical questions, evaluates ' +
       'responses in real time, and delivers structured feedback with example answers ' +
       'and improvement guidance.',
     categories: ['AI', 'SaaS'],
-    status:    'In development',
+    status: 'In development',
     techStack: ['FastAPI', 'PostgreSQL', 'Redis', 'OpenAI API', 'Celery', 'Docker', 'pytest'],
     highlights: [
       'Async FastAPI backend with structured LLM output via Pydantic models',
@@ -102,17 +99,15 @@ export const PROJECTS: readonly Project[] = [
       'JWT authentication with role-based access control',
       'Docker Compose for consistent local and production environments',
     ],
-    links: [
-      { label: 'View case study', href: '/work/interviewpilot-ai', type: 'case-study' },
-    ],
+    links: [{ label: 'View case study', href: '/work/interviewpilot-ai', type: 'case-study' }],
     featured: true,
   },
 
   // ── 2. Clause Search System ─────────────────────────────────────────────────
   {
-    id:       'clause-search',
-    slug:     'clause-search',
-    title:    'Clause Search System',
+    id: 'clause-search',
+    slug: 'clause-search',
+    title: 'Clause Search System',
     subtitle: 'Semantic contract clause retrieval using AI embeddings',
     description:
       'A RAG-powered document search system for legal contracts that finds relevant ' +
@@ -125,7 +120,7 @@ export const PROJECTS: readonly Project[] = [
       'Semantic RAG pipeline using LLM embeddings and pgvector that surfaces relevant ' +
       'contract clauses based on meaning, ranked by cosine similarity score.',
     categories: ['AI', 'Backend'],
-    status:    'Case study planned',
+    status: 'Case study planned',
     techStack: ['FastAPI', 'pgvector', 'PostgreSQL', 'LLM Embeddings', 'Docker', 'Python'],
     highlights: [
       'pgvector extension for native vector similarity search in PostgreSQL',
@@ -133,17 +128,15 @@ export const PROJECTS: readonly Project[] = [
       'Ranked retrieval scored by cosine similarity',
       'FastAPI async search endpoints with sub-100ms response targets',
     ],
-    links: [
-      { label: 'View case study', href: '/work/clause-search', type: 'case-study' },
-    ],
+    links: [{ label: 'View case study', href: '/work/clause-search', type: 'case-study' }],
     featured: false,
   },
 
   // ── 3. FastAPI SaaS Backend Template ───────────────────────────────────────
   {
-    id:       'fastapi-saas-backend',
-    slug:     'fastapi-saas-backend',
-    title:    'FastAPI SaaS Backend',
+    id: 'fastapi-saas-backend',
+    slug: 'fastapi-saas-backend',
+    title: 'FastAPI SaaS Backend',
     subtitle: 'Production-ready backend foundation for SaaS products',
     description:
       'A complete FastAPI backend template with authentication, Stripe billing, ' +
@@ -151,12 +144,12 @@ export const PROJECTS: readonly Project[] = [
       'the rebuild-from-scratch problem on every new SaaS project.',
     problem:
       'Every SaaS project rebuilds the same auth, billing, and multi-tenancy ' +
-      "foundations from scratch, wasting weeks of engineering time before reaching product work.",
+      'foundations from scratch, wasting weeks of engineering time before reaching product work.',
     solution:
       'Production-ready FastAPI backend with JWT auth, Stripe subscription billing, ' +
       'multi-tenant data isolation, Celery background tasks, and 90%+ test coverage.',
     categories: ['Backend', 'SaaS'],
-    status:    'Production-focused build',
+    status: 'Production-focused build',
     techStack: ['FastAPI', 'PostgreSQL', 'Stripe', 'Redis', 'Celery', 'Docker', 'pytest'],
     highlights: [
       'JWT authentication with refresh token rotation',
@@ -165,17 +158,15 @@ export const PROJECTS: readonly Project[] = [
       'Celery + Redis for background job processing with retry logic',
       '90%+ test coverage on business-critical service paths',
     ],
-    links: [
-      { label: 'View case study', href: '/work/fastapi-saas-backend', type: 'case-study' },
-    ],
+    links: [{ label: 'View case study', href: '/work/fastapi-saas-backend', type: 'case-study' }],
     featured: false,
   },
 
   // ── 4. AI Resume Analyzer ──────────────────────────────────────────────────
   {
-    id:       'ai-resume-analyzer',
-    slug:     'ai-resume-analyzer',
-    title:    'AI Resume Analyzer',
+    id: 'ai-resume-analyzer',
+    slug: 'ai-resume-analyzer',
+    title: 'AI Resume Analyzer',
     subtitle: 'Structured resume evaluation using LLM analysis',
     description:
       'A backend service that accepts a resume and job description, then uses an LLM ' +
@@ -188,24 +179,22 @@ export const PROJECTS: readonly Project[] = [
       'LLM-backed analysis service using Pydantic for structured output extraction, ' +
       'returning scored alignment categories and specific improvement suggestions.',
     categories: ['AI', 'Backend'],
-    status:    'Prototype',
+    status: 'Prototype',
     techStack: ['FastAPI', 'OpenAI API', 'Pydantic', 'Python', 'pytest'],
     highlights: [
       'Structured LLM output extraction using Pydantic response models',
       'Prompt engineering for consistent, parseable multi-section responses',
       'FastAPI async endpoint with full input validation and error handling',
     ],
-    links: [
-      { label: 'View case study', href: '/work/ai-resume-analyzer', type: 'case-study' },
-    ],
+    links: [{ label: 'View case study', href: '/work/ai-resume-analyzer', type: 'case-study' }],
     featured: false,
   },
 
   // ── 5. Cloud-Deployed Backend System ───────────────────────────────────────
   {
-    id:       'cloud-backend-system',
-    slug:     'cloud-backend-system',
-    title:    'Cloud-Deployed Backend',
+    id: 'cloud-backend-system',
+    slug: 'cloud-backend-system',
+    title: 'Cloud-Deployed Backend',
     subtitle: 'End-to-end FastAPI deployment pipeline',
     description:
       'A learning project implementing a complete deployment pipeline for a FastAPI ' +
@@ -220,7 +209,7 @@ export const PROJECTS: readonly Project[] = [
       'Actions CI/CD pipeline, environment variable management, and cloud deployment ' +
       'with health check endpoints.',
     categories: ['Backend', 'DevOps'],
-    status:    'Learning project',
+    status: 'Learning project',
     techStack: ['Docker', 'GitHub Actions', 'FastAPI', 'PostgreSQL', 'Linux', 'nginx'],
     highlights: [
       'Multi-stage Dockerfile reducing production image size significantly',
@@ -228,9 +217,7 @@ export const PROJECTS: readonly Project[] = [
       'Environment variable management with secrets injection (no hardcoded credentials)',
       'Health check endpoints and process supervision for uptime monitoring',
     ],
-    links: [
-      { label: 'View case study', href: '/work/cloud-backend-system', type: 'case-study' },
-    ],
+    links: [{ label: 'View case study', href: '/work/cloud-backend-system', type: 'case-study' }],
     featured: false,
   },
 ]

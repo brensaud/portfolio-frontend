@@ -11,15 +11,11 @@ import { Container } from '@/components/ui/container'
 
 export function EngineeringStack() {
   return (
-    <Section
-      id="stack"
-      aria-labelledby="stack-heading"
-      className="bg-surface"
-    >
+    <Section id="stack" aria-labelledby="stack-heading" className="bg-surface">
       <Container>
         {/* Section heading */}
         <div className="mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Engineering stack
           </p>
           <h2
@@ -39,21 +35,19 @@ export function EngineeringStack() {
           role="list"
           aria-label="Engineering stack groups"
         >
-          {STACK_GROUPS.map(group => (
+          {STACK_GROUPS.map((group) => (
             <div
               key={group.name}
               role="listitem"
               className="rounded-xl border border-border bg-surface-raised p-5"
             >
               {/* Group header */}
-              <h3 className="mb-1 text-sm font-semibold text-text-primary">
-                {group.name}
-              </h3>
+              <h3 className="mb-1 text-sm font-semibold text-text-primary">{group.name}</h3>
               <p className="mb-4 text-xs text-text-tertiary">{group.description}</p>
 
               {/* Tech pills */}
               <ul className="flex flex-wrap gap-1.5" aria-label={`${group.name} technologies`}>
-                {group.items.map(item => (
+                {group.items.map((item) => (
                   <li key={item}>
                     <span className="rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-text-secondary">
                       {item}

@@ -14,24 +14,20 @@ import { Skeleton } from '@/components/ui/skeleton'
 type BadgeVariant = 'success' | 'warning' | 'default' | 'accent'
 
 const STATUS_VARIANT: Record<string, BadgeVariant> = {
-  'Completed':      'success',
-  'In progress':    'warning',
-  'Planned':        'default',
-  'Self-directed':  'accent',
+  Completed: 'success',
+  'In progress': 'warning',
+  Planned: 'default',
+  'Self-directed': 'accent',
 }
 
 export function ResumeCredentials() {
   const { data, isLoading } = useResume()
 
   return (
-    <Section
-      id="credentials"
-      aria-labelledby="credentials-heading"
-      className="bg-surface"
-    >
+    <Section id="credentials" aria-labelledby="credentials-heading" className="bg-surface">
       <Container>
         <div className="mb-10">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Education &amp; learning
           </p>
           <h2
@@ -45,14 +41,14 @@ export function ResumeCredentials() {
         <div className="grid gap-8 lg:grid-cols-2">
           {/* Education */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-text-tertiary">
+            <h3 className="mb-4 text-sm font-semibold tracking-wider text-text-tertiary uppercase">
               Education
             </h3>
             {isLoading ? (
               <Skeleton className="h-28 w-full rounded-xl" />
             ) : (
               <ul className="space-y-4" aria-label="Education entries">
-                {data?.education.map(entry => (
+                {data?.education.map((entry) => (
                   <li
                     key={entry.id}
                     className="rounded-xl border border-border bg-surface-raised p-5"
@@ -75,14 +71,14 @@ export function ResumeCredentials() {
 
           {/* Certifications */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-text-tertiary">
+            <h3 className="mb-4 text-sm font-semibold tracking-wider text-text-tertiary uppercase">
               Certifications &amp; self-directed learning
             </h3>
             {isLoading ? (
               <Skeleton className="h-40 w-full rounded-xl" />
             ) : (
               <ul className="space-y-3" aria-label="Learning and certification items">
-                {data?.certifications.map(item => (
+                {data?.certifications.map((item) => (
                   <li
                     key={item.id}
                     className="flex items-start justify-between gap-4 rounded-xl border border-border bg-surface-raised px-4 py-3"

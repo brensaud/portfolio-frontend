@@ -69,10 +69,7 @@ function ProjectCard({ project }: { project: ProjectListItem }) {
 
         {/* Title */}
         <div>
-          <h3
-            id={cardId}
-            className="mb-0.5 text-lg font-semibold tracking-tight text-text-primary"
-          >
+          <h3 id={cardId} className="mb-0.5 text-lg font-semibold tracking-tight text-text-primary">
             <Link
               to={caseStudyPath}
               className={cn(
@@ -85,16 +82,12 @@ function ProjectCard({ project }: { project: ProjectListItem }) {
               {project.title}
             </Link>
           </h3>
-          <p className="text-xs font-medium text-text-tertiary">
-            {project.subtitle}
-          </p>
+          <p className="text-xs font-medium text-text-tertiary">{project.subtitle}</p>
         </div>
 
         {/* Description */}
         <div>
-          <p className="text-sm leading-relaxed text-text-secondary">
-            {project.description}
-          </p>
+          <p className="text-sm leading-relaxed text-text-secondary">{project.description}</p>
         </div>
 
         {/* Tech stack */}
@@ -103,7 +96,7 @@ function ProjectCard({ project }: { project: ProjectListItem }) {
           role="list"
           aria-label={`Technologies in ${project.title}`}
         >
-          {project.tech_stack.slice(0, 5).map(t => (
+          {project.tech_stack.slice(0, 5).map((t) => (
             <span key={t} role="listitem">
               <Badge variant="outline" size="sm">
                 {t}
@@ -161,7 +154,7 @@ function FilterBar({
       aria-label="Filter projects by category"
       className="flex gap-2 overflow-x-auto pb-1"
     >
-      {FILTER_OPTIONS.map(option => {
+      {FILTER_OPTIONS.map((option) => {
         const isActive = option === activeFilter
         return (
           <button
@@ -172,7 +165,7 @@ function FilterBar({
             className={cn(
               'shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium',
               'transition-colors duration-[--duration-fast]',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+              'focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none',
               'focus-visible:ring-offset-2 focus-visible:ring-offset-background',
               isActive
                 ? 'border-accent bg-accent-subtle text-accent'
@@ -214,15 +207,12 @@ export function ProjectsGridSection() {
       : `Showing ${data?.total ?? 0} ${activeFilter} project${(data?.total ?? 0) === 1 ? '' : 's'}`
 
   return (
-    <Section
-      aria-labelledby="projects-grid-heading"
-      className="bg-surface"
-    >
+    <Section aria-labelledby="projects-grid-heading" className="bg-surface">
       <Container>
         {/* Section header + filter bar */}
         <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+            <p className="mb-1 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
               All Projects
             </p>
             <h2
@@ -234,18 +224,11 @@ export function ProjectsGridSection() {
           </div>
 
           {/* Filter bar */}
-          <FilterBar
-            activeFilter={activeFilter}
-            onFilterChange={handleFilterChange}
-          />
+          <FilterBar activeFilter={activeFilter} onFilterChange={handleFilterChange} />
         </div>
 
         {/* Live region: announces filter result count to screen readers */}
-        <p
-          aria-live="polite"
-          aria-atomic="true"
-          className="sr-only"
-        >
+        <p aria-live="polite" aria-atomic="true" className="sr-only">
           {resultLabel}
         </p>
 
@@ -253,9 +236,12 @@ export function ProjectsGridSection() {
         {isLoading ? (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-6">
+              <div
+                key={i}
+                className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-6"
+              >
                 <Skeleton variant="text" className="w-16" />
-                <Skeleton variant="text" className="w-3/4 h-5" />
+                <Skeleton variant="text" className="h-5 w-3/4" />
                 <Skeleton variant="text" className="w-full" />
                 <Skeleton variant="text" className="w-2/3" />
               </div>
@@ -263,7 +249,7 @@ export function ProjectsGridSection() {
           </div>
         ) : projects.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map(project => (
+            {projects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
@@ -271,8 +257,7 @@ export function ProjectsGridSection() {
           <div className="py-20 text-center">
             <p className="text-base text-text-secondary">
               No projects in the{' '}
-              <span className="font-medium text-text-primary">{activeFilter}</span>{' '}
-              category yet.
+              <span className="font-medium text-text-primary">{activeFilter}</span> category yet.
             </p>
             <button
               type="button"

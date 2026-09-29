@@ -31,10 +31,7 @@ export const DialogPortal = RadixDialog.Portal
 
 // ─── Overlay ─────────────────────────────────────────────────────────────────
 
-export function DialogOverlay({
-  className,
-  ...props
-}: RadixDialog.DialogOverlayProps) {
+export function DialogOverlay({ className, ...props }: RadixDialog.DialogOverlayProps) {
   return (
     <RadixDialog.Overlay
       className={cn(
@@ -50,17 +47,13 @@ export function DialogOverlay({
 
 // ─── Content ─────────────────────────────────────────────────────────────────
 
-export function DialogContent({
-  className,
-  children,
-  ...props
-}: RadixDialog.DialogContentProps) {
+export function DialogContent({ className, children, ...props }: RadixDialog.DialogContentProps) {
   return (
     <DialogPortal>
       <DialogOverlay />
       <RadixDialog.Content
         className={cn(
-          'fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2',
+          'fixed top-1/2 left-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2',
           'rounded-xl border border-border bg-surface p-6 shadow-xl',
           'data-[state=open]:animate-in data-[state=closed]:animate-out',
           'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
@@ -73,7 +66,7 @@ export function DialogContent({
         {...props}
       >
         {children}
-        <RadixDialog.Close className="absolute right-4 top-4 rounded-md p-1 text-text-muted transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <RadixDialog.Close className="absolute top-4 right-4 rounded-md p-1 text-text-muted transition-colors hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none">
           <X size={16} aria-hidden="true" />
           <span className="sr-only">Close</span>
         </RadixDialog.Close>
@@ -99,10 +92,7 @@ export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElem
 
 // ─── Title / Description ─────────────────────────────────────────────────────
 
-export function DialogTitle({
-  className,
-  ...props
-}: RadixDialog.DialogTitleProps) {
+export function DialogTitle({ className, ...props }: RadixDialog.DialogTitleProps) {
   return (
     <RadixDialog.Title
       className={cn('text-xl font-semibold tracking-tight text-text-primary', className)}
@@ -111,10 +101,7 @@ export function DialogTitle({
   )
 }
 
-export function DialogDescription({
-  className,
-  ...props
-}: RadixDialog.DialogDescriptionProps) {
+export function DialogDescription({ className, ...props }: RadixDialog.DialogDescriptionProps) {
   return (
     <RadixDialog.Description
       className={cn('text-sm leading-relaxed text-text-secondary', className)}

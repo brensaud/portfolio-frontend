@@ -24,7 +24,7 @@ interface SectionHeadingProps {
 function SectionHeading({ eyebrow, title, description, id }: SectionHeadingProps) {
   return (
     <div className="mb-10">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+      <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
         {eyebrow}
       </p>
       <h2 id={id} className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">
@@ -60,21 +60,17 @@ function SystemArchitecture({ systemArchitecture }: SystemArchitectureProps) {
           role="list"
           aria-label="System architecture components"
         >
-          {systemArchitecture.components.map(component => (
+          {systemArchitecture.components.map((component) => (
             <div
               key={component.layer}
               role="listitem"
               className="rounded-xl border border-border bg-surface p-5"
             >
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-accent">
+              <p className="mb-1 text-xs font-semibold tracking-wider text-accent uppercase">
                 {component.layer}
               </p>
-              <p className="mb-2 text-sm font-semibold text-text-primary">
-                {component.tech}
-              </p>
-              <p className="text-xs leading-relaxed text-text-secondary">
-                {component.role}
-              </p>
+              <p className="mb-2 text-sm font-semibold text-text-primary">{component.tech}</p>
+              <p className="text-xs leading-relaxed text-text-secondary">{component.role}</p>
             </div>
           ))}
         </div>
@@ -101,10 +97,7 @@ function BackendArchitecture({ backendArchitecture }: BackendArchitectureProps) 
         />
         <div className="space-y-5">
           {backendArchitecture.layers.map((layer, idx) => (
-            <div
-              key={layer.name}
-              className="rounded-xl border border-border bg-surface-raised p-6"
-            >
+            <div key={layer.name} className="rounded-xl border border-border bg-surface-raised p-6">
               <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <span
@@ -115,8 +108,11 @@ function BackendArchitecture({ backendArchitecture }: BackendArchitectureProps) 
                   </span>
                   <h3 className="font-semibold text-text-primary">{layer.name}</h3>
                 </div>
-                <div className="flex flex-wrap gap-1.5" aria-label={`Technologies for ${layer.name}`}>
-                  {layer.tech.map(t => (
+                <div
+                  className="flex flex-wrap gap-1.5"
+                  aria-label={`Technologies for ${layer.name}`}
+                >
+                  {layer.tech.map((t) => (
                     <span
                       key={t}
                       className="rounded-md border border-border bg-surface px-2 py-0.5 text-xs text-text-secondary"
@@ -130,7 +126,7 @@ function BackendArchitecture({ backendArchitecture }: BackendArchitectureProps) 
                 {layer.description}
               </p>
               <ul className="space-y-1.5" aria-label={`Responsibilities of ${layer.name}`}>
-                {layer.responsibilities.map(r => (
+                {layer.responsibilities.map((r) => (
                   <li key={r} className="flex items-start gap-2 text-xs text-text-secondary">
                     <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
                     {r}
@@ -162,17 +158,10 @@ function AiArchitecture({ aiArchitecture }: AiArchitectureProps) {
           id="ai-heading"
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {aiArchitecture.components.map(component => (
-            <div
-              key={component.name}
-              className="rounded-xl border border-border bg-surface p-5"
-            >
-              <h3 className="mb-2 text-sm font-semibold text-text-primary">
-                {component.name}
-              </h3>
-              <p className="text-xs leading-relaxed text-text-secondary">
-                {component.description}
-              </p>
+          {aiArchitecture.components.map((component) => (
+            <div key={component.name} className="rounded-xl border border-border bg-surface p-5">
+              <h3 className="mb-2 text-sm font-semibold text-text-primary">{component.name}</h3>
+              <p className="text-xs leading-relaxed text-text-secondary">{component.description}</p>
             </div>
           ))}
         </div>
@@ -182,14 +171,11 @@ function AiArchitecture({ aiArchitecture }: AiArchitectureProps) {
           className="mt-8 rounded-xl border border-accent/20 bg-accent-subtle p-6"
           aria-labelledby="ai-safety-heading"
         >
-          <h3
-            id="ai-safety-heading"
-            className="mb-4 text-sm font-semibold text-accent"
-          >
+          <h3 id="ai-safety-heading" className="mb-4 text-sm font-semibold text-accent">
             Security &amp; reliability notes
           </h3>
           <ul className="space-y-2">
-            {aiArchitecture.safetyNotes.map(note => (
+            {aiArchitecture.safetyNotes.map((note) => (
               <li key={note} className="flex items-start gap-2.5 text-sm">
                 <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
                 <span className="text-text-secondary">{note}</span>
@@ -219,7 +205,7 @@ function DatabaseDesign({ databaseDesign }: DatabaseDesignProps) {
           id="database-heading"
         />
         <div className="grid gap-4 sm:grid-cols-2">
-          {databaseDesign.entities.map(entity => (
+          {databaseDesign.entities.map((entity) => (
             <div
               key={entity.name}
               className="rounded-xl border border-border bg-surface-raised p-5"
@@ -233,15 +219,18 @@ function DatabaseDesign({ databaseDesign }: DatabaseDesignProps) {
                 {entity.description}
               </p>
               {/* Key fields */}
-              <ul className="space-y-1 border-t border-border pt-3" aria-label={`Key fields of ${entity.name}`}>
-                {entity.keyFields.map(field => (
+              <ul
+                className="space-y-1 border-t border-border pt-3"
+                aria-label={`Key fields of ${entity.name}`}
+              >
+                {entity.keyFields.map((field) => (
                   <li key={field} className="font-mono text-xs text-text-tertiary">
                     {field}
                   </li>
                 ))}
               </ul>
               {entity.relationships && (
-                <p className="mt-3 border-t border-border pt-3 text-xs italic text-text-tertiary">
+                <p className="mt-3 border-t border-border pt-3 text-xs text-text-tertiary italic">
                   {entity.relationships}
                 </p>
               )}
@@ -256,10 +245,10 @@ function DatabaseDesign({ databaseDesign }: DatabaseDesignProps) {
 // ─── §8 API Design ────────────────────────────────────────────────────────────
 
 const METHOD_STYLE: Record<HttpMethod, string> = {
-  GET:    'bg-success/10 text-success',
-  POST:   'bg-accent/10 text-accent',
-  PUT:    'bg-warning/10 text-warning',
-  PATCH:  'bg-warning/10 text-warning',
+  GET: 'bg-success/10 text-success',
+  POST: 'bg-accent/10 text-accent',
+  PUT: 'bg-warning/10 text-warning',
+  PATCH: 'bg-warning/10 text-warning',
   DELETE: 'bg-error/10 text-error',
 }
 
@@ -278,7 +267,7 @@ function ApiDesign({ apiDesign }: ApiDesignProps) {
           id="api-heading"
         />
         <div className="space-y-6">
-          {apiDesign.endpointGroups.map(group => (
+          {apiDesign.endpointGroups.map((group) => (
             <div
               key={group.prefix}
               className="overflow-hidden rounded-xl border border-border"
@@ -292,13 +281,11 @@ function ApiDesign({ apiDesign }: ApiDesignProps) {
                 >
                   {group.prefix}
                 </span>
-                <span className="ml-3 text-xs text-text-tertiary">
-                  {group.description}
-                </span>
+                <span className="ml-3 text-xs text-text-tertiary">{group.description}</span>
               </div>
               {/* Endpoint rows */}
               <ul className="divide-y divide-border bg-surface-raised">
-                {group.endpoints.map(endpoint => (
+                {group.endpoints.map((endpoint) => (
                   <li
                     key={`${endpoint.method}:${endpoint.path}`}
                     className="flex flex-wrap items-center gap-3 px-5 py-3"
@@ -311,12 +298,8 @@ function ApiDesign({ apiDesign }: ApiDesignProps) {
                     >
                       {endpoint.method}
                     </span>
-                    <code className="shrink-0 text-xs text-text-secondary">
-                      {endpoint.path}
-                    </code>
-                    <span className="text-xs text-text-tertiary">
-                      {endpoint.description}
-                    </span>
+                    <code className="shrink-0 text-xs text-text-secondary">{endpoint.path}</code>
+                    <span className="text-xs text-text-tertiary">{endpoint.description}</span>
                   </li>
                 ))}
               </ul>

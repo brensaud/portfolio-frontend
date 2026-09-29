@@ -16,10 +16,7 @@ export function NotFoundPage() {
   return (
     <div className="flex min-h-[calc(100vh-120px)] flex-col items-center justify-center px-6 py-24">
       {/* Status code */}
-      <p
-        className="text-8xl font-bold tabular-nums text-accent opacity-20"
-        aria-hidden="true"
-      >
+      <p className="text-8xl font-bold text-accent tabular-nums opacity-20" aria-hidden="true">
         404
       </p>
 

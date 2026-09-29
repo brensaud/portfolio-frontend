@@ -11,13 +11,10 @@ import { Container } from '@/components/ui/container'
 
 export function AboutHeroSection() {
   return (
-    <section
-      aria-labelledby="about-heading"
-      className="border-b border-border py-14 sm:py-20"
-    >
+    <section aria-labelledby="about-heading" className="border-b border-border py-14 sm:py-20">
       <Container>
         {/* Eyebrow */}
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           About
         </p>
 
@@ -38,9 +35,9 @@ export function AboutHeroSection() {
 
         {/* Subtle divider quote — a pull-quote that sets the tone */}
         <blockquote className="mt-8 border-l-2 border-accent pl-5">
-          <p className="text-base italic leading-relaxed text-text-secondary">
-            "Backend engineering is where complexity lives. I want to be the engineer who
-            handles it well."
+          <p className="text-base leading-relaxed text-text-secondary italic">
+            "Backend engineering is where complexity lives. I want to be the engineer who handles it
+            well."
           </p>
         </blockquote>
       </Container>

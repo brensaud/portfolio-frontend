@@ -10,15 +10,15 @@ import { Badge } from '@/components/ui/badge'
 import { type AdminArticleStatus } from '@/lib/admin-api'
 
 const LABEL: Record<AdminArticleStatus, string> = {
-  draft:     'Draft',
+  draft: 'Draft',
   published: 'Published',
-  archived:  'Archived',
+  archived: 'Archived',
 }
 
 const VARIANT = {
-  draft:     'warning',
+  draft: 'warning',
   published: 'success',
-  archived:  'outline',
+  archived: 'outline',
 } as const satisfies Record<AdminArticleStatus, 'warning' | 'success' | 'outline'>
 
 export function ArticleStatusBadge({

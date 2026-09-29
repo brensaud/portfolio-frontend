@@ -71,10 +71,7 @@ function SkeletonRows() {
 function EmptyRow() {
   return (
     <tr>
-      <td
-        colSpan={5}
-        className="px-4 py-16 text-center text-sm text-text-tertiary"
-      >
+      <td colSpan={5} className="px-4 py-16 text-center text-sm text-text-tertiary">
         <Mail size={32} className="mx-auto mb-3 opacity-30" aria-hidden="true" />
         No messages found.
       </td>
@@ -99,19 +96,19 @@ export function ContactMessagesTable({
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-border bg-surface-raised text-left">
-            <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">
+            <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
               Status
             </th>
-            <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">
+            <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
               From
             </th>
-            <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">
+            <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
               Subject
             </th>
-            <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">
+            <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
               Date
             </th>
-            <th className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-text-tertiary">
+            <th className="px-4 py-2.5 text-xs font-medium tracking-wider text-text-tertiary uppercase">
               Actions
             </th>
           </tr>
@@ -162,15 +159,12 @@ export function ContactMessagesTable({
                 </td>
 
                 {/* Date */}
-                <td className="whitespace-nowrap px-4 py-3 text-xs text-text-tertiary">
+                <td className="px-4 py-3 text-xs whitespace-nowrap text-text-tertiary">
                   {formatDate(msg.created_at)}
                 </td>
 
                 {/* Actions — stop propagation so row click doesn't also fire */}
-                <td
-                  className="px-4 py-3"
-                  onClick={(e) => e.stopPropagation()}
-                >
+                <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                   <div className="flex items-center gap-1">
                     <Button
                       variant="ghost"

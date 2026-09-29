@@ -30,19 +30,12 @@ const AVAILABILITY_COPY: Record<
   AvailabilityStatus,
   { label: string; variant: 'success' | 'warning' | 'error'; dotClass: string }
 > = {
-  available:   { label: 'Available for opportunities', variant: 'success', dotClass: 'bg-success' },
-  limited:     { label: 'Limited availability',        variant: 'warning', dotClass: 'bg-warning' },
-  unavailable: { label: 'Not currently available',     variant: 'error',   dotClass: 'bg-error'   },
+  available: { label: 'Available for opportunities', variant: 'success', dotClass: 'bg-success' },
+  limited: { label: 'Limited availability', variant: 'warning', dotClass: 'bg-warning' },
+  unavailable: { label: 'Not currently available', variant: 'error', dotClass: 'bg-error' },
 }
 
-const CORE_STACK = [
-  'Python',
-  'FastAPI',
-  'PostgreSQL',
-  'Redis',
-  'Docker',
-  'AI / RAG',
-] as const
+const CORE_STACK = ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'AI / RAG'] as const
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
@@ -54,7 +47,7 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden pb-20 pt-24 sm:pb-28 sm:pt-36"
+      className="relative overflow-hidden pt-24 pb-20 sm:pt-36 sm:pb-28"
     >
       {/* Engineering grid — aria-hidden: purely decorative */}
       <div
@@ -80,33 +73,28 @@ export function HeroSection() {
         </div>
 
         {/* Role label */}
-        <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-4 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           {SITE_META.role}
         </p>
 
         {/* Main headline */}
         <h1
           id="hero-heading"
-          className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-text-primary sm:text-5xl lg:text-[3.5rem]"
+          className="max-w-3xl text-4xl leading-tight font-bold tracking-tight text-text-primary sm:text-5xl lg:text-[3.5rem]"
         >
-          I build scalable Python backends{' '}
-          <span className="text-accent">and AI-powered</span>{' '}
-          SaaS products.
+          I build scalable Python backends <span className="text-accent">and AI-powered</span> SaaS
+          products.
         </h1>
 
         {/* Supporting description */}
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-secondary">
-          Focused on FastAPI, PostgreSQL, and production-grade systems designed to
-          handle real workloads. I care about clean architecture, meaningful tests,
-          and software built to last.
+          Focused on FastAPI, PostgreSQL, and production-grade systems designed to handle real
+          workloads. I care about clean architecture, meaningful tests, and software built to last.
         </p>
 
         {/* CTAs */}
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <Link
-            to={ROUTES.WORK}
-            className={cn(buttonVariants({ variant: 'primary', size: 'lg' }))}
-          >
+          <Link to={ROUTES.WORK} className={cn(buttonVariants({ variant: 'primary', size: 'lg' }))}>
             View Projects
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
@@ -120,7 +108,7 @@ export function HeroSection() {
 
         {/* Core tech stack */}
         <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-text-tertiary">
+          <span className="text-xs font-semibold tracking-wider text-text-tertiary uppercase">
             Core stack
           </span>
           <div
@@ -128,7 +116,7 @@ export function HeroSection() {
             role="list"
             aria-label="Core technologies"
           >
-            {CORE_STACK.map(tech => (
+            {CORE_STACK.map((tech) => (
               <span key={tech} role="listitem">
                 <Badge variant="default" size="sm">
                   {tech}

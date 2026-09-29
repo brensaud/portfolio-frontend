@@ -92,16 +92,12 @@ describe('Button', () => {
 
   describe('icons', () => {
     it('renders left icon', () => {
-      renderWithRouter(
-        <Button leftIcon={<span data-testid="left-icon" />}>With Icon</Button>,
-      )
+      renderWithRouter(<Button leftIcon={<span data-testid="left-icon" />}>With Icon</Button>)
       expect(screen.getByTestId('left-icon')).toBeInTheDocument()
     })
 
     it('renders right icon', () => {
-      renderWithRouter(
-        <Button rightIcon={<span data-testid="right-icon" />}>With Icon</Button>,
-      )
+      renderWithRouter(<Button rightIcon={<span data-testid="right-icon" />}>With Icon</Button>)
       expect(screen.getByTestId('right-icon')).toBeInTheDocument()
     })
 

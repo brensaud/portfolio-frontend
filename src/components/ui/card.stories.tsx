@@ -27,7 +27,9 @@ export const Default: Story = {
         <p className="text-sm text-text-secondary">Card body content goes here.</p>
       </CardBody>
       <CardFooter>
-        <Button size="sm" variant="secondary">Action</Button>
+        <Button size="sm" variant="secondary">
+          Action
+        </Button>
       </CardFooter>
     </Card>
   ),
@@ -39,7 +41,9 @@ export const Interactive: Story = {
     <Card {...args} className="w-80 cursor-pointer">
       <CardHeader>
         <div className="mb-2 flex items-center gap-2">
-          <Badge variant="accent" size="sm">Live</Badge>
+          <Badge variant="accent" size="sm">
+            Live
+          </Badge>
         </div>
         <CardTitle>Portfolio Website</CardTitle>
         <CardDescription>

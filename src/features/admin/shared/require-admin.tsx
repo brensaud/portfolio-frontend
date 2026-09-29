@@ -35,10 +35,7 @@ export function RequireAdmin({ children }: RequireAdminProps) {
         aria-label="Checking authentication…"
         role="status"
       >
-        <Loader2
-          className="h-8 w-8 animate-spin text-accent"
-          aria-hidden="true"
-        />
+        <Loader2 className="h-8 w-8 animate-spin text-accent" aria-hidden="true" />
       </div>
     )
   }
@@ -46,13 +43,7 @@ export function RequireAdmin({ children }: RequireAdminProps) {
   if (status === 'unauthenticated') {
     // Preserve current location so login can redirect back after success.
     // Stored in router state (memory only) — never in URL params.
-    return (
-      <Navigate
-        to={ADMIN_ROUTES.LOGIN}
-        state={{ from: location }}
-        replace
-      />
-    )
+    return <Navigate to={ADMIN_ROUTES.LOGIN} state={{ from: location }} replace />
   }
 
   return <>{children}</>

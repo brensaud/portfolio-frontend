@@ -18,26 +18,25 @@
  */
 
 const API_BASE =
-  (import.meta.env['VITE_API_BASE_URL'] as string | undefined) ??
-  'http://localhost:8000'
+  (import.meta.env['VITE_API_BASE_URL'] as string | undefined) ?? 'http://localhost:8000'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export interface ContactPayload {
-  name:    string
-  email:   string
+  name: string
+  email: string
   subject: string
   message: string
 }
 
 export interface ContactSuccessResponse {
-  id:           string
-  message:      string
+  id: string
+  message: string
   reference_id: string
 }
 
 type ValidationDetail = { loc: string[]; msg: string; type: string }
-type ErrorDetail      = string | ValidationDetail[]
+type ErrorDetail = string | ValidationDetail[]
 
 export interface ContactErrorResponse {
   detail: ErrorDetail
@@ -47,18 +46,14 @@ export interface ContactErrorResponse {
 
 export class ApiError extends Error {
   readonly status: number
-  readonly body:   ContactErrorResponse
+  readonly body: ContactErrorResponse
 
   constructor(status: number, body: ContactErrorResponse) {
     const detail = body.detail
-    super(
-      typeof detail === 'string'
-        ? detail
-        : 'Please check your input and try again.',
-    )
-    this.name   = 'ApiError'
+    super(typeof detail === 'string' ? detail : 'Please check your input and try again.')
+    this.name = 'ApiError'
     this.status = status
-    this.body   = body
+    this.body = body
   }
 
   /** True when the server returned a 429 rate-limit response. */
@@ -89,9 +84,9 @@ export async function submitContactMessage(
 
   try {
     response = await fetch(`${API_BASE}/api/v1/contact/messages`, {
-      method:  'POST',
+      method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body:    JSON.stringify(payload),
+      body: JSON.stringify(payload),
     })
   } catch (cause) {
     throw new NetworkError(cause)

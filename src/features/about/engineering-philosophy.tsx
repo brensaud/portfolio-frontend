@@ -57,14 +57,11 @@ const PRINCIPLES: Principle[] = [
 
 export function EngineeringPhilosophySection() {
   return (
-    <Section
-      aria-labelledby="philosophy-heading"
-      className="bg-surface"
-    >
+    <Section aria-labelledby="philosophy-heading" className="bg-surface">
       <Container>
         {/* Section header */}
         <div className="mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Principles
           </p>
           <h2
@@ -79,11 +76,7 @@ export function EngineeringPhilosophySection() {
         </div>
 
         {/* Principles list */}
-        <ol
-          role="list"
-          className="divide-y divide-border"
-          aria-label="Engineering principles"
-        >
+        <ol role="list" className="divide-y divide-border" aria-label="Engineering principles">
           {PRINCIPLES.map((principle, index) => (
             <li
               key={principle.title}
@@ -97,7 +90,7 @@ export function EngineeringPhilosophySection() {
                 >
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <h3 className="text-base font-semibold leading-snug tracking-tight text-text-primary">
+                <h3 className="text-base leading-snug font-semibold tracking-tight text-text-primary">
                   {principle.title}
                 </h3>
               </div>

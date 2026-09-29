@@ -17,10 +17,10 @@ interface AvailabilityFormProps {
 }
 
 export function AvailabilityForm({ initial, onSave, isSaving }: AvailabilityFormProps) {
-  const [status, setStatus]               = useState(initial.status)
+  const [status, setStatus] = useState(initial.status)
   const [availableFrom, setAvailableFrom] = useState(initial.available_from ?? '')
-  const [message, setMessage]             = useState(initial.message ?? '')
-  const [noticePeriod, setNoticePeriod]   = useState<string>(
+  const [message, setMessage] = useState(initial.message ?? '')
+  const [noticePeriod, setNoticePeriod] = useState<string>(
     initial.notice_period_weeks != null ? String(initial.notice_period_weeks) : '',
   )
 
@@ -75,7 +75,7 @@ export function AvailabilityForm({ initial, onSave, isSaving }: AvailabilityForm
           type="date"
           value={availableFrom}
           onChange={(e) => setAvailableFrom(e.target.value)}
-          className="flex h-9 w-52 rounded-md border border-border bg-surface px-3 py-1 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent"
+          className="flex h-9 w-52 rounded-md border border-border bg-surface px-3 py-1 text-sm text-text-primary focus:ring-2 focus:ring-accent focus:outline-none"
         />
       </div>
 
@@ -91,7 +91,7 @@ export function AvailabilityForm({ initial, onSave, isSaving }: AvailabilityForm
           maxLength={500}
           rows={3}
           placeholder="e.g. Open to contract or full-time roles starting Q3."
-          className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-accent"
+          className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-tertiary focus:ring-2 focus:ring-accent focus:outline-none"
         />
         <p className="text-xs text-text-tertiary">{message.length}/500</p>
       </div>
@@ -99,7 +99,8 @@ export function AvailabilityForm({ initial, onSave, isSaving }: AvailabilityForm
       {/* Notice period */}
       <div className="space-y-1.5">
         <label className="text-sm font-medium text-text-primary" htmlFor="av-notice">
-          Notice Period (weeks) <span className="font-normal text-text-tertiary">(optional, 1–52)</span>
+          Notice Period (weeks){' '}
+          <span className="font-normal text-text-tertiary">(optional, 1–52)</span>
         </label>
         <input
           id="av-notice"
@@ -109,7 +110,7 @@ export function AvailabilityForm({ initial, onSave, isSaving }: AvailabilityForm
           value={noticePeriod}
           onChange={(e) => setNoticePeriod(e.target.value)}
           placeholder="e.g. 2"
-          className="flex h-9 w-32 rounded-md border border-border bg-surface px-3 py-1 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent"
+          className="flex h-9 w-32 rounded-md border border-border bg-surface px-3 py-1 text-sm text-text-primary focus:ring-2 focus:ring-accent focus:outline-none"
         />
       </div>
 

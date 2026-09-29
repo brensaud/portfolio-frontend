@@ -22,7 +22,7 @@ export function AdminAvailabilityPage() {
     <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6">
       {/* Page header */}
       <div className="mb-8">
-        <p className="text-xs font-medium uppercase tracking-widest text-text-tertiary">Admin</p>
+        <p className="text-xs font-medium tracking-widest text-text-tertiary uppercase">Admin</p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">Availability</h1>
         <p className="mt-1 text-sm text-text-secondary">
           Controls the availability badge displayed in the hero and contact sections.
@@ -45,13 +45,7 @@ export function AdminAvailabilityPage() {
         </div>
       )}
 
-      {data && (
-        <AvailabilityForm
-          initial={data}
-          onSave={handleSave}
-          isSaving={update.isPending}
-        />
-      )}
+      {data && <AvailabilityForm initial={data} onSave={handleSave} isSaving={update.isPending} />}
     </div>
   )
 }

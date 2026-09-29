@@ -23,14 +23,14 @@ function ProfileForm({
   onSave: (payload: ProfileUpdatePayload) => void
   isSaving: boolean
 }) {
-  const [name,           setName]           = useState(initial.name)
-  const [role,           setRole]           = useState(initial.role)
-  const [tagline,        setTagline]        = useState(initial.tagline)
-  const [bio,            setBio]            = useState(initial.bio ?? '')
-  const [github,         setGithub]         = useState(initial.github ?? '')
-  const [linkedin,       setLinkedin]       = useState(initial.linkedin ?? '')
-  const [email,          setEmail]          = useState(initial.email ?? '')
-  const [twitterHandle,  setTwitterHandle]  = useState(initial.twitter_handle ?? '')
+  const [name, setName] = useState(initial.name)
+  const [role, setRole] = useState(initial.role)
+  const [tagline, setTagline] = useState(initial.tagline)
+  const [bio, setBio] = useState(initial.bio ?? '')
+  const [github, setGithub] = useState(initial.github ?? '')
+  const [linkedin, setLinkedin] = useState(initial.linkedin ?? '')
+  const [email, setEmail] = useState(initial.email ?? '')
+  const [twitterHandle, setTwitterHandle] = useState(initial.twitter_handle ?? '')
 
   useEffect(() => {
     setName(initial.name)
@@ -49,10 +49,10 @@ function ProfileForm({
       name,
       role,
       tagline,
-      bio:            bio || null,
-      github:         github || null,
-      linkedin:       linkedin || null,
-      email:          email || null,
+      bio: bio || null,
+      github: github || null,
+      linkedin: linkedin || null,
+      email: email || null,
       twitter_handle: twitterHandle || null,
     })
   }
@@ -184,10 +184,10 @@ function ProfileForm({
 
 function PasswordForm() {
   const changePassword = useChangePassword()
-  const [current,  setCurrent]  = useState('')
-  const [next,     setNext]     = useState('')
-  const [confirm,  setConfirm]  = useState('')
-  const [showPw,   setShowPw]   = useState(false)
+  const [current, setCurrent] = useState('')
+  const [next, setNext] = useState('')
+  const [confirm, setConfirm] = useState('')
+  const [showPw, setShowPw] = useState(false)
 
   const mismatch = next !== '' && confirm !== '' && next !== confirm
   const tooShort = next.length > 0 && next.length < 12
@@ -248,9 +248,7 @@ function PasswordForm() {
             autoComplete="new-password"
             aria-invalid={tooShort}
           />
-          {tooShort && (
-            <p className="text-xs text-error">Must be at least 12 characters.</p>
-          )}
+          {tooShort && <p className="text-xs text-error">Must be at least 12 characters.</p>}
         </div>
 
         <div className="space-y-1.5">
@@ -266,9 +264,7 @@ function PasswordForm() {
             autoComplete="new-password"
             aria-invalid={mismatch}
           />
-          {mismatch && (
-            <p className="text-xs text-error">Passwords do not match.</p>
-          )}
+          {mismatch && <p className="text-xs text-error">Passwords do not match.</p>}
         </div>
       </div>
 
@@ -277,9 +273,7 @@ function PasswordForm() {
         variant="primary"
         disabled={changePassword.isPending || mismatch || tooShort}
       >
-        {changePassword.isPending && (
-          <Loader2 size={14} className="animate-spin" aria-hidden />
-        )}
+        {changePassword.isPending && <Loader2 size={14} className="animate-spin" aria-hidden />}
         Change password
       </Button>
     </form>
@@ -297,7 +291,7 @@ export function AdminSettingsPage() {
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6">
       <div className="mb-10">
-        <p className="text-xs font-medium uppercase tracking-widest text-text-tertiary">Admin</p>
+        <p className="text-xs font-medium tracking-widest text-text-tertiary uppercase">Admin</p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">Settings</h1>
         <p className="mt-1 text-sm text-text-secondary">
           Manage your public profile and account security.
@@ -306,10 +300,7 @@ export function AdminSettingsPage() {
 
       {/* Profile section */}
       <section aria-labelledby="profile-heading" className="mb-12">
-        <h2
-          id="profile-heading"
-          className="mb-6 text-base font-semibold text-text-primary"
-        >
+        <h2 id="profile-heading" className="mb-6 text-base font-semibold text-text-primary">
           Profile
         </h2>
 
@@ -341,10 +332,7 @@ export function AdminSettingsPage() {
 
       {/* Password section */}
       <section aria-labelledby="password-heading" className="mt-12">
-        <h2
-          id="password-heading"
-          className="mb-2 text-base font-semibold text-text-primary"
-        >
+        <h2 id="password-heading" className="mb-2 text-base font-semibold text-text-primary">
           Change password
         </h2>
         <p className="mb-6 text-sm text-text-secondary">

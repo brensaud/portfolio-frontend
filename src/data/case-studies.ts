@@ -159,27 +159,25 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       'InterviewPilot AI is actively in development. The architecture described below is planned and partially implemented. This case study documents the engineering design, key decisions, and current build progress — not a retrospective on a shipped product.',
 
     tocSections: [
-      { id: 'overview',      label: 'Overview'      },
-      { id: 'problem',       label: 'Problem'        },
-      { id: 'goals',         label: 'Goals'          },
-      { id: 'architecture',  label: 'Architecture'   },
-      { id: 'backend',       label: 'Backend'        },
-      { id: 'ai',            label: 'AI System'      },
-      { id: 'database',      label: 'Database'       },
-      { id: 'api',           label: 'API Design'     },
-      { id: 'security',      label: 'Security'       },
-      { id: 'performance',   label: 'Performance'    },
-      { id: 'testing',       label: 'Testing'        },
-      { id: 'decisions',     label: 'Decisions'      },
-      { id: 'status',        label: 'Status'         },
-      { id: 'roadmap',       label: 'Roadmap'        },
+      { id: 'overview', label: 'Overview' },
+      { id: 'problem', label: 'Problem' },
+      { id: 'goals', label: 'Goals' },
+      { id: 'architecture', label: 'Architecture' },
+      { id: 'backend', label: 'Backend' },
+      { id: 'ai', label: 'AI System' },
+      { id: 'database', label: 'Database' },
+      { id: 'api', label: 'API Design' },
+      { id: 'security', label: 'Security' },
+      { id: 'performance', label: 'Performance' },
+      { id: 'testing', label: 'Testing' },
+      { id: 'decisions', label: 'Decisions' },
+      { id: 'status', label: 'Status' },
+      { id: 'roadmap', label: 'Roadmap' },
     ],
 
     overview: {
-      what:
-        'InterviewPilot AI is a SaaS backend system designed to help software engineers prepare for technical interviews through AI-powered, role-specific question generation and structured answer evaluation.',
-      who:
-        'Software engineers at any experience level who want to practise technical interviews with questions tailored to their target role, technology stack, and seniority level.',
+      what: 'InterviewPilot AI is a SaaS backend system designed to help software engineers prepare for technical interviews through AI-powered, role-specific question generation and structured answer evaluation.',
+      who: 'Software engineers at any experience level who want to practise technical interviews with questions tailored to their target role, technology stack, and seniority level.',
       whyItMatters:
         'Generic prep content does not reflect the specificity of real technical interviews. Candidates waste time on irrelevant material and receive no honest feedback on how their answers would perform with a real interviewer. InterviewPilot replaces guesswork with structured, personalised practice.',
       engineeringFocus: [
@@ -194,7 +192,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 
     problemStatement: {
       intro:
-        'Technical interview preparation has a structural problem: content is generic, feedback is absent, progress is invisible, and practice is disconnected from the candidate\'s actual target role.',
+        "Technical interview preparation has a structural problem: content is generic, feedback is absent, progress is invisible, and practice is disconnected from the candidate's actual target role.",
       points: [
         {
           title: 'Generic content does not reflect real interviews',
@@ -223,7 +221,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       {
         title: 'Role-specific question generation',
         description:
-          'Generate technical interview questions based on the candidate\'s target role, seniority level, and selected technology topics via structured LLM prompting.',
+          "Generate technical interview questions based on the candidate's target role, seniority level, and selected technology topics via structured LLM prompting.",
       },
       {
         title: 'Structured answer evaluation',
@@ -258,33 +256,33 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       components: [
         {
           layer: 'Frontend',
-          tech:  'React + TypeScript',
-          role:  'Candidate-facing SPA — session management, question display, answer submission, and feedback rendering.',
+          tech: 'React + TypeScript',
+          role: 'Candidate-facing SPA — session management, question display, answer submission, and feedback rendering.',
         },
         {
           layer: 'API Layer',
-          tech:  'FastAPI (Python 3.12)',
-          role:  'REST API — handles authentication, request validation, session orchestration, and job dispatch.',
+          tech: 'FastAPI (Python 3.12)',
+          role: 'REST API — handles authentication, request validation, session orchestration, and job dispatch.',
         },
         {
           layer: 'Worker Pool',
-          tech:  'Celery + Python',
-          role:  'Async task execution — processes AI evaluation jobs, retries on LLM failures, persists results.',
+          tech: 'Celery + Python',
+          role: 'Async task execution — processes AI evaluation jobs, retries on LLM failures, persists results.',
         },
         {
           layer: 'Message Broker',
-          tech:  'Redis',
-          role:  'Celery broker and result backend. Also used for short-lived session caching and rate-limit counters.',
+          tech: 'Redis',
+          role: 'Celery broker and result backend. Also used for short-lived session caching and rate-limit counters.',
         },
         {
           layer: 'Primary Database',
-          tech:  'PostgreSQL 16',
-          role:  'Stores all persistent data — users, profiles, sessions, questions, answers, feedback, and progress metrics.',
+          tech: 'PostgreSQL 16',
+          role: 'Stores all persistent data — users, profiles, sessions, questions, answers, feedback, and progress metrics.',
         },
         {
           layer: 'AI Provider',
-          tech:  'OpenAI API (gpt-4o)',
-          role:  'External LLM for question generation and answer evaluation. Accessed only through the AI abstraction layer.',
+          tech: 'OpenAI API (gpt-4o)',
+          role: 'External LLM for question generation and answer evaluation. Accessed only through the AI abstraction layer.',
         },
       ],
     },
@@ -389,43 +387,101 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       entities: [
         {
           name: 'User',
-          description: 'Registered account. Email is the unique identity. Password is stored as a bcrypt hash.',
-          keyFields: ['id (UUID PK)', 'email (unique)', 'hashed_password', 'role (enum)', 'created_at'],
+          description:
+            'Registered account. Email is the unique identity. Password is stored as a bcrypt hash.',
+          keyFields: [
+            'id (UUID PK)',
+            'email (unique)',
+            'hashed_password',
+            'role (enum)',
+            'created_at',
+          ],
         },
         {
           name: 'UserProfile',
-          description: 'Candidate preparation profile. One user may have multiple profiles (e.g., "Backend Engineer role" vs. "ML Engineer role").',
-          keyFields: ['id (UUID PK)', 'user_id (FK → User)', 'target_role', 'experience_level (enum)', 'focus_topics (array)', 'created_at'],
+          description:
+            'Candidate preparation profile. One user may have multiple profiles (e.g., "Backend Engineer role" vs. "ML Engineer role").',
+          keyFields: [
+            'id (UUID PK)',
+            'user_id (FK → User)',
+            'target_role',
+            'experience_level (enum)',
+            'focus_topics (array)',
+            'created_at',
+          ],
           relationships: 'Many profiles → one User',
         },
         {
           name: 'InterviewSession',
-          description: 'A single timed practice session. Links a user profile to a set of questions.',
-          keyFields: ['id (UUID PK)', 'user_id (FK → User)', 'profile_id (FK → UserProfile)', 'status (enum)', 'started_at', 'completed_at'],
+          description:
+            'A single timed practice session. Links a user profile to a set of questions.',
+          keyFields: [
+            'id (UUID PK)',
+            'user_id (FK → User)',
+            'profile_id (FK → UserProfile)',
+            'status (enum)',
+            'started_at',
+            'completed_at',
+          ],
           relationships: 'Many sessions → one User; many sessions → one UserProfile',
         },
         {
           name: 'Question',
-          description: 'An AI-generated interview question. Stored after generation so the same question can be reviewed in feedback later.',
-          keyFields: ['id (UUID PK)', 'session_id (FK → InterviewSession)', 'content', 'topic', 'difficulty (1–5)', 'key_concepts (array)', 'model_answer'],
+          description:
+            'An AI-generated interview question. Stored after generation so the same question can be reviewed in feedback later.',
+          keyFields: [
+            'id (UUID PK)',
+            'session_id (FK → InterviewSession)',
+            'content',
+            'topic',
+            'difficulty (1–5)',
+            'key_concepts (array)',
+            'model_answer',
+          ],
           relationships: 'Many questions → one InterviewSession',
         },
         {
           name: 'Answer',
-          description: 'A candidate\'s submitted answer to a question.',
-          keyFields: ['id (UUID PK)', 'question_id (FK → Question)', 'user_id (FK → User)', 'content', 'submitted_at'],
+          description: "A candidate's submitted answer to a question.",
+          keyFields: [
+            'id (UUID PK)',
+            'question_id (FK → Question)',
+            'user_id (FK → User)',
+            'content',
+            'submitted_at',
+          ],
           relationships: 'One answer → one Question (at most one answer per question per user)',
         },
         {
           name: 'Feedback',
-          description: 'AI-generated evaluation result for one Answer. Written by the Celery worker after LLM evaluation completes.',
-          keyFields: ['id (UUID PK)', 'answer_id (FK → Answer)', 'overall_score (0–10)', 'accuracy_score', 'depth_score', 'clarity_score', 'strengths (array)', 'improvements (array)', 'example_answer', 'created_at'],
+          description:
+            'AI-generated evaluation result for one Answer. Written by the Celery worker after LLM evaluation completes.',
+          keyFields: [
+            'id (UUID PK)',
+            'answer_id (FK → Answer)',
+            'overall_score (0–10)',
+            'accuracy_score',
+            'depth_score',
+            'clarity_score',
+            'strengths (array)',
+            'improvements (array)',
+            'example_answer',
+            'created_at',
+          ],
           relationships: 'One feedback → one Answer',
         },
         {
           name: 'ProgressMetric',
-          description: 'Aggregated progress snapshot per user per topic. Updated after each session completion. Used for the progress dashboard.',
-          keyFields: ['id (UUID PK)', 'user_id (FK → User)', 'topic', 'avg_score', 'sessions_completed', 'last_session_at'],
+          description:
+            'Aggregated progress snapshot per user per topic. Updated after each session completion. Used for the progress dashboard.',
+          keyFields: [
+            'id (UUID PK)',
+            'user_id (FK → User)',
+            'topic',
+            'avg_score',
+            'sessions_completed',
+            'last_session_at',
+          ],
           relationships: 'Many metrics → one User (one row per user per topic)',
         },
       ],
@@ -439,64 +495,147 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
           prefix: '/auth',
           description: 'Authentication — token issuance, refresh, and revocation.',
           endpoints: [
-            { method: 'POST',   path: '/auth/register',       description: 'Create a new user account (email + password).' },
-            { method: 'POST',   path: '/auth/login',          description: 'Exchange credentials for access + refresh tokens.' },
-            { method: 'POST',   path: '/auth/refresh',        description: 'Exchange a valid refresh token for a new access token.' },
-            { method: 'POST',   path: '/auth/logout',         description: 'Revoke the current refresh token.' },
+            {
+              method: 'POST',
+              path: '/auth/register',
+              description: 'Create a new user account (email + password).',
+            },
+            {
+              method: 'POST',
+              path: '/auth/login',
+              description: 'Exchange credentials for access + refresh tokens.',
+            },
+            {
+              method: 'POST',
+              path: '/auth/refresh',
+              description: 'Exchange a valid refresh token for a new access token.',
+            },
+            {
+              method: 'POST',
+              path: '/auth/logout',
+              description: 'Revoke the current refresh token.',
+            },
           ],
         },
         {
           prefix: '/users',
           description: 'Authenticated user — profile retrieval and update.',
           endpoints: [
-            { method: 'GET',    path: '/users/me',            description: 'Return the authenticated user\'s account data.' },
-            { method: 'PATCH',  path: '/users/me',            description: 'Update display name or email (requires password confirmation).' },
+            {
+              method: 'GET',
+              path: '/users/me',
+              description: "Return the authenticated user's account data.",
+            },
+            {
+              method: 'PATCH',
+              path: '/users/me',
+              description: 'Update display name or email (requires password confirmation).',
+            },
           ],
         },
         {
           prefix: '/profiles',
-          description: 'Preparation profiles — role, seniority, and topic preferences per candidate.',
+          description:
+            'Preparation profiles — role, seniority, and topic preferences per candidate.',
           endpoints: [
-            { method: 'GET',    path: '/profiles',            description: 'List all preparation profiles for the authenticated user.' },
-            { method: 'POST',   path: '/profiles',            description: 'Create a new preparation profile.' },
-            { method: 'GET',    path: '/profiles/:id',        description: 'Return a single profile by ID.' },
-            { method: 'PATCH',  path: '/profiles/:id',        description: 'Update target role, seniority, or focus topics.' },
-            { method: 'DELETE', path: '/profiles/:id',        description: 'Delete a profile and its associated sessions.' },
+            {
+              method: 'GET',
+              path: '/profiles',
+              description: 'List all preparation profiles for the authenticated user.',
+            },
+            { method: 'POST', path: '/profiles', description: 'Create a new preparation profile.' },
+            { method: 'GET', path: '/profiles/:id', description: 'Return a single profile by ID.' },
+            {
+              method: 'PATCH',
+              path: '/profiles/:id',
+              description: 'Update target role, seniority, or focus topics.',
+            },
+            {
+              method: 'DELETE',
+              path: '/profiles/:id',
+              description: 'Delete a profile and its associated sessions.',
+            },
           ],
         },
         {
           prefix: '/sessions',
-          description: 'Interview sessions — creation, lifecycle management, and question retrieval.',
+          description:
+            'Interview sessions — creation, lifecycle management, and question retrieval.',
           endpoints: [
-            { method: 'GET',    path: '/sessions',            description: 'List sessions for the authenticated user (paginated).' },
-            { method: 'POST',   path: '/sessions',            description: 'Start a new interview session using a preparation profile.' },
-            { method: 'GET',    path: '/sessions/:id',        description: 'Return session details including status and question list.' },
-            { method: 'POST',   path: '/sessions/:id/questions/generate', description: 'Trigger AI question generation for this session.' },
-            { method: 'PATCH',  path: '/sessions/:id/complete', description: 'Mark a session as complete and trigger progress metric update.' },
+            {
+              method: 'GET',
+              path: '/sessions',
+              description: 'List sessions for the authenticated user (paginated).',
+            },
+            {
+              method: 'POST',
+              path: '/sessions',
+              description: 'Start a new interview session using a preparation profile.',
+            },
+            {
+              method: 'GET',
+              path: '/sessions/:id',
+              description: 'Return session details including status and question list.',
+            },
+            {
+              method: 'POST',
+              path: '/sessions/:id/questions/generate',
+              description: 'Trigger AI question generation for this session.',
+            },
+            {
+              method: 'PATCH',
+              path: '/sessions/:id/complete',
+              description: 'Mark a session as complete and trigger progress metric update.',
+            },
           ],
         },
         {
           prefix: '/answers',
           description: 'Answer submission — candidates submit answers for individual questions.',
           endpoints: [
-            { method: 'POST',   path: '/answers',             description: 'Submit an answer for a question. Dispatches an evaluation Celery job.' },
-            { method: 'GET',    path: '/answers/:id',         description: 'Return a submitted answer and its evaluation status.' },
+            {
+              method: 'POST',
+              path: '/answers',
+              description: 'Submit an answer for a question. Dispatches an evaluation Celery job.',
+            },
+            {
+              method: 'GET',
+              path: '/answers/:id',
+              description: 'Return a submitted answer and its evaluation status.',
+            },
           ],
         },
         {
           prefix: '/feedback',
-          description: 'AI-generated feedback — retrieve evaluation results for answers and sessions.',
+          description:
+            'AI-generated feedback — retrieve evaluation results for answers and sessions.',
           endpoints: [
-            { method: 'GET',    path: '/feedback/answer/:id', description: 'Return the AI feedback for a single answer (polling endpoint).' },
-            { method: 'GET',    path: '/feedback/session/:id', description: 'Return all feedback for an entire session in one response.' },
+            {
+              method: 'GET',
+              path: '/feedback/answer/:id',
+              description: 'Return the AI feedback for a single answer (polling endpoint).',
+            },
+            {
+              method: 'GET',
+              path: '/feedback/session/:id',
+              description: 'Return all feedback for an entire session in one response.',
+            },
           ],
         },
         {
           prefix: '/progress',
           description: 'Progress analytics — topic-level performance summaries.',
           endpoints: [
-            { method: 'GET',    path: '/progress/summary',    description: 'Return overall progress: total sessions, avg score, top/weak topics.' },
-            { method: 'GET',    path: '/progress/by-topic',   description: 'Return per-topic breakdown: avg score, sessions completed, trend.' },
+            {
+              method: 'GET',
+              path: '/progress/summary',
+              description: 'Return overall progress: total sessions, avg score, top/weak topics.',
+            },
+            {
+              method: 'GET',
+              path: '/progress/by-topic',
+              description: 'Return per-topic breakdown: avg score, sessions completed, trend.',
+            },
           ],
         },
       ],
@@ -605,7 +744,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       {
         question: 'Why FastAPI over Django or Flask?',
         answer:
-          'FastAPI is async-first and integrates natively with Pydantic for request/response validation and OpenAPI schema generation. Django\'s ORM is synchronous; Flask lacks first-class async support. For a system where database and LLM calls are both I/O-bound, async throughout the stack is essential.',
+          "FastAPI is async-first and integrates natively with Pydantic for request/response validation and OpenAPI schema generation. Django's ORM is synchronous; Flask lacks first-class async support. For a system where database and LLM calls are both I/O-bound, async throughout the stack is essential.",
         tradeoffs:
           'FastAPI has a smaller ecosystem than Django. Features like admin panels and auth middleware require third-party libraries or custom implementation, increasing initial build time.',
       },
@@ -619,21 +758,21 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       {
         question: 'Why Celery + Redis for AI evaluation instead of FastAPI background tasks?',
         answer:
-          'FastAPI\'s `BackgroundTasks` runs in the same process. If the server restarts mid-evaluation, the job is lost. Celery tasks are persisted in Redis and can be retried by any available worker. For an operation that costs money (OpenAI API call) and affects user progress data, durability is non-negotiable.',
+          "FastAPI's `BackgroundTasks` runs in the same process. If the server restarts mid-evaluation, the job is lost. Celery tasks are persisted in Redis and can be retried by any available worker. For an operation that costs money (OpenAI API call) and affects user progress data, durability is non-negotiable.",
         tradeoffs:
           'Celery adds operational complexity: a separate worker process, Redis dependency, and monitoring overhead (Flower). For a prototype, FastAPI BackgroundTasks would have been simpler — but not acceptable for a production SaaS.',
       },
       {
         question: 'Why a provider-agnostic AI abstraction layer?',
         answer:
-          'OpenAI\'s API costs and availability constraints make long-term dependence on a single provider a business risk. The abstraction layer (a Python Protocol) means swapping from OpenAI to Anthropic, Mistral, or a self-hosted model requires only a new implementation of the Protocol — zero changes to the service or worker layers.',
+          "OpenAI's API costs and availability constraints make long-term dependence on a single provider a business risk. The abstraction layer (a Python Protocol) means swapping from OpenAI to Anthropic, Mistral, or a self-hosted model requires only a new implementation of the Protocol — zero changes to the service or worker layers.",
         tradeoffs:
           'The abstraction adds a layer of indirection that can obscure provider-specific features (e.g., structured outputs, tool use) that might not map cleanly across providers. Managed carefully by keeping the Protocol interface minimal.',
       },
       {
         question: 'Why UUID primary keys instead of auto-incrementing integers?',
         answer:
-          'UUIDs prevent enumeration attacks (sequential IDs in URLs let attackers probe other users\' resources). They also support future distributed writes without a centralised sequence generator, which would become a bottleneck in a horizontally-scaled deployment.',
+          "UUIDs prevent enumeration attacks (sequential IDs in URLs let attackers probe other users' resources). They also support future distributed writes without a centralised sequence generator, which would become a bottleneck in a horizontally-scaled deployment.",
         tradeoffs:
           'UUIDs are larger (16 bytes vs. 4 bytes) and slower for B-tree index operations. Acceptable trade-off at this scale; revisitable with ULID if performance becomes an issue.',
       },

@@ -31,23 +31,13 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: [
-          'bg-accent text-text-on-accent',
-          'hover:bg-accent-hover',
-          'active:scale-[0.97]',
-        ],
+        primary: ['bg-accent text-text-on-accent', 'hover:bg-accent-hover', 'active:scale-[0.97]'],
         secondary: [
           'border border-border bg-transparent text-text-secondary',
           'hover:border-border hover:bg-surface-raised hover:text-text-primary',
         ],
-        ghost: [
-          'bg-transparent text-text-secondary',
-          'hover:text-text-primary',
-        ],
-        danger: [
-          'bg-error text-white',
-          'hover:bg-error/90',
-        ],
+        ghost: ['bg-transparent text-text-secondary', 'hover:text-text-primary'],
+        danger: ['bg-error text-white', 'hover:bg-error/90'],
       },
       size: {
         sm: 'h-8 px-3 text-xs',
@@ -81,14 +71,7 @@ function Spinner({ className }: { className?: string }) {
       viewBox="0 0 24 24"
       aria-hidden="true"
     >
-      <circle
-        className="opacity-25"
-        cx="12"
-        cy="12"
-        r="10"
-        stroke="currentColor"
-        strokeWidth="4"
-      />
+      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
       <path
         className="opacity-75"
         fill="currentColor"
@@ -101,8 +84,7 @@ function Spinner({ className }: { className?: string }) {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   /** Show a loading spinner and disable interaction. */
   isLoading?: boolean
   /** Icon rendered before the label. */
@@ -144,9 +126,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(buttonVariants({ variant, size, iconOnly }), className)}
         {...props}
       >
-        {isLoading && (
-          <Spinner className={spinnerSize[size ?? 'md']} aria-label="Loading" />
-        )}
+        {isLoading && <Spinner className={spinnerSize[size ?? 'md']} aria-label="Loading" />}
         {!isLoading && leftIcon}
         {children}
         {!isLoading && rightIcon}

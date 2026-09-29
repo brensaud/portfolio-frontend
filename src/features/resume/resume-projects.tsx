@@ -15,14 +15,10 @@ import { cn } from '@/lib/utils'
 
 export function ResumeProjects() {
   return (
-    <Section
-      id="projects"
-      aria-labelledby="resume-projects-heading"
-      className="bg-surface"
-    >
+    <Section id="projects" aria-labelledby="resume-projects-heading" className="bg-surface">
       <Container>
         <div className="mb-10">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Featured projects
           </p>
           <h2
@@ -32,31 +28,25 @@ export function ResumeProjects() {
             Project-based engineering portfolio
           </h2>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-text-secondary">
-            Four backend systems demonstrating production engineering practices across
-            AI integration, API design, database architecture, and testing.
+            Four backend systems demonstrating production engineering practices across AI
+            integration, API design, database architecture, and testing.
           </p>
         </div>
 
-        <div
-          className="grid gap-4 sm:grid-cols-2"
-          role="list"
-          aria-label="Resume project list"
-        >
-          {RESUME_PROJECTS.map(project => (
+        <div className="grid gap-4 sm:grid-cols-2" role="list" aria-label="Resume project list">
+          {RESUME_PROJECTS.map((project) => (
             <article
               key={project.slug}
               role="listitem"
               className="flex flex-col rounded-xl border border-border bg-surface-raised p-5"
             >
               {/* Engineering focus */}
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-accent">
+              <p className="mb-2 text-xs font-semibold tracking-wider text-accent uppercase">
                 {project.engineeringFocus}
               </p>
 
               {/* Title */}
-              <h3 className="mb-3 text-base font-bold text-text-primary">
-                {project.title}
-              </h3>
+              <h3 className="mb-3 text-base font-bold text-text-primary">{project.title}</h3>
 
               {/* Description */}
               <p className="mb-4 flex-1 text-sm leading-relaxed text-text-secondary">
@@ -68,7 +58,7 @@ export function ResumeProjects() {
                 className="mb-4 flex flex-wrap gap-1.5"
                 aria-label={`Tech stack for ${project.title}`}
               >
-                {project.techStack.map(tech => (
+                {project.techStack.map((tech) => (
                   <li key={tech}>
                     <span className="rounded border border-border bg-surface px-2 py-0.5 font-mono text-xs text-text-tertiary">
                       {tech}
@@ -83,7 +73,7 @@ export function ResumeProjects() {
                   to={workDetailPath(project.slug)}
                   className={cn(
                     buttonVariants({ variant: 'secondary', size: 'sm' }),
-                    'mt-auto self-start gap-1.5',
+                    'mt-auto gap-1.5 self-start',
                   )}
                   aria-label={`Read ${project.title} case study`}
                 >
@@ -91,9 +81,7 @@ export function ResumeProjects() {
                   <ArrowRight size={13} aria-hidden />
                 </Link>
               ) : (
-                <p className="mt-auto text-xs text-text-tertiary">
-                  Case study planned
-                </p>
+                <p className="mt-auto text-xs text-text-tertiary">Case study planned</p>
               )}
             </article>
           ))}

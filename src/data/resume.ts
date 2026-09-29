@@ -33,11 +33,7 @@ export interface TechnicalStrength {
   description: string
 }
 
-export type CredentialStatus =
-  | 'Completed'
-  | 'In progress'
-  | 'Planned'
-  | 'Self-directed'
+export type CredentialStatus = 'Completed' | 'In progress' | 'Planned' | 'Self-directed'
 
 export interface EducationEntry {
   institution: string
@@ -91,7 +87,13 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   },
   {
     name: 'AI Engineering',
-    skills: ['OpenAI API', 'Prompt engineering', 'Structured LLM output', 'RAG design', 'LLM abstraction'],
+    skills: [
+      'OpenAI API',
+      'Prompt engineering',
+      'Structured LLM output',
+      'RAG design',
+      'LLM abstraction',
+    ],
   },
   {
     name: 'Frontend',
@@ -107,7 +109,13 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   },
   {
     name: 'Architecture',
-    skills: ['REST API design', 'Layered architecture', 'Repository pattern', 'Background jobs', 'OpenAPI'],
+    skills: [
+      'REST API design',
+      'Layered architecture',
+      'Repository pattern',
+      'Background jobs',
+      'OpenAPI',
+    ],
   },
 ]
 
@@ -115,46 +123,46 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
 
 export const RESUME_PROJECTS: readonly ResumeProject[] = [
   {
-    slug:                'interviewpilot-ai',
-    title:              'InterviewPilot AI',
-    engineeringFocus:   'AI SaaS backend · Async architecture · Background jobs',
+    slug: 'interviewpilot-ai',
+    title: 'InterviewPilot AI',
+    engineeringFocus: 'AI SaaS backend · Async architecture · Background jobs',
     description:
       'FastAPI + Celery + Redis backend for AI-powered technical interview preparation. ' +
       'Generates role-specific questions via OpenAI and evaluates answers in background jobs ' +
       'with durable retry logic.',
-    techStack:          ['FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'OpenAI API', 'Docker', 'pytest'],
+    techStack: ['FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'OpenAI API', 'Docker', 'pytest'],
     caseStudyAvailable: true,
   },
   {
-    slug:                'clause-search',
-    title:              'Clause Search System',
-    engineeringFocus:   'RAG architecture · Semantic search · pgvector',
+    slug: 'clause-search',
+    title: 'Clause Search System',
+    engineeringFocus: 'RAG architecture · Semantic search · pgvector',
     description:
       'Semantic contract clause retrieval system using LLM embeddings and PostgreSQL pgvector. ' +
       'Demonstrates document chunking, cosine similarity scoring, and production-grade async ' +
       'search endpoint design.',
-    techStack:          ['FastAPI', 'pgvector', 'PostgreSQL', 'LLM Embeddings', 'Python'],
+    techStack: ['FastAPI', 'pgvector', 'PostgreSQL', 'LLM Embeddings', 'Python'],
     caseStudyAvailable: false,
   },
   {
-    slug:                'fastapi-saas-backend',
-    title:              'FastAPI SaaS Backend',
-    engineeringFocus:   'Clean architecture · Testing · Multi-tenancy',
+    slug: 'fastapi-saas-backend',
+    title: 'FastAPI SaaS Backend',
+    engineeringFocus: 'Clean architecture · Testing · Multi-tenancy',
     description:
       'Production-ready backend template with JWT auth, Stripe billing, multi-tenant isolation, ' +
       'Celery background jobs, and 90%+ test coverage on business-critical service paths.',
-    techStack:          ['FastAPI', 'PostgreSQL', 'Stripe', 'Redis', 'Celery', 'pytest'],
+    techStack: ['FastAPI', 'PostgreSQL', 'Stripe', 'Redis', 'Celery', 'pytest'],
     caseStudyAvailable: false,
   },
   {
-    slug:                'ai-resume-analyzer',
-    title:              'AI Resume Analyzer',
-    engineeringFocus:   'Structured LLM output · Prompt engineering',
+    slug: 'ai-resume-analyzer',
+    title: 'AI Resume Analyzer',
+    engineeringFocus: 'Structured LLM output · Prompt engineering',
     description:
       'Backend service that evaluates resume-to-job-description alignment using structured LLM ' +
       'output extraction via Pydantic. Demonstrates prompt engineering for consistent, ' +
       'parseable multi-section AI responses.',
-    techStack:          ['FastAPI', 'OpenAI API', 'Pydantic', 'Python', 'pytest'],
+    techStack: ['FastAPI', 'OpenAI API', 'Pydantic', 'Python', 'pytest'],
     caseStudyAvailable: false,
   },
 ]
@@ -164,35 +172,43 @@ export const RESUME_PROJECTS: readonly ResumeProject[] = [
 export const TECHNICAL_STRENGTHS: readonly TechnicalStrength[] = [
   {
     title: 'REST API design',
-    description: 'Resource-oriented routes, versioned URLs, consistent error envelopes, cursor-based pagination, and Pydantic request/response contracts.',
+    description:
+      'Resource-oriented routes, versioned URLs, consistent error envelopes, cursor-based pagination, and Pydantic request/response contracts.',
   },
   {
     title: 'Database modeling',
-    description: 'Entity design, foreign key constraints, index strategy aligned to access patterns, Alembic migration management, and query performance awareness.',
+    description:
+      'Entity design, foreign key constraints, index strategy aligned to access patterns, Alembic migration management, and query performance awareness.',
   },
   {
     title: 'Authentication flows',
-    description: 'JWT with short-lived access tokens, refresh token rotation with replay detection, and authorization enforced at the service layer.',
+    description:
+      'JWT with short-lived access tokens, refresh token rotation with replay detection, and authorization enforced at the service layer.',
   },
   {
     title: 'Background job processing',
-    description: 'Celery + Redis for durable async jobs with exponential back-off retry logic. LLM evaluation, email dispatch, and report generation off the HTTP request cycle.',
+    description:
+      'Celery + Redis for durable async jobs with exponential back-off retry logic. LLM evaluation, email dispatch, and report generation off the HTTP request cycle.',
   },
   {
     title: 'AI integration',
-    description: 'Provider-agnostic LLM abstraction (Python Protocol), versioned prompt templates, structured Pydantic output validation, and deterministic mock LLM for test coverage.',
+    description:
+      'Provider-agnostic LLM abstraction (Python Protocol), versioned prompt templates, structured Pydantic output validation, and deterministic mock LLM for test coverage.',
   },
   {
     title: 'Semantic search (RAG)',
-    description: 'pgvector for vector similarity search, document chunking strategies for long-form text, cosine similarity scoring, and ranked retrieval API design.',
+    description:
+      'pgvector for vector similarity search, document chunking strategies for long-form text, cosine similarity scoring, and ranked retrieval API design.',
   },
   {
     title: 'Containerised development',
-    description: 'Docker and Docker Compose for local environment parity. CI pipeline runs the same container images as production. No "works on my machine" issues.',
+    description:
+      'Docker and Docker Compose for local environment parity. CI pipeline runs the same container images as production. No "works on my machine" issues.',
   },
   {
     title: 'Testing discipline',
-    description: 'Layered test strategy: unit tests with mocked dependencies, full HTTP cycle integration tests, and AI evaluation tests with a deterministic mock LLM provider.',
+    description:
+      'Layered test strategy: unit tests with mocked dependencies, full HTTP cycle integration tests, and AI evaluation tests with a deterministic mock LLM provider.',
   },
 ]
 
@@ -201,8 +217,8 @@ export const TECHNICAL_STRENGTHS: readonly TechnicalStrength[] = [
 export const EDUCATION: readonly EducationEntry[] = [
   {
     institution: 'Self-directed engineering education',
-    degree:      'Backend engineering, distributed systems, and AI integration',
-    status:      'In progress',
+    degree: 'Backend engineering, distributed systems, and AI integration',
+    status: 'In progress',
     notes:
       'Deep-dive study of FastAPI, PostgreSQL internals, async Python patterns, system design principles, and AI engineering concepts. Applied through project-based learning across multiple production-focused builds.',
   },
@@ -212,34 +228,34 @@ export const EDUCATION: readonly EducationEntry[] = [
 
 export const LEARNING_ITEMS: readonly LearningItem[] = [
   {
-    title:    'Python async programming patterns',
+    title: 'Python async programming patterns',
     provider: 'Self-directed study + official docs',
-    status:   'Self-directed',
+    status: 'Self-directed',
   },
   {
-    title:    'FastAPI documentation (complete)',
+    title: 'FastAPI documentation (complete)',
     provider: 'tiangolo/fastapi official docs',
-    status:   'Self-directed',
+    status: 'Self-directed',
   },
   {
-    title:    'PostgreSQL indexing and query optimization',
+    title: 'PostgreSQL indexing and query optimization',
     provider: 'Self-directed study + PostgreSQL docs',
-    status:   'In progress',
+    status: 'In progress',
   },
   {
-    title:    'System design fundamentals',
+    title: 'System design fundamentals',
     provider: 'Self-directed — books, articles, and documentation',
-    status:   'In progress',
+    status: 'In progress',
   },
   {
-    title:    'AWS Cloud Practitioner',
+    title: 'AWS Cloud Practitioner',
     provider: 'AWS Training',
-    status:   'Planned',
+    status: 'Planned',
   },
   {
-    title:    'Retrieval-Augmented Generation (RAG) architecture',
+    title: 'Retrieval-Augmented Generation (RAG) architecture',
     provider: 'Self-directed study + project application',
-    status:   'In progress',
+    status: 'In progress',
   },
 ]
 
@@ -247,9 +263,9 @@ export const LEARNING_ITEMS: readonly LearningItem[] = [
 
 export const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
   {
-    role:    'Backend Engineering Practice',
+    role: 'Backend Engineering Practice',
     context: 'Independent — project-based portfolio',
-    period:  '2024 – present',
+    period: '2024 – present',
     highlights: [
       'Building InterviewPilot AI — a multi-user SaaS backend with async FastAPI, PostgreSQL, Redis, Celery, and OpenAI integration',
       'Implementing clean layered architecture (API → Service → Repository → Domain) with full test coverage at each layer',
@@ -258,9 +274,9 @@ export const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
     ],
   },
   {
-    role:    'AI Backend Development',
+    role: 'AI Backend Development',
     context: 'Independent — project-based portfolio',
-    period:  '2024 – present',
+    period: '2024 – present',
     highlights: [
       'Built Clause Search System — RAG-powered semantic document search using pgvector and LLM embeddings',
       'Built AI Resume Analyzer — FastAPI service with Pydantic-validated structured LLM output extraction',
@@ -269,9 +285,9 @@ export const EXPERIENCE_ITEMS: readonly ExperienceItem[] = [
     ],
   },
   {
-    role:    'Full-Stack Portfolio Development',
+    role: 'Full-Stack Portfolio Development',
     context: 'Independent — this website',
-    period:  '2025 – present',
+    period: '2025 – present',
     highlights: [
       'Designed and built this portfolio site: React 19, TypeScript, Tailwind CSS v4, React Router v7',
       'Phase-by-phase implementation following a Product Strategy, UX Specification, and technical roadmap',

@@ -63,14 +63,11 @@ const PERSONAL_ITEMS: PersonalItem[] = [
 
 export function BeyondCodeSection() {
   return (
-    <Section
-      aria-labelledby="beyond-code-heading"
-      className="bg-surface"
-    >
+    <Section aria-labelledby="beyond-code-heading" className="bg-surface">
       <Container>
         {/* Section header */}
         <div className="mb-10">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Beyond the Code
           </p>
           <h2
@@ -82,18 +79,11 @@ export function BeyondCodeSection() {
         </div>
 
         {/* Items */}
-        <ul
-          role="list"
-          className="divide-y divide-border"
-          aria-label="Personal growth practices"
-        >
-          {PERSONAL_ITEMS.map(item => {
+        <ul role="list" className="divide-y divide-border" aria-label="Personal growth practices">
+          {PERSONAL_ITEMS.map((item) => {
             const Icon = item.icon
             return (
-              <li
-                key={item.label}
-                className="flex gap-4 py-5 first:pt-0 last:pb-0"
-              >
+              <li key={item.label} className="flex gap-4 py-5 first:pt-0 last:pb-0">
                 {/* Icon */}
                 <div
                   className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-surface-raised text-text-tertiary"
@@ -104,12 +94,8 @@ export function BeyondCodeSection() {
 
                 {/* Text */}
                 <div>
-                  <p className="mb-1 text-sm font-semibold text-text-primary">
-                    {item.label}
-                  </p>
-                  <p className="text-sm leading-relaxed text-text-secondary">
-                    {item.description}
-                  </p>
+                  <p className="mb-1 text-sm font-semibold text-text-primary">{item.label}</p>
+                  <p className="text-sm leading-relaxed text-text-secondary">{item.description}</p>
                 </div>
               </li>
             )

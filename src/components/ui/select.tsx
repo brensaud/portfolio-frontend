@@ -36,7 +36,7 @@ export function SelectTrigger({ className, children, ...props }: RadixSelect.Sel
         'text-sm text-text-primary placeholder:text-text-muted',
         'transition-colors duration-[--duration-fast]',
         'hover:bg-surface',
-        'focus-visible:outline-none focus-visible:border-accent/40',
+        'focus-visible:border-accent/40 focus-visible:outline-none',
         'focus-visible:ring-2 focus-visible:ring-accent/20 focus-visible:ring-offset-0',
         'disabled:cursor-not-allowed disabled:opacity-50',
         '[&>span]:line-clamp-1',
@@ -87,7 +87,8 @@ export function SelectContent({
         <RadixSelect.Viewport
           className={cn(
             'p-1',
-            position === 'popper' && 'h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]',
+            position === 'popper' &&
+              'h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]',
           )}
         >
           {children}
@@ -107,9 +108,9 @@ export function SelectItem({ className, children, ...props }: RadixSelect.Select
   return (
     <RadixSelect.Item
       className={cn(
-        'relative flex w-full cursor-default select-none items-center',
-        'rounded-sm py-1.5 pl-8 pr-2 text-sm text-text-secondary',
-        'outline-none transition-colors duration-[--duration-fast]',
+        'relative flex w-full cursor-default items-center select-none',
+        'rounded-sm py-1.5 pr-2 pl-8 text-sm text-text-secondary',
+        'transition-colors duration-[--duration-fast] outline-none',
         'hover:bg-surface-raised hover:text-text-primary',
         'focus:bg-surface-raised focus:text-text-primary',
         'data-[state=checked]:text-text-primary',
@@ -133,7 +134,7 @@ export function SelectItem({ className, children, ...props }: RadixSelect.Select
 export function SelectLabel({ className, ...props }: RadixSelect.SelectLabelProps) {
   return (
     <RadixSelect.Label
-      className={cn('py-1.5 pl-8 pr-2 text-xs font-semibold text-text-muted', className)}
+      className={cn('py-1.5 pr-2 pl-8 text-xs font-semibold text-text-muted', className)}
       {...props}
     />
   )
@@ -142,10 +143,5 @@ export function SelectLabel({ className, ...props }: RadixSelect.SelectLabelProp
 // ─── Separator ────────────────────────────────────────────────────────────────
 
 export function SelectSeparator({ className, ...props }: RadixSelect.SelectSeparatorProps) {
-  return (
-    <RadixSelect.Separator
-      className={cn('-mx-1 my-1 h-px bg-border', className)}
-      {...props}
-    />
-  )
+  return <RadixSelect.Separator className={cn('-mx-1 my-1 h-px bg-border', className)} {...props} />
 }

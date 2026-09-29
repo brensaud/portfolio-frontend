@@ -16,9 +16,9 @@ const PILLARS = [
 export function EngineeringHero() {
   return (
     <div className="border-b border-border">
-      <Container className="pb-14 pt-10">
+      <Container className="pt-10 pb-14">
         {/* Eyebrow */}
-        <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-4 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Engineering philosophy
         </p>
 
@@ -36,11 +36,8 @@ export function EngineeringHero() {
         </p>
 
         {/* Positioning pillars */}
-        <ul
-          className="mt-8 flex flex-wrap gap-x-8 gap-y-3"
-          aria-label="Core engineering positions"
-        >
-          {PILLARS.map(pillar => (
+        <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3" aria-label="Core engineering positions">
+          {PILLARS.map((pillar) => (
             <li key={pillar} className="flex items-center gap-2 text-sm text-text-secondary">
               <span
                 className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent"

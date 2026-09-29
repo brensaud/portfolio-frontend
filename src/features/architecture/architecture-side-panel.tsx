@@ -27,7 +27,7 @@ interface SectionProps {
 function DetailSection({ title, children }: SectionProps) {
   return (
     <div>
-      <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-text-tertiary">
+      <h3 className="mb-2 text-[11px] font-semibold tracking-widest text-text-tertiary uppercase">
         {title}
       </h3>
       {children}
@@ -61,22 +61,16 @@ export function ArchitectureSidePanel({ node, onClose }: ArchitectureSidePanelPr
     <aside
       role="complementary"
       aria-label={`${node.label} component details`}
-      className="flex flex-col rounded-xl border border-border bg-surface overflow-hidden"
+      className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface"
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex items-center gap-2">
-            <span
-              aria-hidden
-              className={cn(
-                'h-2 w-2 shrink-0 rounded-full',
-                styles.dot,
-              )}
-            />
+            <span aria-hidden className={cn('h-2 w-2 shrink-0 rounded-full', styles.dot)} />
             <span
               className={cn(
-                'rounded px-1.5 py-px font-mono text-[9px] font-semibold uppercase tracking-widest',
+                'rounded px-1.5 py-px font-mono text-[9px] font-semibold tracking-widest uppercase',
                 styles.badge,
               )}
             >
@@ -92,7 +86,7 @@ export function ArchitectureSidePanel({ node, onClose }: ArchitectureSidePanelPr
         <button
           onClick={onClose}
           aria-label={`Close ${node.label} detail panel`}
-          className="shrink-0 rounded-md p-1.5 text-text-tertiary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="shrink-0 rounded-md p-1.5 text-text-tertiary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
         >
           <X size={16} aria-hidden />
         </button>
@@ -101,7 +95,6 @@ export function ArchitectureSidePanel({ node, onClose }: ArchitectureSidePanelPr
       {/* Scrollable content */}
       <div className="flex-1 overflow-y-auto px-5 py-4">
         <div className="space-y-5">
-
           {/* Purpose */}
           <DetailSection title="Purpose">
             <p className="text-xs leading-relaxed text-text-secondary">{details.purpose}</p>
@@ -167,7 +160,6 @@ export function ArchitectureSidePanel({ node, onClose }: ArchitectureSidePanelPr
               <BulletList items={details.performanceConsiderations} />
             </DetailSection>
           )}
-
         </div>
       </div>
     </aside>

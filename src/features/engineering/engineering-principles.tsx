@@ -10,15 +10,11 @@ import { Container } from '@/components/ui/container'
 
 export function EngineeringPrinciples() {
   return (
-    <Section
-      id="principles"
-      aria-labelledby="principles-heading"
-      className="bg-surface"
-    >
+    <Section id="principles" aria-labelledby="principles-heading" className="bg-surface">
       <Container>
         {/* Section heading */}
         <div className="mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Engineering principles
           </p>
           <h2
@@ -39,7 +35,7 @@ export function EngineeringPrinciples() {
           role="list"
           aria-label="Engineering principles"
         >
-          {ENGINEERING_PRINCIPLES.map(principle => (
+          {ENGINEERING_PRINCIPLES.map((principle) => (
             <article
               key={principle.number}
               role="listitem"
@@ -53,13 +49,11 @@ export function EngineeringPrinciples() {
                 {principle.number}
               </span>
               {/* Title */}
-              <h3 className="mb-2 text-sm font-semibold leading-snug text-text-primary">
+              <h3 className="mb-2 text-sm leading-snug font-semibold text-text-primary">
                 {principle.title}
               </h3>
               {/* Description */}
-              <p className="text-xs leading-relaxed text-text-secondary">
-                {principle.description}
-              </p>
+              <p className="text-xs leading-relaxed text-text-secondary">{principle.description}</p>
             </article>
           ))}
         </div>

@@ -113,9 +113,7 @@ function ArticleRow({ article }: { article: ArticlePreview }) {
             )}
           </h3>
 
-          <p className="text-sm leading-relaxed text-text-secondary">
-            {article.description}
-          </p>
+          <p className="text-sm leading-relaxed text-text-secondary">{article.description}</p>
         </div>
       </article>
     </li>
@@ -126,15 +124,12 @@ function ArticleRow({ article }: { article: ArticlePreview }) {
 
 export function WritingPreviewSection() {
   return (
-    <Section
-      aria-labelledby="writing-preview-heading"
-      className="bg-surface"
-    >
+    <Section aria-labelledby="writing-preview-heading" className="bg-surface">
       <Container>
         {/* Section header */}
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+            <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
               Writing
             </p>
             <h2
@@ -165,7 +160,7 @@ export function WritingPreviewSection() {
 
         {/* Article list */}
         <ol role="list" aria-label="Upcoming engineering articles">
-          {ARTICLE_PREVIEWS.map(article => (
+          {ARTICLE_PREVIEWS.map((article) => (
             <ArticleRow key={article.slug} article={article} />
           ))}
         </ol>

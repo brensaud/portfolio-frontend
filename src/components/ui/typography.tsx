@@ -92,10 +92,7 @@ interface MutedProps extends HTMLAttributes<HTMLParagraphElement> {
  */
 export function Muted({ className, children, ...props }: MutedProps) {
   return (
-    <p
-      className={cn('text-sm leading-relaxed text-text-tertiary', className)}
-      {...props}
-    >
+    <p className={cn('text-sm leading-relaxed text-text-tertiary', className)} {...props}>
       {children}
     </p>
   )
@@ -114,10 +111,7 @@ interface LabelProps extends HTMLAttributes<HTMLSpanElement> {
 export function Label({ className, children, ...props }: LabelProps) {
   return (
     <span
-      className={cn(
-        'text-xs font-medium uppercase tracking-widest text-text-tertiary',
-        className,
-      )}
+      className={cn('text-xs font-medium tracking-widest text-text-tertiary uppercase', className)}
       {...props}
     >
       {children}

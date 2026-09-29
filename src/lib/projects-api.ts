@@ -98,9 +98,11 @@ async function apiFetch(path: string): Promise<Response> {
   if (!response.ok) {
     let detail = 'An unexpected error occurred.'
     try {
-      const body = await response.json() as { detail?: string }
+      const body = (await response.json()) as { detail?: string }
       if (typeof body.detail === 'string') detail = body.detail
-    } catch { /* non-JSON body */ }
+    } catch {
+      /* non-JSON body */
+    }
     throw new ProjectApiError(response.status, detail)
   }
 

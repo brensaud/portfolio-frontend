@@ -49,7 +49,9 @@ export const Sides: Story = {
       {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
         <Tooltip key={side}>
           <TooltipTrigger asChild>
-            <Button variant="secondary" size="sm">{side}</Button>
+            <Button variant="secondary" size="sm">
+              {side}
+            </Button>
           </TooltipTrigger>
           <TooltipContent side={side}>Tooltip on {side}</TooltipContent>
         </Tooltip>

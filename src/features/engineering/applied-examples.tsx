@@ -15,14 +15,11 @@ import { cn } from '@/lib/utils'
 
 export function AppliedExamples() {
   return (
-    <Section
-      id="applied"
-      aria-labelledby="applied-heading"
-    >
+    <Section id="applied" aria-labelledby="applied-heading">
       <Container>
         {/* Section heading */}
         <div className="mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Applied examples
           </p>
           <h2
@@ -42,21 +39,19 @@ export function AppliedExamples() {
           role="list"
           aria-label="Applied project examples"
         >
-          {APPLIED_EXAMPLES.map(example => (
+          {APPLIED_EXAMPLES.map((example) => (
             <article
               key={example.projectSlug}
               role="listitem"
               className="flex flex-col rounded-xl border border-border bg-surface p-6"
             >
               {/* Concept tag */}
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">
+              <p className="mb-3 text-xs font-semibold tracking-wider text-accent uppercase">
                 {example.concept}
               </p>
 
               {/* Project title */}
-              <h3 className="mb-3 text-base font-bold text-text-primary">
-                {example.title}
-              </h3>
+              <h3 className="mb-3 text-base font-bold text-text-primary">{example.title}</h3>
 
               {/* Description */}
               <p className="mb-5 text-sm leading-relaxed text-text-secondary">
@@ -64,13 +59,13 @@ export function AppliedExamples() {
               </p>
 
               {/* Highlights */}
-              <ul className="mb-6 flex-1 space-y-2" aria-label={`Engineering highlights of ${example.title}`}>
-                {example.highlights.map(h => (
+              <ul
+                className="mb-6 flex-1 space-y-2"
+                aria-label={`Engineering highlights of ${example.title}`}
+              >
+                {example.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-2">
-                    <span
-                      className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent"
-                      aria-hidden
-                    />
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
                     <span className="text-xs leading-relaxed text-text-secondary">{h}</span>
                   </li>
                 ))}
@@ -82,7 +77,7 @@ export function AppliedExamples() {
                   to={workDetailPath(example.projectSlug)}
                   className={cn(
                     buttonVariants({ variant: 'secondary', size: 'sm' }),
-                    'mt-auto self-start gap-1.5',
+                    'mt-auto gap-1.5 self-start',
                   )}
                   aria-label={`Read ${example.title} case study`}
                 >
@@ -90,9 +85,7 @@ export function AppliedExamples() {
                   <ArrowRight size={13} aria-hidden />
                 </Link>
               ) : (
-                <p className="mt-auto self-start text-xs text-text-tertiary">
-                  Case study planned
-                </p>
+                <p className="mt-auto self-start text-xs text-text-tertiary">Case study planned</p>
               )}
             </article>
           ))}

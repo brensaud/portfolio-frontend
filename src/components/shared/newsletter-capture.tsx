@@ -29,11 +29,7 @@ export function NewsletterCapture({ source = 'footer', className }: NewsletterCa
   }
 
   if (done) {
-    return (
-      <p className={className}>
-        Thanks! Check your inbox to confirm your subscription.
-      </p>
-    )
+    return <p className={className}>Thanks! Check your inbox to confirm your subscription.</p>
   }
 
   return (
@@ -50,12 +46,12 @@ export function NewsletterCapture({ source = 'footer', className }: NewsletterCa
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
           disabled={loading}
-          className="flex-1 min-w-0 rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
+          className="border-input placeholder:text-muted-foreground focus-visible:ring-ring min-w-0 flex-1 rounded-md border bg-background px-3 py-2 text-sm shadow-sm focus-visible:ring-1 focus-visible:outline-none disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={loading || !email.trim()}
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-4 py-2 text-sm font-medium shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? 'Subscribing…' : 'Subscribe'}
         </button>

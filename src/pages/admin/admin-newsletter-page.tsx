@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { useAdminSubscribers, useDeleteSubscriber } from '@/features/admin/newsletter/use-admin-newsletter'
+import {
+  useAdminSubscribers,
+  useDeleteSubscriber,
+} from '@/features/admin/newsletter/use-admin-newsletter'
 import { adminSubscribersExportUrl, type SubscriberStatus } from '@/lib/admin-api'
 
 const STATUS_LABELS: Record<SubscriberStatus, string> = {
@@ -60,19 +63,19 @@ export default function AdminNewsletterPage() {
       </div>
 
       {/* Toolbar */}
-      <div className="flex flex-wrap gap-3 items-center justify-between">
-        <div className="flex flex-wrap gap-2 items-center">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <input
             type="search"
             placeholder="Search email…"
             value={search}
             onChange={handleSearchChange}
-            className="h-9 rounded-md border border-input bg-background px-3 text-sm w-56 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="border-input focus-visible:ring-ring h-9 w-56 rounded-md border bg-background px-3 text-sm focus-visible:ring-1 focus-visible:outline-none"
           />
           <select
             value={status}
             onChange={handleStatusChange}
-            className="h-9 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="border-input focus-visible:ring-ring h-9 rounded-md border bg-background px-3 text-sm focus-visible:ring-1 focus-visible:outline-none"
           >
             <option value="">All statuses</option>
             <option value="active">Active</option>
@@ -83,7 +86,7 @@ export default function AdminNewsletterPage() {
         <a
           href={adminSubscribersExportUrl()}
           download="subscribers.csv"
-          className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground transition-colors"
+          className="border-input hover:text-accent-foreground inline-flex items-center gap-1.5 rounded-md border bg-background px-3 py-2 text-sm transition-colors hover:bg-accent"
         >
           Export CSV
         </a>
@@ -93,16 +96,18 @@ export default function AdminNewsletterPage() {
       {isLoading ? (
         <p className="text-muted-foreground text-sm">Loading…</p>
       ) : !data || data.total === 0 ? (
-        <div className="rounded-lg border border-dashed p-12 text-center text-muted-foreground">
+        <div className="text-muted-foreground rounded-lg border border-dashed p-12 text-center">
           No subscribers found.
         </div>
       ) : (
         <>
-          <p className="text-sm text-muted-foreground">{data.total} subscriber{data.total !== 1 ? 's' : ''}</p>
+          <p className="text-muted-foreground text-sm">
+            {data.total} subscriber{data.total !== 1 ? 's' : ''}
+          </p>
           <div className="overflow-hidden rounded-lg border">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b bg-muted/50">
+                <tr className="bg-muted/50 border-b">
                   <th className="px-4 py-3 text-left font-medium">Email</th>
                   <th className="px-4 py-3 text-left font-medium">Status</th>
                   <th className="px-4 py-3 text-left font-medium">Source</th>
@@ -116,15 +121,17 @@ export default function AdminNewsletterPage() {
                   <tr key={sub.id} className="hover:bg-muted/30 transition-colors">
                     <td className="px-4 py-3 font-mono text-xs">{sub.email}</td>
                     <td className="px-4 py-3">
-                      <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_CLASSES[sub.status]}`}>
+                      <span
+                        className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_CLASSES[sub.status]}`}
+                      >
                         {STATUS_LABELS[sub.status]}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-muted-foreground">{sub.source ?? '—'}</td>
-                    <td className="px-4 py-3 text-muted-foreground">
+                    <td className="text-muted-foreground px-4 py-3">{sub.source ?? '—'}</td>
+                    <td className="text-muted-foreground px-4 py-3">
                       {sub.confirmed_at ? new Date(sub.confirmed_at).toLocaleDateString() : '—'}
                     </td>
-                    <td className="px-4 py-3 text-muted-foreground">
+                    <td className="text-muted-foreground px-4 py-3">
                       {new Date(sub.created_at).toLocaleDateString()}
                     </td>
                     <td className="px-4 py-3 text-right">

@@ -39,11 +39,11 @@ export function ArticleFormDialog({ articleId, onClose }: ArticleFormDialogProps
   const create = useCreateArticle()
   const update = useUpdateArticle()
 
-  const [title, setTitle]       = useState('')
+  const [title, setTitle] = useState('')
   const [category, setCategory] = useState('')
-  const [summary, setSummary]   = useState('')
-  const [body, setBody]         = useState('')
-  const [tags, setTags]         = useState('')
+  const [summary, setSummary] = useState('')
+  const [body, setBody] = useState('')
+  const [tags, setTags] = useState('')
   const [featured, setFeatured] = useState(false)
 
   // Populate fields when editing
@@ -101,7 +101,12 @@ export function ArticleFormDialog({ articleId, onClose }: ArticleFormDialogProps
   const dialogTitle = isNew ? 'New article' : 'Edit article'
 
   return (
-    <Dialog open={open} onOpenChange={(v) => { if (!v) onClose() }}>
+    <Dialog
+      open={open}
+      onOpenChange={(v) => {
+        if (!v) onClose()
+      }}
+    >
       <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{dialogTitle}</DialogTitle>
@@ -205,7 +210,12 @@ export function ArticleFormDialog({ articleId, onClose }: ArticleFormDialogProps
           <Button variant="secondary" onClick={onClose} disabled={isSaving}>
             Cancel
           </Button>
-          <Button type="submit" form="article-form" variant="primary" disabled={isSaving || loadingExisting}>
+          <Button
+            type="submit"
+            form="article-form"
+            variant="primary"
+            disabled={isSaving || loadingExisting}
+          >
             {isSaving && <Loader2 size={14} className="animate-spin" aria-hidden />}
             {isNew ? 'Create draft' : 'Save changes'}
           </Button>

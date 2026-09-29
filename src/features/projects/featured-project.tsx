@@ -38,10 +38,14 @@ export function FeaturedProjectSection() {
     return (
       <Section aria-labelledby="featured-project-title">
         <Container>
-          <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-text-tertiary">Featured Project</p>
-          <div className="rounded-2xl border border-accent/25 bg-surface p-7 sm:p-10 space-y-4">
-            <div className="flex gap-2"><Skeleton variant="text" className="w-20" /></div>
-            <Skeleton variant="text" className="w-3/4 h-8" />
+          <p className="mb-6 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
+            Featured Project
+          </p>
+          <div className="space-y-4 rounded-2xl border border-accent/25 bg-surface p-7 sm:p-10">
+            <div className="flex gap-2">
+              <Skeleton variant="text" className="w-20" />
+            </div>
+            <Skeleton variant="text" className="h-8 w-3/4" />
             <Skeleton variant="text" className="w-full" />
           </div>
         </Container>
@@ -57,20 +61,14 @@ export function FeaturedProjectSection() {
     <Section aria-labelledby="featured-project-title">
       <Container>
         {/* Section eyebrow */}
-        <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-6 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Featured Project
         </p>
 
         {/* Card */}
-        <div
-          className={cn(
-            'rounded-2xl border border-accent/25 bg-surface',
-            'p-7 sm:p-10',
-          )}
-        >
+        <div className={cn('rounded-2xl border border-accent/25 bg-surface', 'p-7 sm:p-10')}>
           {/* Two-column layout on md+ */}
           <div className="flex flex-col gap-8 md:flex-row md:gap-14">
-
             {/* ── Left column: narrative ─────────────────────────────────── */}
             <div className="flex flex-1 flex-col gap-5">
               {/* Badges */}
@@ -98,15 +96,11 @@ export function FeaturedProjectSection() {
                     {project.title}
                   </Link>
                 </h2>
-                <p className="text-sm font-medium text-text-tertiary">
-                  {project.subtitle}
-                </p>
+                <p className="text-sm font-medium text-text-tertiary">{project.subtitle}</p>
               </div>
 
               {/* Description */}
-              <p className="text-base leading-relaxed text-text-secondary">
-                {project.description}
-              </p>
+              <p className="text-base leading-relaxed text-text-secondary">{project.description}</p>
 
               {/* CTA */}
               <div className="mt-2">
@@ -117,7 +111,7 @@ export function FeaturedProjectSection() {
                     'inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5',
                     'text-sm font-medium text-text-on-accent',
                     'transition-colors duration-[--duration-fast] hover:bg-accent-hover',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                    'focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none',
                     'focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
                   )}
                 >
@@ -129,10 +123,9 @@ export function FeaturedProjectSection() {
 
             {/* ── Right column: technical detail ─────────────────────────── */}
             <div className="flex shrink-0 flex-col gap-7 md:w-56">
-
               {/* Tech Stack */}
               <div>
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-text-tertiary">
+                <p className="mb-3 text-xs font-semibold tracking-wider text-text-tertiary uppercase">
                   Tech Stack
                 </p>
                 <ul
@@ -140,11 +133,8 @@ export function FeaturedProjectSection() {
                   className="space-y-2"
                   aria-label={`Technologies used in ${project.title}`}
                 >
-                  {project.tech_stack.map(tech => (
-                    <li
-                      key={tech}
-                      className="flex items-center gap-2 text-sm text-text-secondary"
-                    >
+                  {project.tech_stack.map((tech) => (
+                    <li key={tech} className="flex items-center gap-2 text-sm text-text-secondary">
                       <span
                         className="h-1 w-1 shrink-0 rounded-full bg-accent"
                         aria-hidden="true"

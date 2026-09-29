@@ -37,7 +37,7 @@ export function FinalCtaSection() {
 
       <Container className="relative text-center">
         {/* Label */}
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Get in touch
         </p>
 
@@ -57,10 +57,7 @@ export function FinalCtaSection() {
 
         {/* CTAs */}
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link
-            to={ROUTES.WORK}
-            className={cn(buttonVariants({ variant: 'primary', size: 'lg' }))}
-          >
+          <Link to={ROUTES.WORK} className={cn(buttonVariants({ variant: 'primary', size: 'lg' }))}>
             View Projects
             <ArrowRight size={16} aria-hidden="true" />
           </Link>

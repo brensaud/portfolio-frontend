@@ -39,10 +39,7 @@ export const EASING = {
  *   1. Copy button success state (Phase 3)
  *   2. Contact form success check icon (Phase 6)
  */
-export const SPRING_USAGE_REGISTER = [
-  'copy-button-success',
-  'contact-form-success-icon',
-] as const
+export const SPRING_USAGE_REGISTER = ['copy-button-success', 'contact-form-success-icon'] as const
 
 // ─── Animation Variants (Framer Motion) ──────────────────────────────────────
 // These are typed as plain objects now. Framer Motion (Phase 5) will consume

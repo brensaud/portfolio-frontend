@@ -35,12 +35,11 @@ function ProjectNotFound({ slug }: { slug: string }) {
   usePageTitle('Project not found')
   return (
     <main className="flex min-h-[60vh] flex-col items-center justify-center gap-6 px-6 text-center">
-      <p className="text-xs font-semibold uppercase tracking-widest text-text-tertiary">404</p>
+      <p className="text-xs font-semibold tracking-widest text-text-tertiary uppercase">404</p>
       <h1 className="text-2xl font-bold text-text-primary">Project not found</h1>
       <p className="max-w-sm text-sm text-text-secondary">
-        No project matching{' '}
-        <code className="font-mono text-text-primary">/work/{slug}</code>{' '}
-        was found.
+        No project matching <code className="font-mono text-text-primary">/work/{slug}</code> was
+        found.
       </p>
       <Link
         to={ROUTES.WORK}
@@ -65,15 +64,25 @@ function CaseStudyComingSoonPage({ project }: { project: ProjectDetail }) {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Work', item: `${config.siteUrl.replace(/\/$/, '')}/work` },
-        { '@type': 'ListItem', position: 2, name: project.title, item: `${config.siteUrl.replace(/\/$/, '')}/work/${project.slug}` },
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Work',
+          item: `${config.siteUrl.replace(/\/$/, '')}/work`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: project.title,
+          item: `${config.siteUrl.replace(/\/$/, '')}/work/${project.slug}`,
+        },
       ],
     },
   })
   return (
     <main>
       <div className="border-b border-border">
-        <Container className="pb-12 pt-8">
+        <Container className="pt-8 pb-12">
           <Link
             to={ROUTES.WORK}
             className="inline-flex items-center gap-1.5 text-sm text-text-tertiary transition-colors hover:text-text-secondary"
@@ -84,7 +93,9 @@ function CaseStudyComingSoonPage({ project }: { project: ProjectDetail }) {
           </Link>
 
           <div className="mt-6 flex flex-wrap gap-2">
-            <Badge variant="accent" size="sm">{project.category}</Badge>
+            <Badge variant="accent" size="sm">
+              {project.category}
+            </Badge>
           </div>
 
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
@@ -100,7 +111,7 @@ function CaseStudyComingSoonPage({ project }: { project: ProjectDetail }) {
 
       <section aria-labelledby="coming-soon-heading" className="py-24 text-center">
         <Container>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Case study
           </p>
           <h2
@@ -110,12 +121,10 @@ function CaseStudyComingSoonPage({ project }: { project: ProjectDetail }) {
             Full case study coming soon
           </h2>
           <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-text-secondary">
-            A detailed write-up of the engineering decisions, architecture, and lessons
-            learned is planned for this project.
+            A detailed write-up of the engineering decisions, architecture, and lessons learned is
+            planned for this project.
           </p>
-          <p className="mx-auto mt-3 max-w-md text-sm text-text-tertiary">
-            {project.description}
-          </p>
+          <p className="mx-auto mt-3 max-w-md text-sm text-text-tertiary">{project.description}</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               to={ROUTES.WORK}
@@ -154,8 +163,18 @@ function FullCaseStudyPage({ project, caseStudy }: FullCaseStudyPageProps) {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Work', item: `${config.siteUrl.replace(/\/$/, '')}/work` },
-        { '@type': 'ListItem', position: 2, name: project.title, item: `${config.siteUrl.replace(/\/$/, '')}/work/${project.slug}` },
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Work',
+          item: `${config.siteUrl.replace(/\/$/, '')}/work`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: project.title,
+          item: `${config.siteUrl.replace(/\/$/, '')}/work/${project.slug}`,
+        },
       ],
     },
   })
@@ -185,8 +204,8 @@ export function ProjectDetailPage() {
     return (
       <main className="flex min-h-[60vh] flex-col gap-4 px-6 pt-16">
         <Container>
-          <Skeleton variant="text" className="w-32 h-4" />
-          <Skeleton variant="text" className="mt-6 w-2/3 h-10" />
+          <Skeleton variant="text" className="h-4 w-32" />
+          <Skeleton variant="text" className="mt-6 h-10 w-2/3" />
           <Skeleton variant="text" className="mt-3 w-full" />
         </Container>
       </main>
@@ -205,7 +224,7 @@ export function ProjectDetailPage() {
 
   // CaseStudyHero uses the static Project type for hero metadata (categories
   // array, techStack). Look up from PROJECTS static data for that bridge.
-  const staticProject = PROJECTS.find(p => p.slug === resolvedSlug)
+  const staticProject = PROJECTS.find((p) => p.slug === resolvedSlug)
   if (!staticProject) {
     return <CaseStudyComingSoonPage project={apiProject} />
   }

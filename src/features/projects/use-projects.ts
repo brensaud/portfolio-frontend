@@ -20,9 +20,7 @@ import {
 export function projectsKey(): readonly ['projects']
 export function projectsKey(params: ProjectsQuery): readonly ['projects', ProjectsQuery]
 export function projectsKey(params?: ProjectsQuery) {
-  return params !== undefined
-    ? (['projects', params] as const)
-    : (['projects'] as const)
+  return params !== undefined ? (['projects', params] as const) : (['projects'] as const)
 }
 
 export function projectDetailKey(slug: string) {

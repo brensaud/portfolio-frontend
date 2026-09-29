@@ -24,7 +24,10 @@ function LocationDisplay() {
   return <div data-testid="location">{loc.pathname}</div>
 }
 
-function renderGuard(status: 'loading' | 'authenticated' | 'unauthenticated', initialPath = '/admin/dashboard') {
+function renderGuard(
+  status: 'loading' | 'authenticated' | 'unauthenticated',
+  initialPath = '/admin/dashboard',
+) {
   ;(useAdminAuth as Mock).mockReturnValue({ status, admin: null, login: vi.fn(), logout: vi.fn() })
 
   return render(

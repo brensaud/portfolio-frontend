@@ -11,14 +11,11 @@ import { Container } from '@/components/ui/container'
 
 export function BackendArchitecture() {
   return (
-    <Section
-      id="architecture"
-      aria-labelledby="architecture-heading"
-    >
+    <Section id="architecture" aria-labelledby="architecture-heading">
       <Container>
         {/* Section heading */}
         <div className="mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Backend architecture
           </p>
           <h2
@@ -41,7 +38,7 @@ export function BackendArchitecture() {
         >
           {/* Left connector line */}
           <div
-            className="absolute left-[18px] top-6 hidden h-[calc(100%-3rem)] w-px bg-gradient-to-b from-accent/50 via-accent/20 to-transparent sm:block"
+            className="absolute top-6 left-[18px] hidden h-[calc(100%-3rem)] w-px bg-gradient-to-b from-accent/50 via-accent/20 to-transparent sm:block"
             aria-hidden
           />
 
@@ -53,10 +50,7 @@ export function BackendArchitecture() {
                 className="relative flex gap-4 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/30 sm:ml-10"
               >
                 {/* Layer number — acts as the left-rail node on desktop */}
-                <div
-                  className="sm:absolute sm:-left-10 sm:top-1/2 sm:-translate-y-1/2"
-                  aria-hidden
-                >
+                <div className="sm:absolute sm:top-1/2 sm:-left-10 sm:-translate-y-1/2" aria-hidden>
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent-subtle text-xs font-bold text-accent">
                     {layer.number}
                   </span>
@@ -72,7 +66,7 @@ export function BackendArchitecture() {
                       className="flex flex-wrap gap-1.5"
                       aria-label={`Tools: ${layer.tools.join(', ')}`}
                     >
-                      {layer.tools.map(tool => (
+                      {layer.tools.map((tool) => (
                         <span
                           key={tool}
                           className="rounded border border-border bg-surface-raised px-2 py-0.5 font-mono text-xs text-text-tertiary"

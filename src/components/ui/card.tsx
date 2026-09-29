@@ -22,46 +22,32 @@ import { cn } from '@/lib/utils'
 
 // ─── Card ────────────────────────────────────────────────────────────────────
 
-export const cardVariants = cva(
-  'rounded-xl border border-border bg-surface overflow-hidden',
-  {
-    variants: {
-      variant: {
-        default: '',
-        interactive: [
-          'cursor-pointer transition-all duration-[--duration-base]',
-          'hover:-translate-y-0.5 hover:border-border hover:shadow-lg',
-        ],
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
+export const cardVariants = cva('rounded-xl border border-border bg-surface overflow-hidden', {
+  variants: {
+    variant: {
+      default: '',
+      interactive: [
+        'cursor-pointer transition-all duration-[--duration-base]',
+        'hover:-translate-y-0.5 hover:border-border hover:shadow-lg',
+      ],
     },
   },
-)
+  defaultVariants: {
+    variant: 'default',
+  },
+})
 
 export interface CardProps
-  extends HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof cardVariants> {}
+  extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {}
 
 export function Card({ className, variant, ...props }: CardProps) {
-  return (
-    <div
-      className={cn(cardVariants({ variant }), className)}
-      {...props}
-    />
-  )
+  return <div className={cn(cardVariants({ variant }), className)} {...props} />
 }
 
 // ─── CardHeader ───────────────────────────────────────────────────────────────
 
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn('flex flex-col gap-1 p-6 pb-4', className)}
-      {...props}
-    />
-  )
+  return <div className={cn('flex flex-col gap-1 p-6 pb-4', className)} {...props} />
 }
 
 // ─── CardBody ────────────────────────────────────────────────────────────────
@@ -73,12 +59,7 @@ export function CardBody({ className, ...props }: HTMLAttributes<HTMLDivElement>
 // ─── CardFooter ───────────────────────────────────────────────────────────────
 
 export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn('flex items-center p-6 pt-0', className)}
-      {...props}
-    />
-  )
+  return <div className={cn('flex items-center p-6 pt-0', className)} {...props} />
 }
 
 // ─── CardTitle ────────────────────────────────────────────────────────────────
@@ -86,7 +67,10 @@ export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElemen
 export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn('text-xl font-semibold leading-snug tracking-tight text-text-primary', className)}
+      className={cn(
+        'text-xl leading-snug font-semibold tracking-tight text-text-primary',
+        className,
+      )}
       {...props}
     />
   )
@@ -95,7 +79,5 @@ export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingEle
 // ─── CardDescription ──────────────────────────────────────────────────────────
 
 export function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  return (
-    <p className={cn('text-sm leading-relaxed text-text-secondary', className)} {...props} />
-  )
+  return <p className={cn('text-sm leading-relaxed text-text-secondary', className)} {...props} />
 }

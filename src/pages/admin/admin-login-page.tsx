@@ -43,12 +43,8 @@ export function AdminLoginPage() {
               <Shield size={22} className="text-accent" aria-hidden="true" />
             </div>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-text-primary">
-            Admin Panel
-          </h1>
-          <p className="mt-1.5 text-sm text-text-secondary">
-            Sign in to manage your portfolio.
-          </p>
+          <h1 className="text-2xl font-bold tracking-tight text-text-primary">Admin Panel</h1>
+          <p className="mt-1.5 text-sm text-text-secondary">Sign in to manage your portfolio.</p>
         </div>
 
         {/* Login card */}

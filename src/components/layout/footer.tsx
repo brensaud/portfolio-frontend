@@ -21,7 +21,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
   const { data: profile } = useProfile()
 
-  const github   = profile?.github   ?? SITE_META.github
+  const github = profile?.github ?? SITE_META.github
   const linkedin = profile?.linkedin ?? SITE_META.linkedin
 
   return (
@@ -68,7 +68,7 @@ export function Footer() {
           {/* Navigation groups */}
           {FOOTER_LINKS.map((group) => (
             <div key={group.group} className="flex flex-col gap-3">
-              <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+              <p className="text-xs font-medium tracking-wider text-text-muted uppercase">
                 {group.group}
               </p>
               <ul role="list" className="flex flex-col gap-2">
@@ -88,14 +88,11 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 border-t border-border-subtle pt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-border-subtle pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-text-muted">
             © {currentYear} {SITE_META.name}. Built with React, TypeScript, and Tailwind CSS.
           </p>
-          <NewsletterCapture
-            source="footer"
-            className="text-xs text-text-muted"
-          />
+          <NewsletterCapture source="footer" className="text-xs text-text-muted" />
         </div>
       </div>
     </footer>

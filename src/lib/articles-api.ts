@@ -30,7 +30,7 @@ export interface ArticleListItem {
   reading_time_minutes: number | null
   featured: boolean
   published_at: string // ISO 8601
-  updated_at: string   // ISO 8601
+  updated_at: string // ISO 8601
 }
 
 /** Full shape returned by the detail endpoint — includes Markdown body. */
@@ -88,9 +88,11 @@ async function apiFetch(path: string): Promise<Response> {
   if (!response.ok) {
     let detail = 'An unexpected error occurred.'
     try {
-      const body = await response.json() as { detail?: string }
+      const body = (await response.json()) as { detail?: string }
       if (typeof body.detail === 'string') detail = body.detail
-    } catch { /* non-JSON body */ }
+    } catch {
+      /* non-JSON body */
+    }
     throw new ArticleApiError(response.status, detail)
   }
 

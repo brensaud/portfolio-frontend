@@ -93,15 +93,9 @@ export function AdminContactMessagesPage() {
     setSelectedId(msg.id)
   }, [])
 
-  const handleMarkRead = useCallback(
-    (id: string) => markRead.mutate(id),
-    [markRead],
-  )
+  const handleMarkRead = useCallback((id: string) => markRead.mutate(id), [markRead])
 
-  const handleMarkUnread = useCallback(
-    (id: string) => markUnread.mutate(id),
-    [markUnread],
-  )
+  const handleMarkUnread = useCallback((id: string) => markUnread.mutate(id), [markUnread])
 
   const handleArchiveRequest = useCallback((id: string) => {
     setPendingArchiveId(id)
@@ -144,9 +138,7 @@ export function AdminContactMessagesPage() {
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
       {/* Page header */}
       <div className="mb-6">
-        <p className="text-xs font-medium uppercase tracking-widest text-text-tertiary">
-          Admin
-        </p>
+        <p className="text-xs font-medium tracking-widest text-text-tertiary uppercase">Admin</p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">
           Contact Messages
         </h1>
@@ -229,22 +221,21 @@ export function AdminContactMessagesPage() {
       )}
 
       {/* Detail dialog */}
-      <ContactMessageDetail
-        messageId={selectedId}
-        onClose={() => setSelectedId(null)}
-      />
+      <ContactMessageDetail messageId={selectedId} onClose={() => setSelectedId(null)} />
 
       {/* Archive confirm dialog */}
       <Dialog
         open={pendingArchiveId !== null}
-        onOpenChange={(v) => { if (!v) setPendingArchiveId(null) }}
+        onOpenChange={(v) => {
+          if (!v) setPendingArchiveId(null)
+        }}
       >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Archive message?</DialogTitle>
             <DialogDescription>
-              Archived messages are hidden from the default view. You can restore
-              them by filtering for archived messages and marking as unread or read.
+              Archived messages are hidden from the default view. You can restore them by filtering
+              for archived messages and marking as unread or read.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -274,14 +265,16 @@ export function AdminContactMessagesPage() {
       {/* Delete confirm dialog */}
       <Dialog
         open={pendingDeleteId !== null}
-        onOpenChange={(v) => { if (!v) setPendingDeleteId(null) }}
+        onOpenChange={(v) => {
+          if (!v) setPendingDeleteId(null)
+        }}
       >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Delete message permanently?</DialogTitle>
             <DialogDescription>
-              This action cannot be undone. The message will be permanently removed
-              from the database. Consider archiving instead.
+              This action cannot be undone. The message will be permanently removed from the
+              database. Consider archiving instead.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -299,9 +292,7 @@ export function AdminContactMessagesPage() {
               disabled={del.isPending}
               onClick={handleDeleteConfirm}
             >
-              {del.isPending && (
-                <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-              )}
+              {del.isPending && <Loader2 size={14} className="animate-spin" aria-hidden="true" />}
               Delete permanently
             </Button>
           </DialogFooter>

@@ -25,7 +25,7 @@ export function EngineeringPractices() {
           <Container>
             {/* Section heading */}
             <div className="mb-10">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+              <p className="mb-2 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
                 {area.eyebrow}
               </p>
               <h2
@@ -45,18 +45,16 @@ export function EngineeringPractices() {
               role="list"
               aria-label={`${area.eyebrow} approach items`}
             >
-              {area.items.map(item => (
+              {area.items.map((item) => (
                 <div
                   key={item.title}
                   role="listitem"
                   className="rounded-xl border border-border bg-surface-raised p-4"
                 >
-                  <h3 className="mb-2 text-sm font-semibold leading-snug text-text-primary">
+                  <h3 className="mb-2 text-sm leading-snug font-semibold text-text-primary">
                     {item.title}
                   </h3>
-                  <p className="text-xs leading-relaxed text-text-secondary">
-                    {item.description}
-                  </p>
+                  <p className="text-xs leading-relaxed text-text-secondary">{item.description}</p>
                 </div>
               ))}
             </div>

@@ -54,18 +54,13 @@ function renderForm(locationState?: unknown) {
   // We need MemoryRouter so useLocation() works inside LoginForm.
   // initialEntries allows us to inject location state.
   return render(
-    <MemoryRouter
-      initialEntries={[{ pathname: '/admin/login', state: locationState }]}
-    >
+    <MemoryRouter initialEntries={[{ pathname: '/admin/login', state: locationState }]}>
       <AdminLoginForm />
     </MemoryRouter>,
   )
 }
 
-async function fillAndSubmit(
-  email = 'admin@example.com',
-  password = 'correctpassword',
-) {
+async function fillAndSubmit(email = 'admin@example.com', password = 'correctpassword') {
   const user = userEvent.setup()
   if (email) await user.type(screen.getByLabelText('Email address'), email)
   if (password) await user.type(screen.getByLabelText('Password'), password)
@@ -168,9 +163,7 @@ describe('AdminLoginForm', () => {
 
     it('shows rate-limit message with retry time on 429', async () => {
       ;(useAdminAuth as Mock).mockReturnValue({
-        login: vi.fn().mockRejectedValue(
-          new AdminApiError(429, 'Too many attempts.', 60),
-        ),
+        login: vi.fn().mockRejectedValue(new AdminApiError(429, 'Too many attempts.', 60)),
         status: 'unauthenticated',
         admin: null,
         logout: vi.fn(),
@@ -182,23 +175,21 @@ describe('AdminLoginForm', () => {
 
     it('shows network error message on connection failure', async () => {
       ;(useAdminAuth as Mock).mockReturnValue({
-        login: vi.fn().mockRejectedValue(
-          new AdminNetworkError(),
-        ),
+        login: vi.fn().mockRejectedValue(new AdminNetworkError()),
         status: 'unauthenticated',
         admin: null,
         logout: vi.fn(),
       })
       renderForm()
       await fillAndSubmit()
-      expect(await screen.findByRole('alert')).toHaveTextContent(
-        'Unable to reach the server',
-      )
+      expect(await screen.findByRole('alert')).toHaveTextContent('Unable to reach the server')
     })
 
     it('disables the submit button while submitting', async () => {
       let resolveLogin!: () => void
-      const loginPromise = new Promise<void>((res) => { resolveLogin = res })
+      const loginPromise = new Promise<void>((res) => {
+        resolveLogin = res
+      })
       ;(useAdminAuth as Mock).mockReturnValue({
         login: vi.fn().mockReturnValue(loginPromise),
         status: 'unauthenticated',

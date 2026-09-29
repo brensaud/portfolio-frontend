@@ -26,7 +26,7 @@ export function CaseStudyCta() {
       />
 
       <Container className="relative text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-3 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Keep exploring
         </p>
 
@@ -38,8 +38,8 @@ export function CaseStudyCta() {
         </h2>
 
         <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-text-secondary">
-          More projects are in progress. If you want to discuss the architecture
-          or explore working together, I'd love to connect.
+          More projects are in progress. If you want to discuss the architecture or explore working
+          together, I'd love to connect.
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">

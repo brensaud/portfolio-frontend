@@ -29,12 +29,14 @@ export function FeaturedArticle() {
     return (
       <Section id="featured-article" className="bg-surface">
         <Container>
-          <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+          <p className="mb-6 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
             Featured article
           </p>
-          <div className="rounded-2xl border border-accent/25 bg-accent-subtle p-8 sm:p-10 space-y-4">
-            <div className="flex gap-2"><Skeleton variant="text" className="w-20" /></div>
-            <Skeleton variant="text" className="w-3/4 h-8" />
+          <div className="space-y-4 rounded-2xl border border-accent/25 bg-accent-subtle p-8 sm:p-10">
+            <div className="flex gap-2">
+              <Skeleton variant="text" className="w-20" />
+            </div>
+            <Skeleton variant="text" className="h-8 w-3/4" />
             <Skeleton variant="text" className="w-full" />
             <Skeleton variant="text" className="w-2/3" />
           </div>
@@ -53,7 +55,7 @@ export function FeaturedArticle() {
       className="bg-surface"
     >
       <Container>
-        <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-text-tertiary">
+        <p className="mb-6 text-xs font-semibold tracking-widest text-text-tertiary uppercase">
           Featured article
         </p>
 
@@ -65,12 +67,14 @@ export function FeaturedArticle() {
           {/* Subtle radial decoration */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-0 h-64 w-64 translate-x-1/3 -translate-y-1/3 rounded-full bg-accent/5 blur-3xl"
+            className="pointer-events-none absolute top-0 right-0 h-64 w-64 translate-x-1/3 -translate-y-1/3 rounded-full bg-accent/5 blur-3xl"
           />
 
           {/* Meta row */}
           <div className="relative mb-5 flex flex-wrap items-center gap-3">
-            <Badge variant="accent" size="sm">{article.category}</Badge>
+            <Badge variant="accent" size="sm">
+              {article.category}
+            </Badge>
             {article.reading_time_minutes && (
               <span className="flex items-center gap-1.5 text-xs text-text-tertiary">
                 <Clock size={12} aria-hidden />
@@ -82,7 +86,7 @@ export function FeaturedArticle() {
           {/* Title */}
           <h2
             id="featured-article-title"
-            className="relative mb-4 max-w-2xl text-2xl font-bold leading-snug tracking-tight text-text-primary group-hover:text-accent sm:text-3xl"
+            className="relative mb-4 max-w-2xl text-2xl leading-snug font-bold tracking-tight text-text-primary group-hover:text-accent sm:text-3xl"
           >
             {article.title}
           </h2>
@@ -98,7 +102,7 @@ export function FeaturedArticle() {
               className="relative mb-8 flex flex-wrap gap-2"
               aria-label={`Tags for ${article.title}`}
             >
-              {article.tags.map(tag => (
+              {article.tags.map((tag) => (
                 <li key={tag}>
                   <span className="rounded-md border border-accent/20 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
                     {tag}

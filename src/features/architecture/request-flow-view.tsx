@@ -32,10 +32,7 @@ export function RequestFlowView({
 }: RequestFlowViewProps) {
   return (
     <div className="mx-auto max-w-lg">
-      <ol
-        className="relative space-y-0"
-        aria-label="Request flow through the system"
-      >
+      <ol className="relative space-y-0" aria-label="Request flow through the system">
         {steps.map((step, idx) => {
           const node = nodes[step.nodeId]
           if (!node) return null
@@ -52,7 +49,9 @@ export function RequestFlowView({
                 tabIndex={0}
                 aria-pressed={isSelected}
                 aria-label={`Step ${idx + 1}: ${step.label} — ${step.description}. Click to view details.`}
-                onClick={() => { onNodeSelect(step.nodeId) }}
+                onClick={() => {
+                  onNodeSelect(step.nodeId)
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault()
@@ -62,7 +61,7 @@ export function RequestFlowView({
                 className={cn(
                   'group flex cursor-pointer items-start gap-3 rounded-lg border bg-surface p-4',
                   'transition-colors duration-150',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                  'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
                   styles.card,
                   isSelected && 'border-accent ring-1 ring-accent/40',
                 )}
@@ -82,16 +81,13 @@ export function RequestFlowView({
                   <div className="flex items-center gap-2">
                     <span
                       aria-hidden
-                      className={cn(
-                        'h-1.5 w-1.5 shrink-0 rounded-full',
-                        styles.dot,
-                      )}
+                      className={cn('h-1.5 w-1.5 shrink-0 rounded-full', styles.dot)}
                     />
-                    <p className="font-semibold text-sm text-text-primary">{step.label}</p>
+                    <p className="text-sm font-semibold text-text-primary">{step.label}</p>
                     <span
                       aria-hidden
                       className={cn(
-                        'ml-auto rounded px-1.5 py-px font-mono text-[9px] font-semibold uppercase tracking-widest',
+                        'ml-auto rounded px-1.5 py-px font-mono text-[9px] font-semibold tracking-widest uppercase',
                         styles.badge,
                       )}
                     >
@@ -106,20 +102,11 @@ export function RequestFlowView({
 
               {/* Connector arrow between steps */}
               {!isLast && (
-                <div
-                  aria-hidden
-                  className="flex items-center justify-center py-1"
-                >
+                <div aria-hidden className="flex items-center justify-center py-1">
                   {step.direction === 'down' ? (
-                    <ArrowDown
-                      size={14}
-                      className="text-accent/50 motion-reduce:hidden"
-                    />
+                    <ArrowDown size={14} className="text-accent/50 motion-reduce:hidden" />
                   ) : (
-                    <ArrowUp
-                      size={14}
-                      className="text-text-tertiary/50 motion-reduce:hidden"
-                    />
+                    <ArrowUp size={14} className="text-text-tertiary/50 motion-reduce:hidden" />
                   )}
                   {/* Reduced motion fallback */}
                   <span className="hidden h-3 w-px bg-border motion-reduce:block" />

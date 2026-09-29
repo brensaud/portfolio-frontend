@@ -41,7 +41,6 @@ import { SITE_META } from '@/constants/site'
  *   • Reduced-motion: transitions shortened via globals.css
  */
 
-
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const FOCUSABLE_SELECTORS = [
@@ -164,7 +163,7 @@ function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           onClick={onClose}
           tabIndex={isOpen ? 0 : -1}
           aria-label="Close navigation menu"
-          className="flex h-10 w-10 items-center justify-center rounded-md text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="flex h-10 w-10 items-center justify-center rounded-md text-text-secondary transition-colors hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           <X size={20} aria-hidden="true" />
         </button>
@@ -203,7 +202,7 @@ function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             to={ROUTES.CONTACT}
             onClick={onClose}
             tabIndex={isOpen ? 0 : -1}
-            className="flex h-12 items-center justify-center rounded-md bg-accent text-sm font-medium text-text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="flex h-12 items-center justify-center rounded-md bg-accent text-sm font-medium text-text-on-accent transition-colors hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             Get in Touch
           </Link>
@@ -214,7 +213,7 @@ function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               toggleTheme()
               onClose()
             }}
-            className="flex h-12 items-center justify-center gap-2 rounded-md border border-border text-sm font-medium text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="flex h-12 items-center justify-center gap-2 rounded-md border border-border text-sm font-medium text-text-secondary transition-colors hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             {theme === 'dark' ? (
               <Sun size={16} aria-hidden="true" />
@@ -260,7 +259,7 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          'fixed left-0 right-0 top-0 z-50',
+          'fixed top-0 right-0 left-0 z-50',
           'transition-[background-color,border-color,backdrop-filter] duration-[200ms] ease-[--ease-standard]',
           isScrolled
             ? 'border-b border-border-subtle bg-background/80 backdrop-blur-[16px] [--tw-bg-opacity:0.8]'
@@ -274,7 +273,7 @@ export function Navbar() {
           {/* Logo — home link */}
           <Link
             to={ROUTES.HOME}
-            className="text-sm font-semibold text-text-primary transition-opacity duration-[--duration-fast] hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:rounded-sm"
+            className="text-sm font-semibold text-text-primary transition-opacity duration-[--duration-fast] hover:opacity-70 focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             {SITE_META.name}
           </Link>
@@ -288,17 +287,17 @@ export function Navbar() {
                   className={({ isActive }) =>
                     cn(
                       'relative py-1 text-sm tracking-[0.01em] transition-colors duration-[--duration-fast]',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:rounded-sm',
+                      'focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
                       isActive
                         ? [
                             'font-medium text-text-primary',
                             // Active bottom-line indicator — flush with the bottom of the 60px nav bar
-                            'after:absolute after:bottom-[-19px] after:left-0 after:right-0',
+                            'after:absolute after:right-0 after:bottom-[-19px] after:left-0',
                             'after:h-px after:bg-accent after:opacity-100 after:transition-opacity after:duration-[--duration-fast]',
                           ]
                         : [
                             'text-text-tertiary hover:text-text-primary',
-                            'after:absolute after:bottom-[-19px] after:left-0 after:right-0',
+                            'after:absolute after:right-0 after:bottom-[-19px] after:left-0',
                             'after:h-px after:bg-accent after:opacity-0 after:transition-opacity after:duration-[--duration-fast]',
                           ],
                     )
@@ -317,7 +316,7 @@ export function Navbar() {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="flex h-8 w-8 items-center justify-center rounded-md text-text-secondary transition-colors duration-[--duration-fast] hover:bg-surface-raised hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="flex h-8 w-8 items-center justify-center rounded-md text-text-secondary transition-colors duration-[--duration-fast] hover:bg-surface-raised hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
               {theme === 'dark' ? (
                 <Sun size={16} aria-hidden="true" />
@@ -329,7 +328,7 @@ export function Navbar() {
             {/* Primary CTA */}
             <Link
               to={ROUTES.CONTACT}
-              className="rounded-md bg-accent px-4 py-1.5 text-sm font-medium text-text-on-accent transition-colors duration-[--duration-fast] hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="rounded-md bg-accent px-4 py-1.5 text-sm font-medium text-text-on-accent transition-colors duration-[--duration-fast] hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
               Get in Touch
             </Link>
@@ -343,7 +342,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-overlay"
             aria-label="Open navigation menu"
-            className="flex h-10 w-10 items-center justify-center rounded-md text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-md text-text-secondary transition-colors hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none md:hidden"
           >
             <Menu size={20} aria-hidden="true" />
           </button>
