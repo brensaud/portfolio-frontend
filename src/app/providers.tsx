@@ -2,7 +2,7 @@ import { type ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
 import { ThemeProvider } from '@/components/layout/theme-provider'
-import { AdminAuthProvider } from '@/features/admin/auth/admin-auth-context'
+import { AdminAuthProvider } from '@/features/admin/auth/admin-auth-provider'
 
 interface AppProvidersProps {
   children: ReactNode

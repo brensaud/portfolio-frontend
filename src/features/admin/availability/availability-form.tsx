@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -24,13 +24,15 @@ export function AvailabilityForm({ initial, onSave, isSaving }: AvailabilityForm
     initial.notice_period_weeks != null ? String(initial.notice_period_weeks) : '',
   )
 
-  // Keep in sync if parent re-fetches
-  useEffect(() => {
+  const [previousInitial, setPreviousInitial] = useState(initial)
+  // Reset before rendering children when the parent supplies refreshed data.
+  if (initial !== previousInitial) {
+    setPreviousInitial(initial)
     setStatus(initial.status)
     setAvailableFrom(initial.available_from ?? '')
     setMessage(initial.message ?? '')
     setNoticePeriod(initial.notice_period_weeks != null ? String(initial.notice_period_weeks) : '')
-  }, [initial])
+  }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()

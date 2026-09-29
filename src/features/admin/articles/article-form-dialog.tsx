@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -39,27 +39,17 @@ export function ArticleFormDialog({ articleId, onClose }: ArticleFormDialogProps
   const create = useCreateArticle()
   const update = useUpdateArticle()
 
-  const [title, setTitle] = useState('')
-  const [category, setCategory] = useState('')
-  const [summary, setSummary] = useState('')
-  const [body, setBody] = useState('')
-  const [tags, setTags] = useState('')
-  const [featured, setFeatured] = useState(false)
+  const [title, setTitle] = useState(existing?.title ?? '')
+  const [category, setCategory] = useState(existing?.category ?? '')
+  const [summary, setSummary] = useState(existing?.summary ?? '')
+  const [body, setBody] = useState(existing?.body ?? '')
+  const [tags, setTags] = useState(existing?.tags.join(', ') ?? '')
+  const [featured, setFeatured] = useState(existing?.featured ?? false)
+  const [previous, setPrevious] = useState({ existing, isNew })
 
-  // Populate fields when editing
-  useEffect(() => {
-    if (existing) {
-      setTitle(existing.title)
-      setCategory(existing.category)
-      setSummary(existing.summary)
-      setBody(existing.body ?? '')
-      setTags(existing.tags.join(', '))
-      setFeatured(existing.featured)
-    }
-  }, [existing])
-
-  // Reset when switching to create mode
-  useEffect(() => {
+  // Apply the existing data/mode reset before children render, without an effect.
+  if (existing !== previous.existing || isNew !== previous.isNew) {
+    setPrevious({ existing, isNew })
     if (isNew) {
       setTitle('')
       setCategory('')
@@ -67,8 +57,15 @@ export function ArticleFormDialog({ articleId, onClose }: ArticleFormDialogProps
       setBody('')
       setTags('')
       setFeatured(false)
+    } else if (existing) {
+      setTitle(existing.title)
+      setCategory(existing.category)
+      setSummary(existing.summary)
+      setBody(existing.body ?? '')
+      setTags(existing.tags.join(', '))
+      setFeatured(existing.featured)
     }
-  }, [isNew])
+  }
 
   const isSaving = create.isPending || update.isPending
 

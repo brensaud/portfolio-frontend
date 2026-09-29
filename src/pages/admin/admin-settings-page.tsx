@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AlertCircle, Eye, EyeOff, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -32,7 +32,10 @@ function ProfileForm({
   const [email, setEmail] = useState(initial.email ?? '')
   const [twitterHandle, setTwitterHandle] = useState(initial.twitter_handle ?? '')
 
-  useEffect(() => {
+  const [previousInitial, setPreviousInitial] = useState(initial)
+  // Preserve the existing refresh reset without committing stale field values.
+  if (initial !== previousInitial) {
+    setPreviousInitial(initial)
     setName(initial.name)
     setRole(initial.role)
     setTagline(initial.tagline)
@@ -41,7 +44,7 @@ function ProfileForm({
     setLinkedin(initial.linkedin ?? '')
     setEmail(initial.email ?? '')
     setTwitterHandle(initial.twitter_handle ?? '')
-  }, [initial])
+  }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()

@@ -16,22 +16,8 @@
  *   const { admin, status, login, logout } = useAdminAuth()
  */
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react'
-import {
-  adminLogin,
-  adminLogout,
-  adminMe,
-  type AdminInfo,
-  type LoginPayload,
-} from '@/lib/admin-api'
+import { createContext, useContext } from 'react'
+import { type LoginPayload } from '@/lib/admin-api'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -42,7 +28,7 @@ export interface AdminIdentity {
   expiresAt: Date
 }
 
-interface AdminAuthContextValue {
+export interface AdminAuthContextValue {
   /** Current authentication status. */
   status: AuthStatus
   /** Populated when status === 'authenticated'. */
@@ -64,67 +50,7 @@ interface AdminAuthContextValue {
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 
-const AdminAuthContext = createContext<AdminAuthContextValue | null>(null)
-
-// ─── Provider ─────────────────────────────────────────────────────────────────
-
-function toIdentity(info: AdminInfo): AdminIdentity {
-  return { email: info.email, expiresAt: new Date(info.expires_at) }
-}
-
-export function AdminAuthProvider({ children }: { children: ReactNode }) {
-  const [status, setStatus] = useState<AuthStatus>('loading')
-  const [admin, setAdmin] = useState<AdminIdentity | null>(null)
-
-  // On mount: check if a valid session exists by calling GET /me.
-  // This runs once when the app loads — it determines the initial auth state
-  // before any protected route renders, preventing a flash to the login page.
-  useEffect(() => {
-    let cancelled = false
-
-    adminMe()
-      .then((info) => {
-        if (cancelled) return
-        if (info) {
-          setAdmin(toIdentity(info))
-          setStatus('authenticated')
-        } else {
-          setStatus('unauthenticated')
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setStatus('unauthenticated')
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  const login = useCallback(async (payload: LoginPayload) => {
-    const info = await adminLogin(payload)
-    setAdmin(toIdentity(info))
-    setStatus('authenticated')
-  }, [])
-
-  const logout = useCallback(async () => {
-    try {
-      await adminLogout()
-    } finally {
-      // Always clear local state — even if the network call fails.
-      // The access token will expire naturally within its 15-min TTL.
-      setAdmin(null)
-      setStatus('unauthenticated')
-    }
-  }, [])
-
-  const value = useMemo<AdminAuthContextValue>(
-    () => ({ status, admin, login, logout }),
-    [status, admin, login, logout],
-  )
-
-  return <AdminAuthContext.Provider value={value}>{children}</AdminAuthContext.Provider>
-}
+export const AdminAuthContext = createContext<AdminAuthContextValue | null>(null)
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
