@@ -36,6 +36,8 @@ export default defineConfig({
       },
       exclude: [
         'node_modules/',
+        // Generated bundles are already excluded from tests, ESLint and Prettier.
+        'dist/**',
         'src/test/',
         '**/*.d.ts',
         '**/*.config.*',
