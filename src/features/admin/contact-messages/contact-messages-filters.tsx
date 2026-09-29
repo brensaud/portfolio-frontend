@@ -6,7 +6,7 @@
  * filter state (needed for pagination reset on filter change).
  */
 
-import { type ChangeEvent, useCallback, useRef, useState } from 'react'
+import { type ChangeEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
 import {
   Select,
@@ -35,6 +35,12 @@ export function ContactMessagesFilters({
   // Local input state for debouncing — avoids a query on every keystroke.
   const [localSearch, setLocalSearch] = useState(search)
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(
+    () => () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current)
+    },
+    [],
+  )
 
   const handleSearchChange = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {
@@ -59,6 +65,7 @@ export function ContactMessagesFilters({
         />
         <input
           type="search"
+          maxLength={200}
           value={localSearch}
           onChange={handleSearchChange}
           placeholder="Search name, email or subject…"

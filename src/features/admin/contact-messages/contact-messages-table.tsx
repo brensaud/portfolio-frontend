@@ -123,7 +123,9 @@ export function ContactMessagesTable({
               <tr
                 key={msg.id}
                 className="cursor-pointer border-b border-border transition-colors last:border-0 hover:bg-surface-raised"
-                onClick={() => onRowClick(msg)}
+                onClick={() => {
+                  if (!actionsDisabled) onRowClick(msg)
+                }}
               >
                 {/* Status */}
                 <td className="px-4 py-3">

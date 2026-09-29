@@ -16,7 +16,7 @@
  */
 
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Loader2, Mail, MailOpen, Archive, Trash2, AlertCircle } from 'lucide-react'
 import {
   Dialog,
@@ -31,6 +31,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { adminGetContactMessage, type AdminContactMessageDetail } from '@/lib/admin-api'
 import { MessageStatusBadge } from './message-status-badge'
+import { contactMessageLists } from './use-contact-messages'
 import {
   useMarkRead,
   useMarkUnread,
@@ -75,7 +76,7 @@ function DeleteConfirmDialog({
     <Dialog
       open={open}
       onOpenChange={(v) => {
-        if (!v) onCancel()
+        if (!v && !isPending) onCancel()
       }}
     >
       <DialogContent>
@@ -179,11 +180,21 @@ function DetailContent({ message }: DetailContentProps) {
 
 export function ContactMessageDetail({ messageId, onClose }: ContactMessageDetailProps) {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
+  const qc = useQueryClient()
 
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['admin', 'contact-messages', messageId],
-    queryFn: () => adminGetContactMessage(messageId!),
+    queryFn: async () => {
+      const message = await adminGetContactMessage(messageId!)
+      void qc.invalidateQueries(contactMessageLists)
+      return message
+    },
     enabled: messageId !== null,
+    // GET has an intentional auto-read side effect: only run on opening/retry.
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    retry: false,
+    gcTime: 0,
   })
 
   const markRead = useMarkRead()
@@ -212,7 +223,6 @@ export function ContactMessageDetail({ messageId, onClose }: ContactMessageDetai
         setShowDeleteConfirm(false)
         onClose()
       },
-      onSettled: () => setShowDeleteConfirm(false),
     })
   }
 
@@ -221,23 +231,24 @@ export function ContactMessageDetail({ messageId, onClose }: ContactMessageDetai
       <Dialog
         open={messageId !== null}
         onOpenChange={(v) => {
-          if (!v) onClose()
+          if (!v && !isPending) onClose()
         }}
       >
         <DialogContent className="max-w-xl">
           <DialogHeader>
             <DialogTitle>{isLoading ? 'Loading…' : (data?.subject ?? 'Message')}</DialogTitle>
+            <DialogDescription>Contact submission and message actions.</DialogDescription>
           </DialogHeader>
 
           {/* Body */}
           <div className="max-h-[60vh] overflow-y-auto pr-1">
             {isLoading && <DetailSkeleton />}
             {isError && <DetailError onRetry={() => void refetch()} />}
-            {data && <DetailContent message={data} />}
+            {data && !isError && <DetailContent message={data} />}
           </div>
 
           {/* Footer actions */}
-          {data && (
+          {data && !isError && (
             <DialogFooter className="flex-wrap gap-2">
               <div className="flex flex-1 gap-2">
                 {data.status !== 'read' && (
@@ -286,7 +297,7 @@ export function ContactMessageDetail({ messageId, onClose }: ContactMessageDetai
                 </Button>
               </div>
               <DialogClose asChild>
-                <Button variant="secondary" size="sm">
+                <Button variant="secondary" size="sm" disabled={isPending}>
                   Close
                 </Button>
               </DialogClose>

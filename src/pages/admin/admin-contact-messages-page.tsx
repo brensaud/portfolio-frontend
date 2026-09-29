@@ -69,13 +69,19 @@ export function AdminContactMessagesPage() {
     markRead.isPending || markUnread.isPending || archive.isPending || del.isPending
 
   // ── Query ──────────────────────────────────────────────────────────────────
-  const { data, isLoading, isError, refetch } = useContactMessages({
+  const { data, isLoading, isError, isFetching, isPlaceholderData, refetch } = useContactMessages({
     page,
     pageSize: PAGE_SIZE,
     status: statusFilter === 'all' ? null : statusFilter,
     search,
     sort,
   })
+
+  // Adjust before rendering children when a mutation removes the final page.
+  if (data && !isPlaceholderData && !isFetching && !isError) {
+    const lastPage = Math.max(1, data.pages)
+    if (page > lastPage) setPage(lastPage)
+  }
 
   // ── Callbacks ──────────────────────────────────────────────────────────────
 
@@ -108,7 +114,6 @@ export function AdminContactMessagesPage() {
         setPendingArchiveId(null)
         if (selectedId === pendingArchiveId) setSelectedId(null)
       },
-      onError: () => setPendingArchiveId(null),
     })
   }, [pendingArchiveId, archive, selectedId])
 
@@ -123,7 +128,6 @@ export function AdminContactMessagesPage() {
         setPendingDeleteId(null)
         if (selectedId === pendingDeleteId) setSelectedId(null)
       },
-      onError: () => setPendingDeleteId(null),
     })
   }, [pendingDeleteId, del, selectedId])
 
@@ -163,7 +167,10 @@ export function AdminContactMessagesPage() {
 
       {/* Error state */}
       {isError && (
-        <div className="mb-4 flex items-center gap-3 rounded-lg border border-error/30 bg-error/10 px-4 py-3 text-sm text-error">
+        <div
+          role="alert"
+          className="mb-4 flex items-center gap-3 rounded-lg border border-error/30 bg-error/10 px-4 py-3 text-sm text-error"
+        >
           <AlertCircle size={16} aria-hidden="true" />
           <span>Failed to load messages.</span>
           <Button
@@ -178,19 +185,21 @@ export function AdminContactMessagesPage() {
       )}
 
       {/* Table */}
-      <ContactMessagesTable
-        items={data?.items ?? []}
-        isLoading={isLoading}
-        onRowClick={handleRowClick}
-        onMarkRead={handleMarkRead}
-        onMarkUnread={handleMarkUnread}
-        onArchive={handleArchiveRequest}
-        onDelete={handleDeleteRequest}
-        actionsDisabled={anyPending}
-      />
+      {!isError && (
+        <ContactMessagesTable
+          items={data?.items ?? []}
+          isLoading={isLoading}
+          onRowClick={handleRowClick}
+          onMarkRead={handleMarkRead}
+          onMarkUnread={handleMarkUnread}
+          onArchive={handleArchiveRequest}
+          onDelete={handleDeleteRequest}
+          actionsDisabled={anyPending || isFetching}
+        />
+      )}
 
       {/* Pagination */}
-      {data && totalPages > 1 && (
+      {!isError && data && totalPages > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm">
           <span className="text-text-tertiary">
             Page {page} of {totalPages}
@@ -199,7 +208,7 @@ export function AdminContactMessagesPage() {
             <Button
               variant="secondary"
               size="sm"
-              disabled={!canPrev || anyPending}
+              disabled={!canPrev || anyPending || isFetching}
               onClick={() => setPage((p) => p - 1)}
               aria-label="Previous page"
             >
@@ -209,7 +218,7 @@ export function AdminContactMessagesPage() {
             <Button
               variant="secondary"
               size="sm"
-              disabled={!canNext || anyPending}
+              disabled={!canNext || anyPending || isFetching}
               onClick={() => setPage((p) => p + 1)}
               aria-label="Next page"
             >
@@ -221,21 +230,25 @@ export function AdminContactMessagesPage() {
       )}
 
       {/* Detail dialog */}
-      <ContactMessageDetail messageId={selectedId} onClose={() => setSelectedId(null)} />
+      <ContactMessageDetail
+        key={selectedId ?? 'closed'}
+        messageId={selectedId}
+        onClose={() => setSelectedId(null)}
+      />
 
       {/* Archive confirm dialog */}
       <Dialog
         open={pendingArchiveId !== null}
         onOpenChange={(v) => {
-          if (!v) setPendingArchiveId(null)
+          if (!v && !archive.isPending) setPendingArchiveId(null)
         }}
       >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Archive message?</DialogTitle>
             <DialogDescription>
-              Archived messages are hidden from the default view. You can restore them by filtering
-              for archived messages and marking as unread or read.
+              Archived messages remain in All statuses. You can restore them by filtering for
+              archived messages and marking as unread or read.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -266,7 +279,7 @@ export function AdminContactMessagesPage() {
       <Dialog
         open={pendingDeleteId !== null}
         onOpenChange={(v) => {
-          if (!v) setPendingDeleteId(null)
+          if (!v && !del.isPending) setPendingDeleteId(null)
         }}
       >
         <DialogContent>

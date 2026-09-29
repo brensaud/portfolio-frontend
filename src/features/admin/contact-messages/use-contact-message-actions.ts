@@ -21,7 +21,7 @@ import {
   AdminApiError,
   AdminNetworkError,
 } from '@/lib/admin-api'
-import { contactMessagesKey } from './use-contact-messages'
+import { contactMessageLists } from './use-contact-messages'
 
 // ── Shared error handler ──────────────────────────────────────────────────────
 
@@ -55,8 +55,7 @@ export function useMarkRead() {
     mutationFn: adminMarkRead,
     onSuccess: (updated) => {
       updateDetailCache(qc, updated)
-      void qc.invalidateQueries({ queryKey: contactMessagesKey() })
-      toast.success('Marked as read.')
+      return qc.invalidateQueries(contactMessageLists).then(() => toast.success('Marked as read.'))
     },
     onError: (err) => toastError(err, 'Failed to mark as read.'),
   })
@@ -68,8 +67,9 @@ export function useMarkUnread() {
     mutationFn: adminMarkUnread,
     onSuccess: (updated) => {
       updateDetailCache(qc, updated)
-      void qc.invalidateQueries({ queryKey: contactMessagesKey() })
-      toast.success('Marked as unread.')
+      return qc
+        .invalidateQueries(contactMessageLists)
+        .then(() => toast.success('Marked as unread.'))
     },
     onError: (err) => toastError(err, 'Failed to mark as unread.'),
   })
@@ -81,8 +81,9 @@ export function useArchiveMessage() {
     mutationFn: adminArchiveMessage,
     onSuccess: (updated) => {
       updateDetailCache(qc, updated)
-      void qc.invalidateQueries({ queryKey: contactMessagesKey() })
-      toast.success('Message archived.')
+      return qc
+        .invalidateQueries(contactMessageLists)
+        .then(() => toast.success('Message archived.'))
     },
     onError: (err) => toastError(err, 'Failed to archive message.'),
   })
@@ -92,9 +93,9 @@ export function useDeleteMessage() {
   const qc = useQueryClient()
   return useMutation<void, unknown, string>({
     mutationFn: adminDeleteMessage,
-    onSuccess: () => {
-      // No setQueryData on delete — the row no longer exists.
-      void qc.invalidateQueries({ queryKey: contactMessagesKey() })
+    onSuccess: async (_, id) => {
+      qc.removeQueries({ queryKey: ['admin', 'contact-messages', id], exact: true })
+      await qc.invalidateQueries(contactMessageLists)
       toast.success('Message permanently deleted.')
     },
     onError: (err) => toastError(err, 'Failed to delete message.'),

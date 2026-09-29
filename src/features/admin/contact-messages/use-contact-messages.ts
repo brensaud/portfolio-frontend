@@ -56,3 +56,11 @@ export function useContactMessages(params: UseContactMessagesParams) {
     placeholderData: keepPreviousData,
   })
 }
+
+// Detail GET auto-marks unread messages as read. Never refetch details as a
+// side effect of invalidating lists after an explicit status change.
+export const contactMessageLists = {
+  queryKey: contactMessagesKey(),
+  predicate: (query: { queryKey: readonly unknown[] }) =>
+    typeof query.queryKey[2] === 'object' && query.queryKey[2] !== null,
+}
