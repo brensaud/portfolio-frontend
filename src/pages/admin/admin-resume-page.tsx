@@ -1,12 +1,15 @@
 /**
  * AdminResumePage — admin editor for all resume sections at /admin/resume.
  *
- * Tabs: Profile | Experience | Skills | Education | Certifications
+ * Tabs: PDF Versions | Profile | Experience | Skills | Education | Certifications
  * Each tab shows a list of items with inline edit and delete actions,
  * plus an "Add" form to create new entries.
  */
 
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
+import { ResumeVersionsPanel } from '@/features/admin/resume/resume-versions-panel'
 import { Loader2, Plus, Trash2, Pencil, Check, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -37,9 +40,10 @@ import type {
   CredentialStatus,
 } from '@/lib/admin-api'
 
-type Tab = 'profile' | 'experience' | 'skills' | 'education' | 'certifications'
+type Tab = 'versions' | 'profile' | 'experience' | 'skills' | 'education' | 'certifications'
 
 const TABS: { id: Tab; label: string }[] = [
+  { id: 'versions', label: 'PDF versions' },
   { id: 'profile', label: 'Profile' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
@@ -121,11 +125,18 @@ function ProfileTab() {
         </label>
         <Input
           id="rp-pdf"
+          disabled={data.profile.pdf_managed}
+          aria-describedby="resume-legacy-help"
           value={pdfUrl}
           onChange={(e) => setPdfUrl(e.target.value)}
           maxLength={500}
           placeholder="/resume.pdf"
         />
+        <p id="resume-legacy-help" className="text-xs text-text-secondary">
+          {data.profile.pdf_managed
+            ? 'The PDF Versions tab controls the public download.'
+            : 'Legacy download link. Activate a version in PDF Versions to manage uploaded PDFs.'}
+        </p>
       </div>
 
       <Button type="submit" variant="primary" disabled={update.isPending}>
@@ -888,45 +899,59 @@ function CertificationsTab() {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export function AdminResumePage() {
-  usePageTitle('Resume Editor — Admin')
-  const [activeTab, setActiveTab] = useState<Tab>('profile')
+  usePageTitle('Resume Management — Admin')
+  const [params, setParams] = useSearchParams()
+  const activeTab = TABS.find((tab) => tab.id === params.get('tab'))?.id ?? 'versions'
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <div className="mx-auto w-full max-w-4xl min-w-0 px-4 py-8 sm:px-6">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-text-primary">Resume Editor</h1>
+        <h1 className="text-2xl font-bold text-text-primary">Resume Management</h1>
         <p className="mt-1 text-sm text-text-secondary">
-          Edit your resume content. Changes are immediately reflected on the public resume page.
+          Manage your public PDF and resume content. Uploads stay inactive until you activate them.
         </p>
       </div>
 
-      {/* Tab bar */}
-      <div className="mb-6 flex gap-1 border-b border-border" role="tablist">
-        {TABS.map((tab) => (
-          <button
-            key={tab.id}
-            role="tab"
-            aria-selected={activeTab === tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={[
-              'px-4 py-2 text-sm font-medium transition-colors',
-              activeTab === tab.id
-                ? 'border-b-2 border-accent text-text-primary'
-                : 'text-text-secondary hover:text-text-primary',
-            ].join(' ')}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Tab content */}
-      {activeTab === 'profile' && <ProfileTab />}
-      {activeTab === 'experience' && <ExperienceTab />}
-      {activeTab === 'skills' && <SkillsTab />}
-      {activeTab === 'education' && <EducationTab />}
-      {activeTab === 'certifications' && <CertificationsTab />}
+      <Tabs
+        activationMode="manual"
+        value={activeTab}
+        onValueChange={(value) =>
+          setParams((current) => {
+            const next = new URLSearchParams(current)
+            next.set('tab', value)
+            return next
+          })
+        }
+      >
+        <div className="max-w-full overflow-x-auto pb-2">
+          <TabsList aria-label="Resume sections">
+            {TABS.map((tab) => (
+              <TabsTrigger key={tab.id} value={tab.id}>
+                {tab.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
+        <TabsContent value="versions" forceMount className="data-[state=inactive]:hidden">
+          <ResumeVersionsPanel />
+        </TabsContent>
+        <TabsContent value="profile">
+          <ProfileTab />
+        </TabsContent>
+        <TabsContent value="experience">
+          <ExperienceTab />
+        </TabsContent>
+        <TabsContent value="skills">
+          <SkillsTab />
+        </TabsContent>
+        <TabsContent value="education">
+          <EducationTab />
+        </TabsContent>
+        <TabsContent value="certifications">
+          <CertificationsTab />
+        </TabsContent>
+      </Tabs>
     </div>
   )
 }

@@ -2,14 +2,14 @@
  * ResumeHero — page header for the /resume route.
  *
  * Prominently shows role, summary line, and three CTAs:
- *   1. Download Resume (PDF — placeholder until file is available)
+ *   1. Download the active resume PDF when available
  *   2. Contact Me
  *   3. View Projects
  *
- * The PDF download link uses RESUME_PDF_URL from resume.ts.
- * Replace the '#' value with '/resume.pdf' once the file is in /public.
+ * Managed downloads use the backend origin; legacy URLs retain their original behavior.
  */
 import { Link } from 'react-router-dom'
+import { config } from '@/config'
 import { Download, Mail, FolderOpen } from 'lucide-react'
 import { useResume } from '@/hooks/use-resume'
 import { Container } from '@/components/ui/container'
@@ -20,7 +20,9 @@ import { cn } from '@/lib/utils'
 
 export function ResumeHero() {
   const { data } = useResume()
-  const pdfUrl = data?.profile.pdf_url ?? null
+  const storedUrl = data?.profile.pdf_url ?? null
+  const pdfUrl =
+    storedUrl === '/api/v1/resume/pdf' ? config.apiBase.replace(/\/$/, '') + storedUrl : storedUrl
   const isPdfAvailable = pdfUrl !== null
 
   return (

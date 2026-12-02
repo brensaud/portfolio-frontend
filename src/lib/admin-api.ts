@@ -59,7 +59,7 @@ export class AdminNetworkError extends Error {
 
 // ─── Internal fetch wrapper ───────────────────────────────────────────────────
 
-async function adminFetch(path: string, init: RequestInit = {}): Promise<Response> {
+export async function adminFetch(path: string, init: RequestInit = {}): Promise<Response> {
   let response: Response
   try {
     response = await fetch(`${BASE}${path}`, {
@@ -635,6 +635,7 @@ export async function adminChangePassword(payload: PasswordChangePayload): Promi
 export type CredentialStatus = 'Completed' | 'In progress' | 'Planned' | 'Self-directed'
 
 export interface AdminResumeProfileOut {
+  pdf_managed?: boolean
   headline: string
   summary_paragraphs: string[]
   pdf_url: string | null
